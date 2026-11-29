@@ -11,6 +11,8 @@ The user follows and steers from the Inbox and chat while the work runs; the ter
 
 If the Inbox's own instructions say it is for code review only (started with `plannotator inbox --review`, with Full Inbox off), use it only for reviews and replies in a review's thread, and send updates and questions in the chat instead.
 
+If the Inbox tool answers that the person turned it off for this session (`/plannotator-inbox off`), don't retry: send updates and questions in the chat as plain text until they turn it back on. Reading a thread and searching still work.
+
 ## Thread
 
 Use one Inbox thread for the work, named after it, and start it when the work starts rather than at the end. Keep every update, review link and question in it. A message that names no thread starts a new one, so give every message the same `thread` name, or `reply_to` a message in the thread. Keep the remaining steps as the thread's checklist (`steps`, or `steps` sent with the update), changed when a step starts, ends or waits on the user. Keep it to a few high-level steps in plain words, never your own to-do list; the Inbox shows it as a button in the thread's bottom bar. Where the Board is on, link the thread from the work's card.
