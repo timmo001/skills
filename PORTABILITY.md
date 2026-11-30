@@ -78,7 +78,7 @@ These encode the current OpenCode, dotfiles, notes, or maintainer workflow. Comp
 | `handoff` | Uses Notes for repository-note storage and cleanup (its Code Mode namespace, or the `notes-cli` skill). |
 | `import-external-skill` | Depends on this repository's skills.yml and built skill-maintenance CLI, Git, mise, Skills CLI, authenticated GitHub CLI, and upstream access. |
 | `retro` | Reads other sessions through the OpenCode 2 CLI and routes findings to the dot-managed skills, dotfiles, and private overlay repositories. |
-| `session-coordination` | Herdr-managed sessions or explicitly requested native child sessions; uses host background completion notifications when available. |
+| `session-coordination` | Host-native child sessions (subagents), plus Herdr-managed sessions for visible workers; uses host background completion notifications when available. |
 | `task-focus` | Uses BTW or fresh sessions and Herdr-managed workspaces/worktrees through the separately installed `herdr` skill. |
 
 ## Follow-Up
