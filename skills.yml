@@ -125,7 +125,7 @@ skills:
       distribution: external
   effect-gh:
     import:
-      upstreamSha: a9ca545a7dc82f3fc6b0b38335492fb04e0881a4
+      upstreamSha: 2fa834163fb73d2e27a4798d4a8c4e43b69fe8e7
       origin: "https://github.com/timmo001/effect-gh/tree/main/skills/effect-gh"
       license: "Apache-2.0"
       localEdits: []
