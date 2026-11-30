@@ -247,6 +247,11 @@ skills:
       license: "Apache-2.0"
       localEdits: []
       distribution: external
+  opencode-automations:
+    tools:
+      - repo: anomalyco/opencode
+        reviewed: "v2.4.3"
+        tags: "^v2\\."
   opencode-effect:
     tools:
       - repo: anomalyco/opencode
