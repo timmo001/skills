@@ -50,6 +50,7 @@ These are agent-agnostic in format, but their workflows or specific branches dep
 | `github-development-rulesets` | Authenticated GitHub CLI, jq, Bash, and ruleset write access for mutations. Includes the Development JSON baseline for creation, whose bypass list names the Upkeep GitHub App installed on `timmo001`; other owners drop that entry. |
 | `github-repository-setup` | Authenticated GitHub CLI, Git, jq, and repository creation/settings write access. Encodes preferred personal repository defaults, discovers workflow examples from the authenticated account, and uses the owner-selected shared source, including `timmo001/workflows` for the personal Renovate caller. Delegates reusable workflows and post-push rulesets to `shared-workflows` and `github-development-rulesets`. |
 | `herdr-workflows` | Herdr, its CLI environment, and the external `herdr` skill. |
+| `hyprland-crash-recovery` | Hyprland under uwsm with systemd user services, hyprctl, journalctl and coredumpctl; the cursor branch assumes Omarchy's startup cursor. |
 | `inbox-reporting` | Plannotator Inbox and review tools; any session with them, and OpenCode 2 `/goal` alongside a loop skill. |
 | `issue-loop` | Git, authenticated GitHub CLI; designed for OpenCode 2 `/goal` with background shells; the Plannotator Inbox checklist and Board when available. |
 | `home-assistant-frontend` | Home Assistant frontend checkout, or a custom card or dashboard repository with the frontend's `ha-frontend-*` skills linked from a submodule. |
