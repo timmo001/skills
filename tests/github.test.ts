@@ -1,14 +1,12 @@
 import { describe, expect, it } from "@effect/vitest";
+import { Api, Issue, PullRequest, Workflow } from "@timmo001/effect-gh";
 import {
-  Api,
-  Cli,
+  Gh,
   GhChunk,
-  Issue,
-  PullRequest,
-  Workflow,
+  Version,
   layer as ghLayer,
   type GhOptions,
-} from "@timmo001/effect-gh";
+} from "@timmo001/effect-gh/cli";
 import {
   Cause,
   Clock,
@@ -18,6 +16,7 @@ import {
   Effect,
   Exit,
   Fiber,
+  FileSystem,
   Layer,
   PlatformError,
   Predicate,
@@ -26,6 +25,7 @@ import {
   Sink,
   Stream,
 } from "effect";
+import { HttpClient, HttpClientError, HttpClientResponse } from "effect/http";
 import { TestClock } from "effect/testing";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 import { GitHub, NetworkUnavailableError } from "../src/services/GitHub.js";
@@ -37,8 +37,48 @@ const exit = (code: number) =>
 
 const version = (value: string) => text(`gh version ${value} (2026-10-01)\n`);
 
+const watchArgs = [
+  "run",
+  "watch",
+  "42",
+  "--repo",
+  "org/repo",
+  "--compact",
+  "--exit-status",
+  "--interval",
+  "3",
+];
+
+/** A raw `gh run watch`, to exercise the service's gh streams. */
 const watch = (options?: GhOptions) =>
-  Workflow.watch({ repo: "org/repo", runId: 42 }, options);
+  Stream.unwrap(
+    Effect.gen(function* () {
+      const gh = yield* Gh;
+
+      return gh.stream(watchArgs, options);
+    }),
+  );
+
+/** A request as the fake HTTP client saw it. */
+interface RecordedRequest {
+  readonly method: string;
+  /** The path and query without the leading slash. */
+  readonly path: string;
+  readonly authorization: string | undefined;
+  readonly body: Schema.Json | undefined;
+}
+
+/** An answer from the fake HTTP client, or `offline` for a transport failure. */
+type FakeResponse =
+  { readonly status?: number; readonly body?: Schema.Json } | "offline";
+
+const decodeBody = Schema.decodeUnknownSync(Schema.fromJsonString(Schema.Json));
+
+const quota = { limit: 5000, used: 0, remaining: 5000, reset: 0 };
+
+const rateLimitBody = {
+  resources: { core: quota, graphql: quota, search: quota },
+};
 
 const retryClock = Effect.fn("Test.retryClock")(function* () {
   const clock = yield* Clock.Clock;
@@ -69,12 +109,50 @@ const fixture = Effect.fn("Test.githubFixture")(function* (
     Partial<ChildProcessSpawner.ChildProcessHandle>,
     PlatformError.PlatformError
   >,
-  config: Record<string, string | number> = {},
+  config: Record<string, string | number> = { GH_TOKEN: "test-token" },
   defaults: GhOptions = {},
+  http: (request: RecordedRequest, attempt: number) => FakeResponse = () => ({
+    body: {},
+  }),
 ) {
   const commands: ChildProcess.StandardCommand[] = [];
+  const requests: RecordedRequest[] = [];
   const spawned = yield* Deferred.make<void>();
   let releases = 0;
+
+  const client = HttpClient.make((request, url) =>
+    Effect.gen(function* () {
+      // Answer asynchronously, as a real request does, so timeouts start.
+      yield* Effect.yieldNow;
+      const body = request.body;
+
+      const recorded: RecordedRequest = {
+        method: request.method,
+        path: `${url.pathname.replace(/^\//, "")}${url.search}`,
+        authorization: request.headers.authorization,
+        body: Predicate.isTagged(body, "Uint8Array")
+          ? decodeBody(new TextDecoder().decode(body.body))
+          : undefined,
+      };
+
+      const answer = http(recorded, requests.push(recorded));
+
+      if (answer === "offline")
+        return yield* new HttpClientError.HttpClientError({
+          reason: new HttpClientError.TransportError({ request }),
+        });
+
+      return HttpClientResponse.fromWeb(
+        request,
+        new Response(
+          Predicate.isString(answer.body)
+            ? answer.body
+            : JSON.stringify(answer.body ?? {}),
+          { status: answer.status ?? 200 },
+        ),
+      );
+    }),
+  );
 
   const spawner = ChildProcessSpawner.make(
     Effect.fn("Test.spawn")(function* (command) {
@@ -118,12 +196,20 @@ const fixture = Effect.fn("Test.githubFixture")(function* (
         Layer.provide(
           Layer.succeed(ChildProcessSpawner.ChildProcessSpawner, spawner),
         ),
+        Layer.provide(Layer.succeed(HttpClient.HttpClient, client)),
+        Layer.provide(FileSystem.layerNoop({})),
         Layer.provide(ConfigProvider.layer(ConfigProvider.fromUnknown(config))),
       ),
     ),
   );
 
-  return { github, commands, spawned, releases: () => releases };
+  return {
+    github,
+    commands,
+    requests,
+    spawned,
+    releases: () => releases,
+  };
 });
 
 describe("GitHub SDK boundary", () => {
@@ -131,20 +217,12 @@ describe("GitHub SDK boundary", () => {
     "waits briefly for connectivity without replaying nonnetwork failures",
     () =>
       Effect.gen(function* () {
-        const quota = { limit: 5000, used: 0, remaining: 5000, reset: 0 };
-
-        const fake = yield* fixture((_command, attempt) =>
-          Effect.succeed({
-            stdout: text(
-              attempt === 1
-                ? ""
-                : JSON.stringify({
-                    resources: { core: quota, graphql: quota, search: quota },
-                  }),
-            ),
-            stderr: text(attempt === 1 ? "network is unreachable" : ""),
-            exitCode: exit(attempt === 1 ? 1 : 0),
-          }),
+        const fake = yield* fixture(
+          () => Effect.die("Unexpected gh command"),
+          undefined,
+          undefined,
+          (_request, attempt) =>
+            attempt === 1 ? "offline" : { body: rateLimitBody },
         );
 
         const clock = yield* retryClock();
@@ -160,14 +238,12 @@ describe("GitHub SDK boundary", () => {
         expect(Duration.toMillis(yield* Queue.take(clock.sleeps))).toBe(500);
         yield* TestClock.adjust("500 millis");
         yield* Fiber.join(fiber);
-        expect(fake.commands).toHaveLength(2);
-        expect(fake.commands[0]?.args).toEqual([
-          "api",
-          "--method",
-          "GET",
-          "--",
-          "rate_limit",
-        ]);
+        expect(fake.requests).toHaveLength(2);
+        expect(fake.requests[0]).toMatchObject({
+          method: "GET",
+          path: "rate_limit",
+        });
+        expect(fake.commands).toHaveLength(0);
       }),
   );
 
@@ -175,13 +251,11 @@ describe("GitHub SDK boundary", () => {
     "defers after bounded network failures but fails on authentication",
     () =>
       Effect.gen(function* () {
-        const offline = yield* fixture(() =>
-          Effect.succeed({
-            stderr: text(
-              "error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com",
-            ),
-            exitCode: exit(1),
-          }),
+        const offline = yield* fixture(
+          () => Effect.die("Unexpected gh command"),
+          undefined,
+          undefined,
+          () => "offline",
         );
 
         const clock = yield* retryClock();
@@ -205,10 +279,13 @@ describe("GitHub SDK boundary", () => {
         expect(yield* Fiber.join(fiber)).toBeInstanceOf(
           NetworkUnavailableError,
         );
-        expect(offline.commands).toHaveLength(11);
+        expect(offline.requests).toHaveLength(11);
 
-        const denied = yield* fixture(() =>
-          Effect.succeed({ stderr: text("HTTP 403"), exitCode: exit(1) }),
+        const denied = yield* fixture(
+          () => Effect.die("Unexpected gh command"),
+          undefined,
+          undefined,
+          () => ({ status: 403, body: { message: "Forbidden" } }),
         );
 
         expect(
@@ -216,26 +293,17 @@ describe("GitHub SDK boundary", () => {
         ).toMatchObject({
           status: 403,
         });
-        expect(denied.commands).toHaveLength(1);
+        expect(denied.requests).toHaveLength(1);
       }),
   );
 
   it.effect("sends ref mutations as JSON without automatic retries", () =>
     Effect.gen(function* () {
-      let input = "";
-
       const fake = yield* fixture(
-        () =>
-          Effect.succeed({
-            stdin: Sink.forEach((chunk: Uint8Array) =>
-              Effect.sync(() => {
-                input += new TextDecoder().decode(chunk);
-              }),
-            ),
-            stderr: text("HTTP 503"),
-            exitCode: exit(1),
-          }),
-        { GH_TOKEN: "test-token" },
+        () => Effect.die("Unexpected gh command"),
+        undefined,
+        undefined,
+        () => ({ status: 503, body: { message: "Unavailable" } }),
       );
 
       const endpoint = "repos/org/repo/git/refs/heads/state";
@@ -252,31 +320,27 @@ describe("GitHub SDK boundary", () => {
           ),
         ),
       ).toMatchObject({ status: 503, retryable: true });
-      expect(fake.commands).toHaveLength(1);
-      expect(fake.commands[0]?.args).toEqual([
-        "api",
-        "--method",
-        "PATCH",
-        "--input",
-        "-",
-        "--allow-escape-sequences",
-        "--",
-        endpoint,
+      expect(fake.requests).toEqual([
+        {
+          method: "PATCH",
+          path: endpoint,
+          authorization: "Bearer test-token",
+          body: { sha: "abc", force: false },
+        },
       ]);
-      expect(fake.commands[0]?.options.env?.GH_TOKEN).toBe("test-token");
-      expect(JSON.parse(input)).toEqual({ sha: "abc", force: false });
     }),
   );
 
   it.effect("decodes typed responses and reports schema mismatches", () =>
     Effect.gen(function* () {
-      const fake = yield* fixture((command) =>
-        Effect.succeed({
-          stdout: text(
-            command.args.includes("malformed")
-              ? "not json"
-              : ' \n[{"sha":"abc"}]\n',
-          ),
+      const fake = yield* fixture(
+        () => Effect.die("Unexpected gh command"),
+        undefined,
+        undefined,
+        (request) => ({
+          body: request.path.includes("malformed")
+            ? "not json"
+            : [{ sha: "abc" }],
         }),
       );
 
@@ -291,13 +355,7 @@ describe("GitHub SDK boundary", () => {
           Api.json({ endpoint, method: "GET" }, Commits),
         ),
       ).toEqual([{ sha: "abc" }]);
-      expect(fake.commands[0]?.args).toEqual([
-        "api",
-        "--method",
-        "GET",
-        "--",
-        endpoint,
-      ]);
+      expect(fake.requests[0]).toMatchObject({ method: "GET", path: endpoint });
 
       const malformed = yield* Effect.flip(
         fake.github.read(
@@ -313,8 +371,7 @@ describe("GitHub SDK boundary", () => {
         retryable: false,
         decode: true,
       });
-      expect(fake.commands).toHaveLength(2);
-      expect(fake.releases()).toBe(2);
+      expect(fake.requests).toHaveLength(2);
     }),
   );
 
@@ -324,22 +381,28 @@ describe("GitHub SDK boundary", () => {
     {},
   ]) {
     it.effect(
-      `preserves authentication with ${Object.keys(config).join(" and ") || "inherited gh config"}`,
+      `preserves authentication with ${Object.keys(config).join(" and ") || "the gh CLI's token"}`,
       () =>
         Effect.gen(function* () {
           const fake = yield* fixture(
-            () => Effect.succeed({ stdout: version("2.81.0") }),
+            (command) =>
+              Effect.succeed({
+                stdout:
+                  command.args[0] === "auth"
+                    ? text("cli-token\n")
+                    : version("2.81.0"),
+              }),
             config,
+            undefined,
+            () => ({ body: rateLimitBody }),
           );
 
-          expect(yield* fake.github.read("gh --version", Cli.version())).toBe(
-            "2.81.0",
-          );
-          yield* Stream.runDrain(
-            fake.github.stream(
-              "gh run watch 42",
-              watch({ cwd: "/repo", timeout: null }),
-            ),
+          expect(
+            yield* fake.github.read("gh --version", Version.version()),
+          ).toBe("2.81.0");
+          yield* fake.github.read(
+            "GET rate_limit",
+            Api.empty({ endpoint: "rate_limit", method: "GET" }),
           );
 
           for (const command of fake.commands) {
@@ -359,8 +422,15 @@ describe("GitHub SDK boundary", () => {
             );
           }
 
-          expect(fake.commands[0]?.options.cwd).toBeUndefined();
-          expect(fake.commands[1]?.options.cwd).toBe("/repo");
+          expect(fake.commands.map(({ args }) => args)).toEqual([
+            ...((config.GH_TOKEN ?? config.GITHUB_TOKEN)
+              ? []
+              : [["auth", "token"]]),
+            ["--version"],
+          ]);
+          expect(fake.requests[0]?.authorization).toBe(
+            `Bearer ${config.GH_TOKEN ?? config.GITHUB_TOKEN ?? "cli-token"}`,
+          );
         }),
     );
   }
@@ -380,7 +450,7 @@ describe("GitHub SDK boundary", () => {
       const clock = yield* retryClock();
 
       const fiber = yield* fake.github
-        .read("gh --version", Cli.version())
+        .read("gh --version", Version.version())
         .pipe(
           Effect.provideService(Clock.Clock, clock.clock),
           Effect.flip,
@@ -422,7 +492,7 @@ describe("GitHub SDK boundary", () => {
         const clock = yield* retryClock();
 
         const fiber = yield* fake.github
-          .read("gh --version", Cli.version())
+          .read("gh --version", Version.version())
           .pipe(
             Effect.provideService(Clock.Clock, clock.clock),
             Effect.forkScoped,
@@ -437,8 +507,11 @@ describe("GitHub SDK boundary", () => {
 
   it.effect("never replays mutations", () =>
     Effect.gen(function* () {
-      const fake = yield* fixture(() =>
-        Effect.succeed({ stderr: text("HTTP 503"), exitCode: exit(1) }),
+      const fake = yield* fixture(
+        () => Effect.die("Unexpected gh command"),
+        undefined,
+        undefined,
+        () => ({ status: 503, body: { message: "Unavailable" } }),
       );
 
       const repository = "org/repo";
@@ -462,7 +535,7 @@ describe("GitHub SDK boundary", () => {
         ).toMatchObject({ status: 503, retryable: true });
       }
 
-      expect(fake.commands).toHaveLength(6);
+      expect(fake.requests).toHaveLength(6);
     }),
   );
 
@@ -477,7 +550,9 @@ describe("GitHub SDK boundary", () => {
         );
 
         expect(
-          yield* Effect.flip(fake.github.read("gh --version", Cli.version())),
+          yield* Effect.flip(
+            fake.github.read("gh --version", Version.version()),
+          ),
         ).toMatchObject({
           exitCode: 1,
           retryable: false,
@@ -494,10 +569,10 @@ describe("GitHub SDK boundary", () => {
         const fake = yield* fixture(
           () =>
             Effect.succeed({ stderr: text("rate limit"), exitCode: exit(1) }),
-          { SKILL_MAINTENANCE_GITHUB_RETRIES: retries },
+          { GH_TOKEN: "test-token", SKILL_MAINTENANCE_GITHUB_RETRIES: retries },
         );
 
-        yield* Effect.flip(fake.github.read("gh --version", Cli.version()));
+        yield* Effect.flip(fake.github.read("gh --version", Version.version()));
         expect(fake.commands).toHaveLength(1);
       }),
     );
@@ -601,7 +676,7 @@ describe("GitHub SDK boundary", () => {
 
         // Timeouts are transient, so use the non-retrying path to see one attempt.
         const fiber = yield* fake.github
-          .write("gh --version", Cli.version({ timeout: "5 seconds" }))
+          .write("gh --version", Version.version({ timeout: "5 seconds" }))
           .pipe(Effect.flip, Effect.forkScoped);
 
         yield* Deferred.await(fake.spawned);
@@ -621,7 +696,7 @@ describe("GitHub SDK boundary", () => {
       Effect.gen(function* () {
         const fake = yield* fixture(
           () => Effect.succeed({ stdout: Stream.never }),
-          {},
+          undefined,
           { timeout: "1 second" },
         );
 

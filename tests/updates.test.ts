@@ -393,12 +393,29 @@ describe("versioned update reports", () => {
         const report = yield* buildUpdateReport(root).pipe(
           Effect.provide(
             githubLayer({
-              run: () =>
-                Effect.succeed(
-                  JSON.stringify({ tagName: "v2", url: "https://release" }),
-                ),
               apiJson: (endpoint) => {
                 endpoints.push(endpoint);
+
+                if (endpoint.endsWith("/releases/latest"))
+                  return Effect.succeed({
+                    id: 1,
+                    node_id: "RE_1",
+                    tag_name: "v2",
+                    name: "v2",
+                    html_url: "https://release",
+                    url: "https://api.github.com/repos/org/repo/releases/1",
+                    upload_url:
+                      "https://uploads.github.com/repos/org/repo/releases/1/assets",
+                    tarball_url: null,
+                    zipball_url: null,
+                    author: { node_id: "U_1", login: "org" },
+                    draft: false,
+                    prerelease: false,
+                    target_commitish: "main",
+                    created_at: "2026-11-01T00:00:00Z",
+                    published_at: "2026-11-01T00:00:00Z",
+                    assets: [],
+                  });
 
                 return Effect.succeed(
                   endpoint.includes("/compare/")

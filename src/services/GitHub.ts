@@ -1,26 +1,37 @@
 import {
-  Cli,
-  Gh,
-  Issue,
+  Auth,
+  GitHub as GitHubApi,
+  GitHubTimeoutError,
   RateLimit,
+  httpStatus as apiHttpStatus,
+  isTransient as isApiTransient,
+  layerHttpClient,
+  type GitHubError as GitHubApiError,
+} from "@timmo001/effect-gh";
+import {
+  Gh,
+  Version,
   httpStatus,
   isTransient,
   type GhError,
   type GhOptions,
   type Interface as GhInterface,
-} from "@timmo001/effect-gh";
+} from "@timmo001/effect-gh/cli";
 import {
   Config,
   Context,
   Effect,
+  FileSystem,
   Layer,
   Match,
   Option,
   Redacted,
   Schedule,
   Schema,
+  Scope,
   Stream,
 } from "effect";
+import { HttpClient } from "effect/http";
 
 export class GitHubError extends Schema.TaggedError<GitHubError>()(
   "GitHubError",
@@ -32,6 +43,8 @@ export class GitHubError extends Schema.TaggedError<GitHubError>()(
     retryable: Schema.Boolean,
     /** The response did not match the operation's schema. */
     decode: Schema.optionalKey(Schema.Boolean),
+    /** GitHub could not be reached, or did not answer in time. */
+    network: Schema.optionalKey(Schema.Boolean),
   },
 ) {}
 
@@ -54,27 +67,31 @@ export interface GitHubService {
   readonly read: <A, R>(
     label: string,
     operation: Effect.Effect<A, GhOperationError, R>,
-  ) => Effect.Effect<A, GitHubError, Exclude<R, Gh>>;
+  ) => Effect.Effect<A, GitHubError, Provided<R>>;
   /** Run an effect-gh mutation. A failed mutation may have applied, so it is never retried. */
   readonly write: <A, R>(
     label: string,
     operation: Effect.Effect<A, GhOperationError, R>,
-  ) => Effect.Effect<A, GitHubError, Exclude<R, Gh>>;
+  ) => Effect.Effect<A, GitHubError, Provided<R>>;
   /** Run an effect-gh stream, such as a run watch. Streams are never replayed. */
   readonly stream: <A, R>(
     label: string,
     operation: Stream.Stream<A, GhOperationError, R>,
-  ) => Stream.Stream<A, GitHubError, Exclude<R, Gh>>;
+  ) => Stream.Stream<A, GitHubError, Provided<R>>;
 }
 
-/** Failures effect-gh operations can raise, including rejected inputs. */
-export type GhOperationError = GhError | Issue.InvalidInput;
+/** What an operation still needs once this service provides gh and the API. */
+type Provided<R> = Exclude<Exclude<R, GitHubApi>, Gh>;
+
+/** Failures effect-gh operations can raise: gh CLI runs and API requests. */
+export type GhOperationError = GhError | GitHubApiError;
 
 const isNetworkFailure = (error: GitHubError) =>
-  error.status === null &&
-  /connection reset|could not resolve host|error connecting to|no such host|temporary failure in name resolution|network is unreachable|no route to host|failed to connect|connection timed out|timed out after|tls handshake/i.test(
-    error.stderr,
-  );
+  error.network === true ||
+  (error.status === null &&
+    /connection reset|could not resolve host|error connecting to|no such host|temporary failure in name resolution|network is unreachable|no route to host|failed to connect|connection timed out|timed out after|tls handshake/i.test(
+      error.stderr,
+    ));
 
 // Git transport drops that effect-gh's network pattern does not cover.
 const isGitTransportDrop = (stderr: string) =>
@@ -82,22 +99,14 @@ const isGitTransportDrop = (stderr: string) =>
     stderr,
   );
 
+const causeMessage = (cause: unknown) =>
+  cause instanceof Error ? cause.message : String(cause);
+
 /** Map an effect-gh failure into the domain error. */
 export const fromGhError = (
   command: string,
   error: GhOperationError,
 ): GitHubError =>
-  error instanceof Issue.InvalidInput
-    ? new GitHubError({
-        command,
-        exitCode: 0,
-        stderr: String(error.cause),
-        status: null,
-        retryable: false,
-      })
-    : fromCommandError(command, error);
-
-const fromCommandError = (command: string, error: GhError) =>
   Match.value(error).pipe(
     Match.tags({
       GhCommandError: (error) =>
@@ -149,6 +158,65 @@ const fromCommandError = (command: string, error: GhError) =>
           status: null,
           retryable: false,
         }),
+      GitHubHttpError: (error) =>
+        new GitHubError({
+          command,
+          exitCode: 1,
+          stderr: `${error.message} (HTTP ${error.status})`,
+          status: error.status,
+          retryable: isApiTransient(error),
+        }),
+      GitHubGraphQLError: (error) =>
+        new GitHubError({
+          command,
+          exitCode: 1,
+          stderr: error.errors.map((entry) => entry.message).join("; "),
+          status: Option.getOrNull(apiHttpStatus(error)),
+          retryable: isApiTransient(error),
+        }),
+      GitHubNetworkError: (error) =>
+        new GitHubError({
+          command,
+          exitCode: -1,
+          stderr: `GitHub could not be reached: ${causeMessage(error.cause)}`,
+          status: null,
+          retryable: isApiTransient(error),
+          network: true,
+        }),
+      GitHubTimeoutError: (error) =>
+        new GitHubError({
+          command,
+          exitCode: -1,
+          stderr: `Request timed out after ${error.timeoutMs}ms`,
+          status: null,
+          retryable: isApiTransient(error),
+          network: true,
+        }),
+      GitHubDecodeError: (error) =>
+        new GitHubError({
+          command,
+          exitCode: 0,
+          stderr: causeMessage(error.cause),
+          status: null,
+          retryable: false,
+          decode: true,
+        }),
+      GitHubInvalidOptionsError: (error) =>
+        new GitHubError({
+          command,
+          exitCode: 0,
+          stderr: causeMessage(error.cause),
+          status: null,
+          retryable: false,
+        }),
+      GitHubFileError: (error) =>
+        new GitHubError({
+          command,
+          exitCode: 0,
+          stderr: causeMessage(error.cause),
+          status: null,
+          retryable: false,
+        }),
     }),
     Match.exhaustive,
   );
@@ -173,18 +241,26 @@ const withEnv = (
   };
 };
 
+const probeTimeoutMs = 2000;
+
 export class GitHub extends Context.Service<GitHub, GitHubService>()(
   "skill-maintenance/GitHub",
 ) {
+  /**
+   * API requests use `GH_TOKEN` or `GITHUB_TOKEN`, or else the token gh is
+   * signed in with, read on the first request.
+   */
   static readonly layer = Layer.effect(
     GitHub,
     Effect.gen(function* () {
       const gh = yield* Gh;
-      const token = yield* Config.option(Config.Redacted("GH_TOKEN"));
+      const scope = yield* Scope.Scope;
 
-      const fallbackToken = yield* Config.option(
-        Config.Redacted("GITHUB_TOKEN"),
-      );
+      const services = yield* Effect.context<
+        HttpClient.HttpClient | FileSystem.FileSystem
+      >();
+
+      const token = yield* Config.option(Auth.Token.fromEnv);
 
       const retries = yield* Config.Int(
         "SKILL_MAINTENANCE_GITHUB_RETRIES",
@@ -193,22 +269,48 @@ export class GitHub extends Context.Service<GitHub, GitHubService>()(
         Config.map((value) => Math.max(0, value)),
       );
 
-      const env = token.pipe(
-        Option.orElse(() => fallbackToken),
-        Option.map((value) => ({ GH_TOKEN: Redacted.value(value) })),
-        Option.getOrUndefined,
+      const service = withEnv(
+        gh,
+        token.pipe(
+          Option.map((value) => ({ GH_TOKEN: Redacted.value(value) })),
+          Option.getOrUndefined,
+        ),
       );
 
-      const service = withEnv(gh, env);
+      const connect = yield* Effect.cached(
+        Option.match(token, {
+          onSome: Effect.succeed,
+          onNone: () =>
+            Auth.Token.fromGhCli().pipe(Effect.provideService(Gh, service)),
+        }).pipe(
+          Effect.flatMap((token) =>
+            Layer.buildWithScope(
+              layerHttpClient({ token, userAgent: "skill-maintenance" }),
+              scope,
+            ),
+          ),
+          Effect.provideContext(services),
+          Effect.map((context) => Context.get(context, GitHubApi)),
+        ),
+      );
 
       const write: GitHubService["write"] = (label, operation) =>
-        operation.pipe(
+        connect.pipe(
+          Effect.flatMap((api) =>
+            operation.pipe(Effect.provideService(GitHubApi, api)),
+          ),
           Effect.provideService(Gh, service),
           Effect.mapError((error) => fromGhError(label, error)),
         );
 
       const stream: GitHubService["stream"] = (label, operation) =>
-        operation.pipe(
+        Stream.unwrap(
+          connect.pipe(
+            Effect.map((api) =>
+              operation.pipe(Stream.provideService(GitHubApi, api)),
+            ),
+          ),
+        ).pipe(
           Stream.provideService(Gh, service),
           Stream.mapError((error) => fromGhError(label, error)),
         );
@@ -224,8 +326,16 @@ export class GitHub extends Context.Service<GitHub, GitHubService>()(
 
       const waitForNetwork = Effect.fn("GitHub.waitForNetwork")(function* () {
         yield* write(
-          "gh api rate_limit",
-          RateLimit.get("core", { timeout: "2 seconds" }),
+          "GET rate_limit",
+          RateLimit.get("core").pipe(
+            Effect.timeoutOrElse({
+              duration: probeTimeoutMs,
+              orElse: () =>
+                Effect.fail(
+                  new GitHubTimeoutError({ timeoutMs: probeTimeoutMs }),
+                ),
+            }),
+          ),
         ).pipe(
           // Timer runs missed during suspend start at resume, before Wi-Fi
           // reconnects, so allow about a minute for the connection.
@@ -249,7 +359,7 @@ export class GitHub extends Context.Service<GitHub, GitHubService>()(
       });
 
       const isAvailable = Effect.fn("GitHub.isAvailable")(function* () {
-        return yield* Cli.version().pipe(
+        return yield* Version.version().pipe(
           Effect.provideService(Gh, service),
           Effect.as(true),
           Effect.catchTag("GhCommandError", () => Effect.succeed(false)),

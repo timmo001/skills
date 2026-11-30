@@ -1,11 +1,18 @@
 import {
+  GitHub as GitHubApi,
+  GitHubDecodeError,
+  GitHubHttpError,
+  GitHubNetworkError,
+  type RestRequest,
+} from "@timmo001/effect-gh";
+import {
   Gh,
   GhCommandError,
   GhDecodeError,
   type GhChunk,
   type GhOptions,
-} from "@timmo001/effect-gh";
-import { Effect, Predicate, Schema, Stream } from "effect";
+} from "@timmo001/effect-gh/cli";
+import { Effect, Option, Schema, Stream } from "effect";
 import {
   GitHub,
   GitHubError,
@@ -13,29 +20,29 @@ import {
   type GitHubService,
 } from "../../src/services/GitHub.js";
 
-/** A `gh api` request as the fake sees it. */
+/** A REST request as the fake sees it. */
 export interface FakeApiRequest {
   readonly method: string;
   readonly body?: Schema.Json;
 }
 
-/** Handlers for the gh commands the real effect-gh operations send. */
+/** Handlers for the gh commands and API requests the real effect-gh operations send. */
 export interface FakeGitHubHandlers {
-  /** Non-API commands; returns stdout. */
+  /** gh CLI commands; returns stdout. */
   readonly run?: (
     args: readonly string[],
   ) => Effect.Effect<string, GitHubError>;
-  /** `gh api` requests read as text or with no body (`Api.text`, `Api.empty`). */
+  /** API requests read as text or with no body (`Api.text`, `Api.empty`). */
   readonly api?: (
     endpoint: string,
     request: FakeApiRequest,
   ) => Effect.Effect<string, GitHubError>;
-  /** `gh api` requests decoded as JSON (`Api.json`); falls back to `api`. */
+  /** API requests decoded as JSON (`Api.json`, `Api.pages`); falls back to `api`. */
   readonly apiJson?: (
     endpoint: string,
     request: FakeApiRequest,
   ) => Effect.Effect<Schema.Json, GitHubError>;
-  /** Streaming commands such as `gh run watch`. */
+  /** Streaming gh commands. */
   readonly stream?: (
     args: readonly string[],
     options: GhOptions | undefined,
@@ -54,47 +61,92 @@ const toGhError = (error: GitHubError) =>
     stderrTruncated: false,
   });
 
+/** An answered status becomes an HTTP error, anything else a network failure. */
+const toApiError = (request: RestRequest) => (error: GitHubError) =>
+  error.status === null
+    ? new GitHubNetworkError({ cause: new Error(error.stderr) })
+    : new GitHubHttpError({
+        status: error.status,
+        method: request.method,
+        url: request.endpoint,
+        message: error.stderr,
+        documentationUrl: null,
+        retryAfter: null,
+        rateLimit: null,
+      });
+
 const unexpected = (kind: string) => (args: readonly string[] | string) =>
   Effect.die(`Unexpected ${kind}: ${String(args)}`);
 
 /**
  * A GitHub service that runs the real typed effect-gh operations against
- * handlers, so tests still see the exact argv each operation sends.
+ * handlers, so tests still see the exact argv and endpoint each one sends.
  */
 export function fakeGitHub(handlers: FakeGitHubHandlers = {}): GitHubService {
-  const respond = (
-    args: readonly string[],
-    options: GhOptions | undefined,
-    json: boolean,
-  ): Effect.Effect<string, GitHubError> => {
-    if (args[0] !== "api") return (handlers.run ?? unexpected("gh"))(args);
-    const endpoint = args.at(-1) ?? "";
-    const method = args[args.indexOf("--method") + 1] ?? "GET";
+  const run = handlers.run ?? unexpected("gh");
 
-    const body = Predicate.isString(options?.stdin)
-      ? Schema.decodeUnknownSync(Schema.fromJsonString(Schema.Json))(
-          options.stdin,
-        )
-      : undefined;
+  const toRequest = (request: RestRequest): FakeApiRequest => ({
+    method: request.method,
+    ...(request.body !== undefined && { body: request.body }),
+  });
 
-    const request = { method, ...(body !== undefined && { body }) };
+  const respondText = (request: RestRequest) =>
+    (handlers.api
+      ? handlers.api(request.endpoint, toRequest(request))
+      : (handlers.apiJson ?? unexpected("API request"))(
+          request.endpoint,
+          toRequest(request),
+        ).pipe(Effect.map((value) => JSON.stringify(value)))
+    ).pipe(Effect.mapError(toApiError(request)));
 
-    if (handlers.apiJson && (json || !handlers.api))
-      return handlers
-        .apiJson(endpoint, request)
-        .pipe(Effect.map((value) => JSON.stringify(value)));
+  const respondJson = (request: RestRequest) =>
+    handlers.apiJson
+      ? handlers
+          .apiJson(request.endpoint, toRequest(request))
+          .pipe(Effect.mapError(toApiError(request)))
+      : respondText(request).pipe(
+          Effect.flatMap((text) =>
+            Schema.decodeUnknownEffect(Schema.fromJsonString(Schema.Json))(
+              text,
+            ).pipe(
+              Effect.mapError((cause) => new GitHubDecodeError({ cause })),
+            ),
+          ),
+        );
 
-    return (handlers.api ?? unexpected("gh api"))(endpoint, request);
-  };
+  const decode = <S extends Schema.Constraint>(schema: S, value: Schema.Json) =>
+    Schema.decodeUnknownEffect(schema)(value).pipe(
+      Effect.mapError((cause) => new GitHubDecodeError({ cause })),
+    );
+
+  const api = GitHubApi.of({
+    send: (request) =>
+      respondText(request).pipe(
+        Effect.map((text) => ({ status: 200, headers: {}, text })),
+      ),
+    rest: (request, schema) =>
+      respondJson(request).pipe(
+        Effect.flatMap((value) => decode(schema, value)),
+      ),
+    restPages: (request, schema) =>
+      Stream.fromEffect(
+        respondJson(request).pipe(
+          Effect.flatMap((value) => decode(schema, value)),
+        ),
+      ),
+    graphql: (query) => Effect.die(`Unexpected GraphQL request: ${query}`),
+    upload: (input) => Effect.die(`Unexpected upload: ${input.path}`),
+    rateLimit: () => Effect.succeed(Option.none()),
+  });
 
   const gh = Gh.of({
-    execute: (args, options) =>
-      respond(args, options, false).pipe(
+    execute: (args) =>
+      run(args).pipe(
         Effect.map((stdout) => ({ stdout, stderr: "", exitCode: 0 })),
         Effect.mapError(toGhError),
       ),
-    json: (args, schema, options) =>
-      respond(args, options, true).pipe(
+    json: (args, schema) =>
+      run(args).pipe(
         Effect.mapError(toGhError),
         Effect.flatMap((stdout) =>
           Schema.decodeEffect(Schema.fromJsonString(schema))(stdout).pipe(
@@ -112,6 +164,7 @@ export function fakeGitHub(handlers: FakeGitHubHandlers = {}): GitHubService {
 
   const write: GitHubService["write"] = (label, operation) =>
     operation.pipe(
+      Effect.provideService(GitHubApi, api),
       Effect.provideService(Gh, gh),
       Effect.mapError((error) => fromGhError(label, error)),
     );
@@ -123,6 +176,7 @@ export function fakeGitHub(handlers: FakeGitHubHandlers = {}): GitHubService {
     write,
     stream: (label, operation) =>
       operation.pipe(
+        Stream.provideService(GitHubApi, api),
         Stream.provideService(Gh, gh),
         Stream.mapError((error) => fromGhError(label, error)),
       ),

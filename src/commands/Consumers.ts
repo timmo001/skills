@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
-import { Api, Repository } from "@timmo001/effect-gh";
+import { Api } from "@timmo001/effect-gh";
+import { Gh, Repository } from "@timmo001/effect-gh/cli";
 import {
   Console,
   Effect,
@@ -803,10 +804,22 @@ const startEdit = Effect.fn("Consumers.startEdit")(function* (
 
   const target =
     repository ??
-    (yield* github.read("gh repo view", Repository.view()).pipe(
-      Effect.map((info) => info.nameWithOwner),
-      consumersError("repository.detect"),
-    ));
+    (yield* github
+      .read(
+        "gh repo view",
+        Effect.gen(function* () {
+          const gh = yield* Gh;
+
+          return yield* gh.json(
+            ["repo", "view", "--json", "nameWithOwner"],
+            Schema.Struct({ nameWithOwner: Schema.String }),
+          );
+        }),
+      )
+      .pipe(
+        Effect.map((info) => info.nameWithOwner),
+        consumersError("repository.detect"),
+      ));
 
   if (yield* git("status", "--porcelain", "--", CONSUMERS_FILE))
     return yield* editError(`${CONSUMERS_FILE} has uncommitted changes`);

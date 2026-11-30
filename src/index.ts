@@ -1,8 +1,9 @@
 #!/usr/bin/env bun
 import { NodeRuntime, NodeServices } from "@effect/platform-node";
-import { layer as ghLayer } from "@timmo001/effect-gh";
+import { layer as ghLayer } from "@timmo001/effect-gh/cli";
 import { Effect, Layer } from "effect";
 import { CliConfig, CliError, Command } from "effect/cli";
+import { FetchHttpClient } from "effect/http";
 import { skillMaintenanceCommand } from "./cli/spec.js";
 import { CommandExecutor } from "./services/CommandExecutor.js";
 import {
@@ -18,6 +19,7 @@ const commandExecutorLayer = CommandExecutor.layer.pipe(
 
 const githubLayer = GitHub.layer.pipe(
   Layer.provide(ghLayer()),
+  Layer.provide(FetchHttpClient.layer),
   Layer.provide(NodeServices.layer),
 );
 
