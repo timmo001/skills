@@ -42,6 +42,7 @@
         "change-review-handoff",
         "ci-loop",
         "decision-models",
+        "github-bot-posts",
         "github-development-rulesets",
         "github-repository-setup",
         "herdr-workflows",
