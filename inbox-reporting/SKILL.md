@@ -11,7 +11,7 @@ The user follows and steers from the Inbox and chat while the work runs; the ter
 
 If the Inbox's own instructions say it is for code review only (started with `plannotator inbox --review`, with Full Inbox off), use it only for reviews and replies in a review's thread, and send updates and questions in the chat instead.
 
-If the Inbox tool answers that the person turned it off for this session (`/plannotator-inbox off`), don't retry: send updates and questions in the chat as plain text until they turn it back on. Reading a thread and searching still work.
+If the Inbox tool answers that the person turned it off for this session (`/plannotator-inbox off`, or the session started with `PLANNOTATOR_INBOX=off`), don't retry: send updates and questions in the chat as plain text until they turn it back on. Reading a thread and searching still work.
 
 ## Thread
 
