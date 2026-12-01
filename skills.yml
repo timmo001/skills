@@ -332,7 +332,7 @@ skills:
   review-stages:
     tools:
       - repo: backnotprop/plannotator
-        reviewed: "v0.29.9"
+        reviewed: "v0.29.10"
   session-coordination:
     tools:
       - repo: herdrdev/herdr
