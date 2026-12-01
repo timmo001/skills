@@ -15,7 +15,7 @@ Post as the bot only when the user asks for it. Every other post, comment, reply
 
 `pr_comment`, `pr_review`, `review_thread_reply`, `issue_comment`, `discussion_comment` and `comment_edit` take `as: "bot"`. Editing a bot comment needs `as: "bot"` too, as only the bot can edit its own comments.
 
-Attachments aren't supported as the bot: link to files instead, or post the attachment as the user.
+Attachments work as the bot too: pass them in the write's `attachments` with `as: "bot"`, as for any other write. GitHub only accepts an upload against a public repository the token can write to, and the bot can't write to most repositories it posts in, so they upload as the bot against the public repository in the plugin's `bot.uploadRepository`.
 
 ## Steps
 
@@ -30,10 +30,12 @@ Attachments aren't supported as the bot: link to files instead, or post the atta
 
 3. **Show the user the exact text** and post only once they say go, as an Inbox question in the work's thread when the Inbox is available, and in chat. A request to "comment as the bot" is not approval of text they haven't seen.
 4. **Post** with the tool and `as: "bot"`. The `gh.bot` permission prompt shows the text again before it posts.
-5. **Give the user the link** the tool returns. The tool has already checked that the token belongs to the configured bot.
+5. **Check each attachment loads** when signed out: `curl -sS -o /dev/null -w "%{http_code}\n" <url>` gives 302, not 404. An asset can 404 for a minute after the post, so wait before treating it as a failure.
+6. **Give the user the link** the tool returns. The tool has already checked that the token belongs to the configured bot.
 
 ## When it fails
 
 - **No bot is set up**, or the options are invalid: say so, with the tool's message. Don't post as the user instead, and don't look for a token in the shell, the environment or a password manager.
 - **The tool has no `as` input**: the running plugin predates bot posts. OpenCode checks `#main` plugins on startup and every 24 hours; `opencode plugin update '<the plugin's configured target>'` fetches and reloads it now.
 - **The token command fails**, for example a password manager that wasn't approved: report the tool's message and ask the user to approve it or fix the command.
+- **An attachment upload fails with a 404**: the bot has no `uploadRepository`, or can't write to it. Report it and ask the user to set `bot.uploadRepository` to a public repository the bot owns. Don't post the attachment as the user instead, unless they ask.
