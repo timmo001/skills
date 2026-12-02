@@ -203,11 +203,12 @@ export const renderSkillsSchema = () => {
 export const decodeSkillsFile = Effect.fn("Skills.decode")(function* (
   text: string,
 ) {
-  const yaml = yield* Effect.try({
-    try: () => Yaml.parse(text),
-    catch: (cause) =>
-      new MetadataError({ operation: "skills.yaml", message: String(cause) }),
-  });
+  const yaml = yield* Effect.fromResult(Yaml.parse(text)).pipe(
+    Effect.mapError(
+      (cause) =>
+        new MetadataError({ operation: "skills.yaml", message: String(cause) }),
+    ),
+  );
 
   return yield* Schema.decodeUnknownEffect(SkillsFile)(yaml, {
     onExcessProperty: "error",

@@ -353,14 +353,14 @@ export const readConsumers = Effect.fn("Consumers.read")(function* (
     .readFileString(path.join(root, CONSUMERS_FILE))
     .pipe(consumersError("consumers.read"));
 
-  const config = yield* Effect.try({
-    try: () => Yaml.parse(raw),
-    catch: (cause) =>
-      new ConsumersError({
-        operation: "consumers.yaml",
-        message: String(cause),
-      }),
-  }).pipe(
+  const config = yield* Effect.fromResult(Yaml.parse(raw)).pipe(
+    Effect.mapError(
+      (cause) =>
+        new ConsumersError({
+          operation: "consumers.yaml",
+          message: String(cause),
+        }),
+    ),
     Effect.flatMap(Schema.decodeUnknownEffect(ConsumersFile)),
     consumersError("consumers.decode"),
   );

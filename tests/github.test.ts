@@ -165,6 +165,10 @@ const fixture = Effect.fn("Test.githubFixture")(function* (
           const handle = ChildProcessSpawner.makeHandle({
             pid: ChildProcessSpawner.ProcessId(1),
             exitCode: exit(0),
+            exitStatus: Effect.map(exit(0), (code) => ({
+              _tag: "Exited" as const,
+              code,
+            })),
             isRunning: Effect.succeed(false),
             kill: () => Effect.void,
             stdin: Sink.drain,
