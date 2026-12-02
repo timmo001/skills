@@ -49,7 +49,7 @@ skills:
   browser-access:
     tools:
       - repo: backnotprop/plannotator
-        reviewed: "v0.29.15"
+        reviewed: "v0.29.16"
   change-review-handoff:
     tools:
       - repo: backnotprop/plannotator
