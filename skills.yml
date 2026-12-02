@@ -267,7 +267,7 @@ skills:
   pitchfork-dev-servers:
     tools:
       - repo: jdx/pitchfork
-        reviewed: "v2.36.0"
+        reviewed: "v2.37.0"
   plan:
     tools:
       - repo: backnotprop/plannotator
