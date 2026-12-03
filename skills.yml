@@ -63,8 +63,8 @@ skills:
       distribution: external
   context-cli:
     import:
-      upstreamSha: 5f44e240688afd3a4099d12a2c0fe927d7328905
-      origin: "https://github.com/timmo001/context/tree/main/.agents/skills/context-cli"
+      upstreamSha: 00d0869a70f9168aa349782549fbe0e4c91d2392
+      origin: "https://github.com/timmo001/context/tree/main/skills/context-cli"
       license: "Apache-2.0"
       localEdits: []
       distribution: external
@@ -242,8 +242,8 @@ skills:
       distribution: external
   notes-cli:
     import:
-      upstreamSha: cddc638be365bb06776d5f61585ad44c898f9a7c
-      origin: "https://github.com/timmo001/notes/tree/main/.agents/skills/notes-cli"
+      upstreamSha: d35837ac3171f59c0e3dd960df483950b562d1a1
+      origin: "https://github.com/timmo001/notes/tree/main/skills/notes-cli"
       license: "Apache-2.0"
       localEdits: []
       distribution: external

@@ -68,8 +68,8 @@
       "source": {
         "source": "git-subdir",
         "url": "timmo001/context",
-        "path": ".agents/skills/context-cli",
-        "sha": "5f44e240688afd3a4099d12a2c0fe927d7328905"
+        "path": "skills/context-cli",
+        "sha": "00d0869a70f9168aa349782549fbe0e4c91d2392"
       }
     },
     {
@@ -323,8 +323,8 @@
       "source": {
         "source": "git-subdir",
         "url": "timmo001/notes",
-        "path": ".agents/skills/notes-cli",
-        "sha": "cddc638be365bb06776d5f61585ad44c898f9a7c"
+        "path": "skills/notes-cli",
+        "sha": "d35837ac3171f59c0e3dd960df483950b562d1a1"
       }
     },
     {

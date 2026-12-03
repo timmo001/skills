@@ -11,7 +11,7 @@
 
 ## Tool-Owned Skills
 
-- `timmo001/context` owns `.agents/skills/context-cli/` and `.agents/skills/context-mcp/`; `timmo001/notes` owns `.agents/skills/notes-cli/` and `.agents/skills/notes-mcp/`.
+- `timmo001/context` owns `skills/context-cli/` and `skills/context-mcp/`; `timmo001/notes` owns `skills/notes-cli/` and `skills/notes-mcp/`.
 - Import only `context-cli` and `notes-cli` here, as `external` imports with no local content edits. Do not import either MCP skill. `git-context` and `handoff` own the surrounding Git and handoff workflows and route CLI operations to those imports.
 - `skills.yml` records each origin and reviewed source commit; imported `SKILL.md` files carry no provenance comments.
 - Update order: source repository commit and push -> `./dist/skill-maintenance import <name> --apply` here -> catalogue regeneration and validation -> skills commit and push. Machines pick up the new `main` on their next `dot up skills`.
