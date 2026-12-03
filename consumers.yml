@@ -390,3 +390,16 @@ repositories:
       - testing
       - types-enforce-ts
       - writing-style
+  timmo001/ha-card-camera-views:
+    skills:
+      - changeset-scope
+      - code-review
+      - effect-principles
+      - home-assistant-frontend
+      - home-assistant-lit-rendering
+      - lit-rendering
+      - skill-prefixes
+      - task-runners
+      - testing
+      - types-enforce-ts
+      - writing-style
