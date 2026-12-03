@@ -255,7 +255,7 @@ skills:
   opencode-effect:
     tools:
       - repo: anomalyco/opencode
-        reviewed: "v2.4.3"
+        reviewed: "v2.4.4"
         tags: "^v2\\."
   opentui:
     import:
