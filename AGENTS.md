@@ -45,7 +45,7 @@ mise exec npm:skills -- skills add . --list
 
 ## Rollout
 
-- Reviewed changes go in without asking again, as in the Rollout section of `~/.config/dotfiles/AGENTS.md`: hand the change over with `change-review-handoff` and a single approval question, and any approval is the go-ahead to commit and push to `main`. Only push skills that are ready to use.
+- Reviewed changes go in without asking again, as in the Rollout section of `~/.config/dotfiles/AGENTS.md`: hand the change over with `change-review-handoff` and an approval question, and approval of the skills change is the go-ahead to commit and push to `main`. An approval for another repository doesn't count here. Only push skills that are ready to use.
 - `skill-maintenance consumers`, `consumers add` and `consumers remove` push to other repositories, so they still wait for the user to ask.
 
 ## After Committing
