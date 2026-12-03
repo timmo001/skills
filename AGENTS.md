@@ -43,6 +43,11 @@ mise exec npm:skills -- skills add . --list
 
 `hk.pkl` runs the shared lint from `timmo001/workflows` (Oxlint, markdownlint, yamllint, actionlint, ShellCheck) on the files a push changes, then `mise run validate`, before every push. `hk check` runs only the lint; run `mise run validate` separately.
 
+## Rollout
+
+- Reviewed changes go in without asking again, as in the Rollout section of `~/.config/dotfiles/AGENTS.md`: hand the change over with `change-review-handoff` and a single approval question, and any approval is the go-ahead to commit and push to `main`. Only push skills that are ready to use.
+- `skill-maintenance consumers`, `consumers add` and `consumers remove` push to other repositories, so they still wait for the user to ask.
+
 ## After Committing
 
-- Every change here reaches this machine through `dot up skills`, which reads `main` from the remote. After a push the user asked for, run `dot up skills` yourself without offering it: it is headless and only moves the checkout, rebuilds `skill-maintenance` and relinks. Without a push it has nothing to pick up, so don't run it.
+- Every change here reaches this machine through `dot up skills`, which reads `main` from the remote. After a push, run `dot up skills` yourself without offering it: it is headless and only moves the checkout, rebuilds `skill-maintenance` and relinks. Without a push it has nothing to pick up, so don't run it.
