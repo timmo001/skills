@@ -1,0 +1,7 @@
+.wrangler/
+.alchemy/
+.blume-verify/
+.blume/
+dist/
+node_modules/
+src/content/docs/catalogue.md

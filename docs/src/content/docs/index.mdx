@@ -1,0 +1,57 @@
+---
+title: Overview
+description: Agent Skills for coding agents, kept in timmo001/skills.
+---
+
+This repository holds Agent Skills: short, focused instructions that coding agents load when a task matches. Some are portable across clients. Others depend on a particular tool, repository or local workflow, so check [the catalogue](/catalogue) before installing everything.
+
+## Install
+
+<Steps>
+  <Step title="From GitHub">
+    Use the [skills](https://github.com/vercel-labs/skills) CLI, which installs
+    for OpenCode, Claude Code, Codex, Cursor and other clients.
+
+    ```bash
+    npx skills add timmo001/skills
+    ```
+
+  </Step>
+  <Step title="From this site">
+    The site serves the same skills at `/.well-known/agent-skills/index.json`.
+
+    ```bash
+    npx skills add https://skills.timmo.dev
+    ```
+
+  </Step>
+  <Step title="Claude Code marketplace">
+    Add the repository as a marketplace, then install its plugin.
+
+    ```text
+    /plugin marketplace add timmo001/skills
+    /plugin install timmo@timmo001-skills
+    ```
+
+  </Step>
+</Steps>
+
+## Browse
+
+<CardGroup cols={2}>
+  <Card title="Catalogue" href="/catalogue">
+    Every skill, grouped by portability.
+  </Card>
+  <Card title="Source" href="https://github.com/timmo001/skills">
+    The repository, with the portability notes and maintenance CLI.
+  </Card>
+</CardGroup>
+
+## Machine-readable docs
+
+| URL                                                      | Use                                      |
+| -------------------------------------------------------- | ---------------------------------------- |
+| https://skills.timmo.dev/.well-known/agent-skills/index.json | Skills index for `npx skills add`        |
+| https://skills.timmo.dev/llms.txt                        | Compact page index                       |
+| https://skills.timmo.dev/mcp                             | Hosted MCP (search, page and navigation) |
+| `/{route}.md`                                            | One page as Markdown                     |

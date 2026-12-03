@@ -5,3 +5,9 @@
 .dotfiles/
 dist/
 node_modules/
+
+# Docs site
+docs/node_modules/
+docs/dist/
+docs/.blume/
+docs/.blume-verify/

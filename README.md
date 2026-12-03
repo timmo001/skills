@@ -1,5 +1,7 @@
 # Skills
 
+![Skills: Agent Skills for coding agents](.github/social-preview.png)
+
 Reusable agent skills used across my development workflows. The repository follows the [Agent Skills specification](https://agentskills.io/specification), with each skill kept as a self-contained top-level directory.
 
 The list of skills (name and description) lives in the generated [`SKILLS.md`](./SKILLS.md#skills-catalogue) catalogue.

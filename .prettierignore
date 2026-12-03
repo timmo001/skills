@@ -13,3 +13,6 @@ retro/
 show-me/
 to-questionnaire/
 wrangler/
+
+# Docs site: build output and generated pages
+docs/

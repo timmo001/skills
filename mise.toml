@@ -82,3 +82,42 @@ run = "bun src/generateSkillsSchema.ts --check"
 [tasks.validate]
 description = "Run every check in parallel"
 depends = ["lint", "lint:yaml", "typecheck", "test", "format:check", "schema:check", "validate:skills"]
+
+[tasks."docs:install"]
+description = "Install docs dependencies"
+dir = "docs"
+run = "bun install --frozen-lockfile"
+
+[tasks."docs:dev"]
+description = "Run the docs dev server"
+depends = ["docs:install"]
+dir = "docs"
+# A reused Vite cache makes every page fail to resolve Astro's ClientRouter script
+run = ["rm -rf .blume/.cache/vite", "bun run dev"]
+
+[tasks."docs:build"]
+description = "Build the docs site"
+depends = ["docs:install"]
+dir = "docs"
+run = "bun run build"
+
+[tasks."docs:check"]
+description = "Check the docs site's pages, links and types without disturbing a running dev server"
+depends = ["docs:install"]
+dir = "docs"
+# The tsconfig reads Blume's generated types from .blume/. When it exists a dev
+# server may be using it, so check in --isolated's .blume-verify/; in a fresh
+# checkout such as CI, generate .blume/ itself.
+run = "if [ -d .blume ]; then bun run check -- --isolated; else bun run check; fi"
+
+[tasks."docs:deploy"]
+description = "Build the docs site, then deploy its prod stage with Alchemy"
+depends = ["docs:build"]
+dir = "docs"
+run = "bun run deploy"
+
+[tasks."docs:deploy:github"]
+description = "Mint CI's Cloudflare token into the repository's secrets"
+depends = ["docs:install"]
+dir = "docs"
+run = "bun run deploy:github"
