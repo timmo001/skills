@@ -110,6 +110,12 @@ dir = "docs"
 # checkout such as CI, generate .blume/ itself.
 run = "if [ -d .blume ]; then bun run check -- --isolated; else bun run check; fi"
 
+[tasks."docs:plan"]
+description = "Build the docs site, then show what deploying its prod stage would change"
+depends = ["docs:build"]
+dir = "docs"
+run = "bun run plan"
+
 [tasks."docs:deploy"]
 description = "Build the docs site, then deploy its prod stage with Alchemy"
 depends = ["docs:build"]
