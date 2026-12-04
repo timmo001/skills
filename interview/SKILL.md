@@ -1,7 +1,7 @@
 ---
 name: interview
 license: Apache-2.0
-description: Interview the user about a plan, design or idea one decision at a time until its open decisions are settled, opening with an explainer and giving each question a message of its own. Use when the user asks to be interviewed, grilled ("grill me", "grilling"), quizzed, or wants a Q&A or stress-test of their thinking before anything is built.
+description: Interview the user about a plan, design or idea one decision at a time until its open decisions are settled, opening with an explainer and giving each question a message of its own. Use when the user asks to be interviewed, grilled ("grill me", "grilling"), quizzed, or wants a Q&A or stress-test of their thinking before anything is built, or when a job or agent has to settle something with them in a thread of its own.
 ---
 
 # Interview
@@ -23,7 +23,7 @@ With the `plannotator_inbox` tool, run the interview in one Inbox thread and say
 
 ## The Messages
 
-1. **Opening message, no question:** what's being designed, what's already settled, and the topics to come, in order.
+1. **Opening message, no question:** what's being designed, what's already settled, and the topics to come, in order. The user reads it cold, often away from the terminal, so it carries its own context: who started the thread and why (their request, or the job or event that raised it), what happened, where things stand and how they're going, and what they can do. This matters most when you open the thread on your own, such as for a job that needs them: they've seen nothing before it.
 2. **One message per question.** Go straight in, with no "What this is about" heading: a short explainer of what's being decided and the facts it rests on, then each choice as a plain heading (no A, B, C letters) with a line or two on what it means in practice. This replaces `asking-questions`' one-short-sentence limit on option descriptions. Put the recommended choice first, then the `:::question` block with short labels, a `Recommended:` line and a `Why:` line.
 3. **Read-backs.** When the user answers with thoughts or notes rather than a pick, or says "close, but", restate it as a short proposal in their words and ask "Is that right?" with "Yes, that's it" and "Close, but needs changes". A yes settles that read-back only; notes on a yes are amendments to fold in, not new questions.
 4. **Settled lines.** Reply in the thread before moving on: one line on what's now settled, in the user's terms, without repeating their answer back at length.
