@@ -20,8 +20,8 @@ These skills use general engineering concepts and ordinary agent capabilities. T
 | `diagnose` | General diagnosis workflow with optional client metadata. |
 | `effect-principles` | General engineering guidance. |
 | `evidence-first` | General evidence and decision guidance. |
-| `grilling` | General round-based decision protocol. |
 | `human-step-guide` | General workflow guidance. |
+| `interview` | General one-decision-at-a-time design interview; uses the Plannotator Inbox when available, chat otherwise. |
 | `lit-rendering` | Requires Lit in the target project. |
 | `maintain-docs` | Uses ordinary repository and documentation tools. |
 | `plan` | General planning workflow. |

@@ -151,17 +151,6 @@ skills:
       license: "MIT"
       localEdits: []
       distribution: external
-  grilling:
-    import:
-      upstreamSha: 7739eaed7f8f3915437a8def198a6d0d7206dbc7
-      origin: "https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling"
-      license: "MIT"
-      localEdits:
-        - "preserve Light/Full intensity and materiality rules, defaulting to Light"
-        - "use direct read-only investigation for fact-finding"
-        - "cap rounds at five questions"
-        - "present each round in chat first and keep questions concise via asking-questions"
-        - "limit the upstream yes-accepts-recommendation rule to yes/no questions"
   groundwork-changes:
     import:
       upstreamSha: 34efb23ff249a9f4d81ab41e23b906e08fb14469
@@ -240,6 +229,10 @@ skills:
       license: "Apache-2.0"
       localEdits: []
       distribution: external
+  interview:
+    tools:
+      - repo: backnotprop/plannotator
+        reviewed: "v0.29.18"
   notes-cli:
     import:
       upstreamSha: d35837ac3171f59c0e3dd960df483950b562d1a1
