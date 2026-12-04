@@ -13,7 +13,7 @@ A `code` action runs Code Mode on each trigger with no model, so a check that fi
 
 | Situation | Use |
 | --- | --- |
-| A command that runs until the thing ends (`gh run watch`, `dot pr watch`, a build) | A background shell, or `jobs.start` when it must outlive an OpenCode restart |
+| A command that runs until the thing ends (`gh run watch`, `upkeep shepherd watch`, a build) | A background shell, or `jobs.start` when it must outlive an OpenCode restart |
 | A condition to check over hours or days, or on a schedule | An automation with a `code` action |
 | Each run needs judgement or writing, such as a morning triage | An Inbox routine or a `prompt` action |
 | A fixed command on a schedule, with no decision | An automation with a `shell` action |

@@ -11,6 +11,16 @@ The user can have a GitHub machine user (a bot account) that posts for them, so 
 
 Post as the bot only when the user asks for it. Every other post, comment, reply or review goes out as the user, as it would without this skill. Only posts go out as the bot: code still goes out as the user, through the usual commit workflow.
 
+## Shepherd
+
+Upkeep's Shepherd is the one exception to asking. On a pull request it looks after, it posts the evidence behind a fix, such as the tests it ran, as the bot without asking, from Upkeep's server. Each of those posts ends with a one-line footnote in place of the signature below:
+
+```markdown
+<sub>🤖 Shepherd, working for @<owner> · Upkeep run `<run>`</sub>
+```
+
+An agent working inside a Shepherd fix posts nothing itself: it says what to post, and Shepherd posts it once the fix lands.
+
 ## Which tools
 
 `pr_comment`, `pr_review`, `review_thread_reply`, `issue_comment`, `discussion_comment` and `comment_edit` take `as: "bot"`. Editing a bot comment needs `as: "bot"` too, as only the bot can edit its own comments.

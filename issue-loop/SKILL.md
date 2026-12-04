@@ -46,7 +46,7 @@ The user steers while the loop runs, through chat, Inbox replies, review feedbac
 
 1. Re-read the issues in scope, take any steering queued at this point, and pick the next item nothing blocks. Mark it `doing` in the checklist.
 2. Do it, following the repository's instructions and owning skills. Run the checks it needs.
-3. Commit it. Push when the branch is at a working point, unless the review mode holds it. If the push runs CI, watch it in a background shell as `ci-loop` describes, and fix what it finds before moving on.
+3. Commit it. Push when the branch is at a working point, unless the review mode holds it. If the push runs CI on a branch with no pull request, watch it in a background shell as `ci-loop` describes, and fix what it finds before moving on. A pull request's CI and reviews are Shepherd's where Upkeep's Shepherd is set up (the `upkeep-shepherd` skill): the push hands it over, so follow it with `upkeep shepherd watch` in a background shell, and step in only on what it holds for the user or stops on.
 4. Update the tracker, Board and checklist, then go straight on to the next item. Don't stop to ask whether to continue.
 
 When an item needs the user, send what it needs and carry on with any item that doesn't depend on the answer.

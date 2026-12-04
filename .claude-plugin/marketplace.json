@@ -433,6 +433,21 @@
       }
     },
     {
+      "name": "timmo-upkeep-shepherd",
+      "description": "External import from timmo001/upkeep",
+      "license": "Apache-2.0",
+      "metadata": {
+        "skill": "upkeep-shepherd"
+      },
+      "skills": "./",
+      "source": {
+        "source": "git-subdir",
+        "url": "timmo001/upkeep",
+        "path": "skills/upkeep-shepherd",
+        "sha": "a03ee1a6831955adfbb2ee3f3d18009e4da58e44"
+      }
+    },
+    {
       "name": "timmo-workers-best-practices",
       "description": "External import from cloudflare/skills",
       "license": "Apache-2.0",

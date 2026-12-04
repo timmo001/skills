@@ -7,7 +7,7 @@ compatibility: Requires Git, an authenticated GitHub CLI and GitHub Actions. Des
 
 # CI Loop
 
-Keeps a directly pushed branch's CI green, one round per turn. For pull requests, use the user's pull request loop or watch skill where one is installed, since it also covers reviews.
+Keeps a directly pushed branch's CI green, one round per turn. A pull request isn't this loop's: where Upkeep's Shepherd is set up (the `upkeep-shepherd` skill), it looks after a pushed pull request's CI and reviews itself, so leave those to it and follow it with `upkeep shepherd watch` instead.
 
 Usually started with no branch named:
 

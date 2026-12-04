@@ -379,6 +379,13 @@ skills:
       license: "Apache-2.0"
       localEdits: []
       distribution: external
+  upkeep-shepherd:
+    import:
+      upstreamSha: a03ee1a6831955adfbb2ee3f3d18009e4da58e44
+      origin: "https://github.com/timmo001/upkeep/tree/main/skills/upkeep-shepherd"
+      license: "Apache-2.0"
+      localEdits: []
+      distribution: external
   workers-best-practices:
     import:
       upstreamSha: c9a7335f7e82b701108d4bdb17d7fbaab163cbd2
