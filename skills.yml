@@ -305,7 +305,7 @@ skills:
         reviewed: "v0.29.18"
   retro:
     import:
-      upstreamSha: a7d038f6bf7f01b516408e95e2fb56e0b338fa6f
+      upstreamSha: b6bfc4e8dc8520259ea3f8a396e37a36bc85deb6
       origin: "https://github.com/mattpocock/skills/tree/main/skills/engineering/retro"
       license: "MIT"
       localEdits:

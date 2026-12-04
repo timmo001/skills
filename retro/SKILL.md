@@ -10,7 +10,7 @@ The user has asked for a **retrospective**. You are suggesting improvements to t
 
 ## Steps
 
-1. Load `writing-dot-skills` for how skills and steering files should be written.
+1. Load `writing-dot-skills` for the style guide to steering files and skills.
 
 2. Read the primary sources for the sessions the user names. Default to the current session, which is already in context. Done when every named session has been read, or you have said which could not be found.
    - `opencode2 session list` shows top-level sessions for the current directory's project, newest first. Run it with `workdir` set to another project to find that project's sessions; Herdr workers and child sessions need their IDs.
