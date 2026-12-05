@@ -35,7 +35,7 @@ skills:
   asking-questions:
     tools:
       - repo: backnotprop/plannotator
-        reviewed: "v0.29.19"
+        reviewed: "v0.29.20"
   bro:
     import:
       upstreamSha: cbd1929589267453029859a43d2ecf411c865b54
@@ -49,11 +49,11 @@ skills:
   browser-access:
     tools:
       - repo: backnotprop/plannotator
-        reviewed: "v0.29.19"
+        reviewed: "v0.29.20"
   change-review-handoff:
     tools:
       - repo: backnotprop/plannotator
-        reviewed: "v0.29.19"
+        reviewed: "v0.29.20"
   cloudflare:
     import:
       upstreamSha: 47dfc2ce969bf62acf8bc231198ade4bb02712e0
@@ -221,7 +221,7 @@ skills:
   inbox-reporting:
     tools:
       - repo: backnotprop/plannotator
-        reviewed: "v0.29.19"
+        reviewed: "v0.29.20"
   install-timmo-oxlint-rules:
     import:
       upstreamSha: 3957285b12d63766f1f4f67ba83ad6c28c6df368
@@ -232,7 +232,7 @@ skills:
   interview:
     tools:
       - repo: backnotprop/plannotator
-        reviewed: "v0.29.19"
+        reviewed: "v0.29.20"
   notes-cli:
     import:
       upstreamSha: d35837ac3171f59c0e3dd960df483950b562d1a1
@@ -264,10 +264,10 @@ skills:
   plan:
     tools:
       - repo: backnotprop/plannotator
-        reviewed: "v0.29.19"
+        reviewed: "v0.29.20"
   plannotator:
     import:
-      upstreamSha: 05d1429d02d119c921eac667fd1c47d9cf0c464a
+      upstreamSha: 56a9d46de770e4ea555995e62335e14c06c39548
       origin: "https://github.com/backnotprop/plannotator/tree/main/apps/skills/core/plannotator"
       license: "Apache-2.0"
       localEdits: []
@@ -298,11 +298,11 @@ skills:
   remote-change-diff:
     tools:
       - repo: backnotprop/plannotator
-        reviewed: "v0.29.19"
+        reviewed: "v0.29.20"
   research:
     tools:
       - repo: backnotprop/plannotator
-        reviewed: "v0.29.19"
+        reviewed: "v0.29.20"
   retro:
     import:
       upstreamSha: b6bfc4e8dc8520259ea3f8a396e37a36bc85deb6
@@ -325,7 +325,7 @@ skills:
   review-stages:
     tools:
       - repo: backnotprop/plannotator
-        reviewed: "v0.29.19"
+        reviewed: "v0.29.20"
   session-coordination:
     tools:
       - repo: herdrdev/herdr
@@ -362,7 +362,7 @@ skills:
   testing:
     tools:
       - repo: backnotprop/plannotator
-        reviewed: "v0.29.19"
+        reviewed: "v0.29.20"
   to-questionnaire:
     import:
       upstreamSha: 321658273cb1d20b76026717d027d505790106d4
