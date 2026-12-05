@@ -302,7 +302,7 @@ skills:
   research:
     tools:
       - repo: backnotprop/plannotator
-        reviewed: "v0.29.18"
+        reviewed: "v0.29.19"
   retro:
     import:
       upstreamSha: b6bfc4e8dc8520259ea3f8a396e37a36bc85deb6
