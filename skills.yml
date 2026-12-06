@@ -298,7 +298,7 @@ skills:
   remote-change-diff:
     tools:
       - repo: backnotprop/plannotator
-        reviewed: "v0.29.20"
+        reviewed: "v0.29.21"
   research:
     tools:
       - repo: backnotprop/plannotator
