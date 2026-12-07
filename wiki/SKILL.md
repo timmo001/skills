@@ -1,7 +1,7 @@
 ---
 name: wiki
 license: Apache-2.0
-compatibility: Reads the wiki in the notes vault's wiki/ folder; files entries through Upkeep's wiki_add operation, from the `upkeep` Code Mode namespace or `upkeep mcp`.
+compatibility: Searches and reads the wiki through Upkeep's wiki_search and wiki_page operations, or the notes vault's wiki/ folder; files entries through Upkeep's wiki_add operation, from the `upkeep` Code Mode namespace or `upkeep mcp`.
 description: Look up and add to the wiki of what has been learned from outside sources (specs, design systems, the docs and changes of tools and libraries) and the decisions made on them. Use before researching an outside source, after learning something lasting about one or settling a decision on one, or when asked what is known or was decided about a source.
 ---
 
@@ -13,11 +13,11 @@ The wiki lives in the `wiki/` folder of the notes vault. Its `README.md` sets th
 
 ## Read first
 
-Before researching an outside source, read `wiki/index.md`, then the pages it points to. A source page says what the source says now, what changed and when, and what was decided, with links. A repository's page lists the sources that touch it. Start from what's there, check the links when the page's `checked` date is old, and treat a recorded decision as standing unless the source has changed since.
+Before researching an outside source, search the wiki with Upkeep's `wiki_search` operation (words, each matched as a prefix; add `"meaning": true` to ask a question in plain words when the server has QMD set up), then read a page in full with `wiki_page` by its path. Without the `upkeep` Code Mode namespace, read `wiki/index.md` and the pages it points to in the notes vault. A source page says what the source says now, what changed and when, and what was decided, with links. A repository's page lists the sources that touch it. Start from what's there, check the links when the page's `checked` date is old, and treat a recorded decision as standing unless the source has changed since.
 
 ## File what you learn
 
-Send an entry with Upkeep's `wiki_add` operation, from the `upkeep` Code Mode namespace, or `upkeep mcp` without one. Don't edit `wiki/` yourself.
+Send an entry with Upkeep's `wiki_add` operation, from the `upkeep` Code Mode namespace, or `upkeep mcp` without one. In a run Upkeep started, whose prompt asks for it, end the summary with a fenced `wiki` block holding a JSON array of entries instead; Upkeep files them with the run. Don't edit `wiki/` yourself.
 
 - `about`: the source's name, such as `WCAG 2.2`.
 - `text`: one finding in plain words: what it says or what changed, and why it matters to the repositories it touches.

@@ -389,7 +389,7 @@ skills:
   wiki:
     tools:
       - repo: timmo001/upkeep
-        reviewed: "0.73.0"
+        reviewed: "0.74.0"
   workers-best-practices:
     import:
       upstreamSha: c9a7335f7e82b701108d4bdb17d7fbaab163cbd2
