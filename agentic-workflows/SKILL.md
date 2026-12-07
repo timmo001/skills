@@ -1,7 +1,7 @@
 ---
 name: agentic-workflows
 compatibility: Requires GitHub CLI with the gh aw extension and network access to the official Agentic Workflows documentation.
-description: Design, create, update, debug, audit, or upgrade GitHub Agentic Workflows with the `gh aw` extension. Use when work involves workflow Markdown, compiled `.lock.yml` files, agent engines, MCP tools, safe outputs, work queues, scheduled memory consolidation, local SDLC issue bootstrap, or `gh aw` commands.
+description: Design, create, update, debug, audit, or upgrade GitHub Agentic Workflows with the `gh aw` extension. Use when work involves workflow Markdown, compiled `.lock.yml` files, agent engines, MCP tools, connectors, safe outputs, work queues, scheduled memory consolidation, local SDLC issue bootstrap, or `gh aw` commands.
 license: MIT
 ---
 
@@ -41,7 +41,14 @@ compiled to GitHub Actions lock files.
      questions about version fields: go straight to
      `debug-model-engine-misconfiguration.md` before suggesting model changes
    - upgrade: `upgrade-agentic-workflows.md`
-   - engine setup: `configure-agentic-engine.md`
+   - engine and inference selection: `agentic-engine.md`
+   - custom declarative engines: `custom-declarative-agentic-engine.md`
+   - third-party service integrations, or consuming, authoring or documenting
+     connectors (declarative connectors replaced the native Jira, Linear and
+     Azure DevOps integrations): `connectors.md`; to author a new connector,
+     use its author or extend a declaration section, then the official
+     `.github/skills/create-connector/SKILL.md`
+   - repo factory setup: `repo-factory.md`
    - agent runtime, Docker, Cloud Hypervisor, ARC DinD, self-hosted runners,
      or runtime installation: `agent-runtime-instructions.md` (the gVisor and
      Docker sbx runtimes have been removed)
@@ -87,6 +94,14 @@ compiled to GitHub Actions lock files.
    guidance repository or ref, keep using it for every debugging link and raw
    fallback instead of `main`.
 
+   For repository setup involving third-party integrations, use the
+   connector declarations the repository already has or imports from
+   `connectors.md`; don't invent a built-in provider catalogue. Bind only the
+   approved resources, give secret names and never values, and select reads and
+   staged safe outputs independently. Importing a connector must not enable
+   capabilities, write credentials or add broad grants. Token acquisition,
+   consent and provider permissions stay with the user.
+
    When creating, updating, diagnosing or upgrading a workflow that uses
    `tools.work-queue`, also load the official `work-queue.md` guidance after the
    primary prompt. Load deployment guidance, operator references or
@@ -102,7 +117,7 @@ compiled to GitHub Actions lock files.
 4. Edit the Markdown source, not the generated lock file. Compile with the
    repository's documented command and review the generated diff. Compilation
    lints workflows by default and lint errors fail it; fix findings in the
-   Markdown source rather than reaching for `--skip-lint`.
+   Markdown source rather than reaching for `--no-lint`.
 5. Run the narrowest available validation or audit command for the workflow.
 
 ## Safety

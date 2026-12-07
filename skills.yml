@@ -13,7 +13,7 @@ skills:
       distribution: external
   agentic-workflows:
     import:
-      upstreamSha: de60c900fa96bed62c2573aea87c7155bbbeaa4b
+      upstreamSha: af5098c2dbe6b7d6e77828a4cecccfc96a42e8e1
       origin: "https://github.com/github/gh-aw/tree/main/.github/skills/agentic-workflows"
       license: "MIT"
       localEdits:
@@ -24,7 +24,7 @@ skills:
         - "tests/: omitted (upstream repository guidance contract tests)"
     tools:
       - repo: github/gh-aw
-        reviewed: "v1.2.2"
+        reviewed: "v1.4.8"
   android-cli:
     import:
       upstreamSha: 88664edd340aef678a1517617e76e46d67d35527
