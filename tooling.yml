@@ -19,3 +19,5 @@ sources:
     look:
       - Improvements to how its ingest, query and lint are written that the
         wiki skill, which names it as lineage, should take up in its own way
+        (triage before filing, search rules before saying nothing is known,
+        marking outdated or disputed claims, source fidelity)
