@@ -82,6 +82,7 @@ These encode the current OpenCode, dotfiles, notes, or maintainer workflow. Comp
 | `retro` | Reads other sessions through the OpenCode 2 CLI and routes findings to the dot-managed skills, dotfiles, and private overlay repositories. |
 | `session-coordination` | Host-native child sessions (subagents), plus Herdr-managed sessions for visible workers; uses host background completion notifications when available. |
 | `task-focus` | Uses BTW or fresh sessions and Herdr-managed workspaces/worktrees through the separately installed `herdr` skill. |
+| `wiki` | Reads the wiki in the notes vault and files entries through Upkeep's `wiki_add` operation, whose `wiki` job writes it. |
 
 ## Follow-Up
 
