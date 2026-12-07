@@ -1,0 +1,21 @@
+---
+# The outside sources the skills here keep up with beyond tool releases, for
+# Upkeep's sources job: when one changes, an agent reads it against the
+# skills it names and proposes changes, which wait for an answer. Tool
+# releases a skill was reviewed against stay in skills.yml.
+sources:
+  - name: Karpathy's LLM Wiki
+    links:
+      - https://gist.githubusercontent.com/karpathy/442a6bf555914893e9891c11519de94f/raw
+    follow: page
+    look:
+      - Changes to the pattern the wiki skill follows (reading the index
+        first, filing what was learned, decisions, never working patterns)
+        that the skill should take up
+  - name: karpathy-llm-wiki
+    links:
+      - https://raw.githubusercontent.com/Astro-Han/karpathy-llm-wiki/main/SKILL.md
+    follow: page
+    look:
+      - Improvements to how its ingest, query and lint are written that the
+        wiki skill, which names it as lineage, should take up in its own way
