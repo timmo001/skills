@@ -34,10 +34,10 @@ Leave out what the page already says, anything only about the current run, and p
 
 An entry carries one finding. When a change leaves a repository's page out of date as a whole, ask Upkeep to survey the repository again instead: its agent reads the code, docs, commits and pull requests, rewrites the repository's pages and the pages of the sources it uses, and leaves gaps for what it can't find.
 
-Queue one with Upkeep's `run` operation, `{ "job": "wiki-survey", "repo": "<owner/name>" }`, or `upkeep run wiki-survey --repo <owner/name>`, once the change has landed on the default branch, when:
+Queue one with Upkeep's `run` operation, `{ "job": "wiki-survey", "repo": "<owner/name>", "instructions": "<head start>" }`, or `upkeep run wiki-survey --repo <owner/name> --instructions "<head start>"`, once the change has landed on the default branch. The instructions say what changed and where to begin; the survey still reads the whole repository around them. Queue one when:
 
 - the change reshapes the repository: a package or module added, removed or split, a new process or storage, or a different way of building, releasing or deploying it;
 - it adds, drops or replaces something the repository is built on, such as a library, platform or tool;
 - the repository has no page in the wiki yet, or its page is far behind the code (its `surveyed` commit is old and much has landed since).
 
-Don't queue one for a small fix, a dependency bump or a change the page doesn't describe; Upkeep also surveys each repository on each new release and once a month. A repository has to be tracked for `wiki-survey`; when Upkeep refuses one that isn't, say so rather than tracking it yourself.
+Don't queue one for a small fix, a dependency bump or a change the page doesn't describe: a survey is a long agent session, and Upkeep runs none on a schedule, so it only runs when someone asks. For one finding, send an entry instead; `instructions` on `wiki_add` gives the filing agent the same kind of head start. A repository has to be tracked for `wiki-survey`; when Upkeep refuses one that isn't, say so rather than tracking it yourself.
