@@ -264,7 +264,7 @@ skills:
   plan:
     tools:
       - repo: backnotprop/plannotator
-        reviewed: "v0.29.24"
+        reviewed: "v0.29.25"
   plannotator:
     import:
       upstreamSha: 56a9d46de770e4ea555995e62335e14c06c39548
