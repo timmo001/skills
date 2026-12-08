@@ -252,7 +252,7 @@ skills:
         tags: "^v2\\."
   opentui:
     import:
-      upstreamSha: 70fd287715e21c3e743565e948d2d28d897cae2f
+      upstreamSha: ce76aec44e6dab828b98dcb4cfc55949bbe91272
       origin: "https://github.com/anomalyco/opentui/tree/main/packages/web/src/content"
       license: "MIT"
       localEdits: []
