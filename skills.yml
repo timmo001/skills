@@ -243,7 +243,7 @@ skills:
   opencode-automations:
     tools:
       - repo: anomalyco/opencode
-        reviewed: "v2.4.6"
+        reviewed: "v2.5.0"
         tags: "^v2\\."
   opencode-effect:
     tools:
