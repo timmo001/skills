@@ -17,14 +17,17 @@ Before researching a repository or an outside source, search the wiki with Upkee
 
 ## File what you learn
 
-Send an entry with Upkeep's `wiki_add` operation, from the `upkeep` Code Mode namespace, or `upkeep mcp` without one. In a run Upkeep started, whose prompt asks for it, end the summary with a fenced `wiki` block holding a JSON array of entries instead; Upkeep files them with the run. Don't edit `wiki/` yourself.
+Send entries with Upkeep's `wiki_add` operation, from the `upkeep` Code Mode namespace, or `upkeep mcp` without one, as `{ "entries": [...] }`. Send everything one piece of work found in one call, once you have it all, rather than one call per finding: Upkeep files the entries sent together in one run, side by side, where separate calls can be split between runs and mixed with others. In a run Upkeep started, whose prompt asks for it, end the summary with a fenced `wiki` block holding a JSON array of entries instead; Upkeep files them with the run. Don't edit `wiki/` yourself.
+
+Each entry has:
 
 - `about`: the source's name, such as `WCAG 2.2`, or the repository's `owner/name` for a fact about its own code.
 - `text`: one finding in plain words: what it says or what changed, and why it matters to the repositories it touches.
 - `links`: where you learned it.
 - `repos`: the repositories it touches, as `owner/name`.
+- `instructions` (optional): a head start for the filing agent, such as where in the code to look.
 
-File something lasting that the next agent would otherwise research again: what a source says that a repository depends on, a quirk, a change in one, the answer to a page's `[!TODO]` gap, or a decision made on one, with its choices, the pick, why and the Inbox thread it was settled in. Send one entry per finding.
+File something lasting that the next agent would otherwise research again: what a source says that a repository depends on, a quirk, a change in one, the answer to a page's `[!TODO]` gap, or a decision made on one, with its choices, the pick, why and the Inbox thread it was settled in. Keep one finding per entry.
 
 Leave out what the page already says, anything only about the current run, and private values such as tokens or private repository details. The wiki holds facts and decisions, never how agents should work: that belongs in skills and `AGENTS.md`.
 
