@@ -10,7 +10,7 @@ Produce a plain, implementation-ready plan that shows what code will change and 
 
 ## Investigate
 
-1. Use the existing conversation and already-gathered repository context as the primary source of truth.
+1. Use the existing conversation and already-gathered repository context as the primary source of truth. When a knowledge base records the repository or the libraries and tools it uses (the `wiki` skill), read its page before inspecting the code: it gives the layout, conventions, quirks and earlier decisions to start from. Confirm against the code what the plan relies on, and treat a recorded decision as settled unless the code or source has changed since.
 2. Inspect the relevant implementation and tests before writing the plan. Trace callers, consumers, registrations, schemas, generated artefacts, and adjacent implementations only as far as the requested change needs.
 3. Resolve facts available in the repository before asking the user. Do not submit a plan while paths, symbols, or behaviour remain generic placeholders.
 4. Load `staged-implementation` only when repository inspection finds separate, independently reviewable changes. Otherwise write one dependency-ordered implementation sequence. Do not introduce stages, handoffs, checkpoints, or phase artefacts for a small change.
