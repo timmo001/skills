@@ -1,7 +1,7 @@
 ---
 name: inbox-reporting
 license: Apache-2.0
-description: Keep the user in the loop through the Plannotator Inbox while work with several steps runs, with a status update for every step, directions as gated Plannotator reviews and questions as Inbox questions, so they can follow and steer without the terminal. Use whenever the `plannotator_inbox` tool is available and the work spans more than one reply or several steps, whether or not the user mentions the Inbox, and as an OpenCode `/goal` objective alongside a loop skill and a review mode, such as `/goal @issue-loop @inbox-reporting @review-steering`.
+description: Keep the user in the loop through the Plannotator Inbox while work with several steps runs, with progress on the thread's checklist, short messages only when something lands or needs them, directions as gated Plannotator reviews and questions as Inbox questions, so they can follow and steer without the terminal. Use whenever the `plannotator_inbox` tool is available and the work spans more than one reply or several steps, whether or not the user mentions the Inbox, and as an OpenCode `/goal` objective alongside a loop skill and a review mode, such as `/goal @issue-loop @inbox-reporting @review-steering`.
 compatibility: Requires the Plannotator Inbox and Plannotator review tools, and the asking-questions skill. Works in any session with those tools, and with OpenCode 2 `/goal`.
 ---
 
@@ -21,7 +21,23 @@ Add each pull request the work opens to the thread with `pulls`.
 
 ## Status updates
 
-Send a short update after every step, straight away rather than batched: an item started, a commit, a push, an issue ticked or closed, a CI result, a steer picked up, a blocker. Each says what happened, links the commit, issue or run, and says what comes next. Keep them to a few lines.
+Keep the thread quiet: every message lands in the user's Inbox, and a thread full of progress notes buries the one that needs them. Progress goes on the checklist, which notifies no one. Send a message only when:
+
+- something the user asked for lands: a commit, a push, a pull request, a release, a check they asked for. One line, with the link. Steps that finish together share one message.
+- something changes what they'd do: a blocker, a failure, a surprise.
+- the work stops, finishes or needs them, in the shape below.
+
+## How a message reads
+
+The user often reads on a phone, and stops reading when a message is long. Write each message top to bottom:
+
+1. **The issue:** what happened or what this is about, in a line or two.
+2. **The fix:** what you did or propose, in a few short lines.
+3. **The details, attached:** evidence, findings, plans, logs and diffs go in an attached file (`attachments`), never pasted in. The file explains itself: what each part means, real examples, links to sources. The user can comment on it, and skip it when they don't need it.
+
+A table or picture that shows what happened, such as counts, a before and after, or what landed where, goes in the message itself as well as the file.
+
+The decision, when there is one, comes last as its own message straight after: why one way over the other, then the `:::question` with the recommendation, as `asking-questions` describes.
 
 ## Directions and questions
 
@@ -33,8 +49,8 @@ A loaded review mode can narrow this: under `review-steering` nothing is put up 
 
 ## Acknowledging steering
 
-When a steer, answer or review decision arrives in chat, an Inbox reply or review feedback, reply in the thread first: a line on where it went in the checklist (usually after the current item) and what happens now, with any question it settles in `supersedes`. Don't repeat back what the user said; it already sits above in the thread. Only spell out your reading of it when it was ambiguous. A request made in chat counts the same as one in the Inbox.
+When a steer, answer or review decision arrives in chat, an Inbox reply or review feedback, reply in the thread first, in a line or two: where it went in the checklist (usually after the current item) and what happens now, with any question it settles in `supersedes`. Don't repeat back what the user said; it already sits above in the thread. Only spell out your reading of it when it was ambiguous. A request made in chat counts the same as one in the Inbox.
 
 ## Ending
 
-Don't come back in chat with something that waits on a reply; that goes to the Inbox. When the work stops or finishes, send the full report (what changed, what to look at, what's left) to the thread. If work is left, close with the multi-select next-steps question `asking-questions` describes, not a "next I'll..." line. Resolve the thread only once nothing in it waits on the user.
+Don't come back in chat with something that waits on a reply; that goes to the Inbox. When the work stops or finishes, send the report to the thread in the shape above: what changed, what to look at and what's left, with the full detail attached. If work is left, close with the multi-select next-steps question `asking-questions` describes, as its own message, not a "next I'll..." line. Resolve the thread only once nothing in it waits on the user.

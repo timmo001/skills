@@ -23,17 +23,18 @@ With the `plannotator_inbox` tool, run the interview in one Inbox thread and say
 
 ## The Messages
 
-1. **Opening message, no question:** what's being designed, what's already settled, and the topics to come, in order. The user reads it cold, often away from the terminal, so it carries its own context: who started the thread and why (their request, or the job or event that raised it), what happened, where things stand and how they're going, and what they can do. This matters most when you open the thread on your own, such as for a job that needs them: they've seen nothing before it.
+1. **Opening message, no question:** what's being designed, what's already settled, and the topics to come, in order. The user reads it cold, often away from the terminal, so it carries its own context: who started the thread and why (their request, or the job or event that raised it), what happened, where things stand and how they're going, and what they can do. This matters most when you open the thread on your own, such as for a job that needs them: they've seen nothing before it. Research that feeds the questions follows the shape in `inbox-reporting`: what you found in a few lines, a table where it shows the picture, and the full findings in an attached file.
 2. **One message per question.** Go straight in, with no "What this is about" heading: a short explainer of what's being decided and the facts it rests on, then each choice as a plain heading (no A, B, C letters) with a line or two on what it means in practice. This replaces `asking-questions`' one-short-sentence limit on option descriptions. Put the recommended choice first, then the `:::question` block with short labels, a `Recommended:` line and a `Why:` line.
 3. **Read-backs.** When the user answers with thoughts or notes rather than a pick, or says "close, but", restate it as a short proposal in their words and ask "Is that right?" with "Yes, that's it" and "Close, but needs changes". A yes settles that read-back only; notes on a yes are amendments to fold in, not new questions.
-4. **Settled lines.** Reply in the thread before moving on: one line on what's now settled, in the user's terms, without repeating their answer back at length.
+4. **Settled lines.** Open the next message with one line on what's now settled, in the user's terms, without repeating their answer back at length. Don't send it as a message of its own.
 
 ## Pace
 
-- Keep two or three questions open at most. A reply lands at the bottom of the thread, so more questions bury the earlier ones; wait for those before sending more.
-- Hold new questions and feedback until the user has caught up, but write them down: post them as a short **parked** list in the thread, with no question cards, so they survive a context compaction and the user can see what's coming.
+- Keep one question open at a time, read-backs included. A reply lands at the bottom of the thread, so a second card buries the first, and a thread of open cards gets answered without being read. Send the next only once the open one is answered.
+- Hold everything else, new questions, findings and feedback, in the session until then. Don't post parked lists, status notes or progress messages into the thread while a question is open: each one is another message the user has to read. Keep what you're holding in a file under the session's scratch directory, so it survives a context compaction.
+- When the user asks you to send one thing, or to slow down, send nothing more until what's open is settled.
 - When an answer changes another open question, replace that question at once (`Replaces:` or `supersedes`) with a corrected version, or withdraw it. Never leave a stale card open.
-- Before asking, and after any compaction, read the thread back (`read_thread`, `search`) for earlier answers rather than relying on memory.
+- Before asking, and after any compaction, read the thread back (`read_thread`, `search`) and your held file for earlier answers rather than relying on memory.
 
 ## Stay in Planning
 
@@ -43,7 +44,7 @@ For a quick pass ("lightly", "just the important ones"), ask only the few highes
 
 ## Decision Summary
 
-Post it in the thread when the interview stops:
+Post it in the thread when the interview stops, as a short message with a table of the decisions and where each change lives, and the full summary as an attached file with these sections:
 
 - Decisions made
 - Working assumptions
