@@ -2,12 +2,14 @@
 name: change-review-handoff
 license: Apache-2.0
 compatibility: Requires Plannotator, through its `plannotator` agent tool or the `plannotator` CLI. Guided reviews use the Plannotator Inbox or the `plannotator-guide` skill; the next-steps question follows `asking-questions`.
-description: Hand a finished, verified code change to the user as a Plannotator diff review and a guided review in the Inbox, with the patch attached and a next-steps question, never a diff pasted into a message. Use before reporting an implementation, fix, refactor or cleanup done.
+description: Hand a finished, verified code change to the user as a Plannotator diff review and a guided review in the Inbox, with the patch attached and a next-steps question, never a diff pasted into a message. Use before reporting an implementation, fix, refactor or cleanup done, and before asking whether to commit or push, including fixes made during a rebase or for a review comment.
 ---
 
 # Change Review Handoff
 
 When a change is complete and its checks pass, hand it to the user in Plannotator instead of only summarising it in chat. Nothing else happens until they approve.
+
+Never ask whether to commit or push changes the user hasn't reviewed. Small fixes made along the way count too: conflict or compile fixes after a rebase, and fixes for review comments. Open the review first, and let its next-steps question carry the commit and push.
 
 Skip this when the user said not to review, the turn changed no files, or the user has already reviewed this exact diff.
 
