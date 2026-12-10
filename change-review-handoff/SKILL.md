@@ -2,7 +2,7 @@
 name: change-review-handoff
 license: Apache-2.0
 compatibility: Requires Plannotator, through its `plannotator` agent tool or the `plannotator` CLI. Guided reviews use the Plannotator Inbox or the `plannotator-guide` skill; the next-steps question follows `asking-questions`.
-description: Hand a finished, verified code change to the user as a Plannotator review with a next-steps question. Use before reporting an implementation, fix, refactor or cleanup done.
+description: Hand a finished, verified code change to the user as a Plannotator diff review and a guided review in the Inbox, with the patch attached and a next-steps question, never a diff pasted into a message. Use before reporting an implementation, fix, refactor or cleanup done.
 ---
 
 # Change Review Handoff
@@ -16,22 +16,25 @@ Skip this when the user said not to review, the turn changed no files, or the us
 - Always open a diff review, unless the user asked for something else.
 - Reuse a live review of the same repository (the `plannotator` tool's `list` action, or `plannotator sessions --json`). Otherwise open one per repository with the tool's `review` action (`target` for another directory), or the `plannotator` skill's CLI.
 - Match the diff to the work. Uncommitted work uses the user's saved default. For committed branch work, pass `--base <ref> --diff-type since-base` (CLI; the tool's `options.base` sets only the base). For a stacked branch, the base is the branch below it.
-- Don't wait to ask about a guided review first. For a large change, offer it as an extra question in step 2.
+- The Inbox also gets a guided review of the same change in step 2, so the user can read and judge it there without opening anything else.
 
-## 2. Ask What Happens Next
+## 2. Hand It Over In The Inbox
 
-Approving with no comments sends nothing back, so once the reviews are open, send one Inbox message (`send_message`) with these, in order:
+The user approves without reading when the diff is a wall of text in a message, so the diff never goes in a message. It goes in reviews they can open, and in a patch file. Send these into the work stream's existing thread, in order:
 
-1. A link to each open review, one line per repository, using the URL the review action returned (for example `[Diff review: frontend](http://localhost:38113)`), so the user can reach it when they missed or closed the browser tab. On a machine with no browser, the link has to open from where the user is, such as a Tailscale address; when the review only returned `localhost`, say so in the message rather than sending a link that won't open.
-2. The changed files per repository with added and removed line counts, and a short `diff` block of the main changes: a few lines per file, and for a large change only the parts that matter most, saying the rest is in the review.
-3. The next steps as a `:::question-multi` block, so the user can tick several (options in step 4). Word the question to fit the change and make clear it is for when they have no notes.
-4. For a large change (several repositories, many files or hundreds of changed lines, or parts that need explaining in order), a separate `:::question` offering a guided review as well, recommended when the change spans repositories or needs explaining in order. Sizes are a judgement call, not a threshold.
+1. **The report**, one `send_message`, shaped as `inbox-reporting` describes:
+   - what changed and why, in a few lines;
+   - a table of the changed files per repository, with added and removed line counts;
+   - a link to each open diff review, one line per repository, using the URL the review action returned (for example `[Diff review: frontend](http://localhost:38113)`). On a machine with no browser, the link has to open from where the user is, such as a Tailscale address; when the review only returned `localhost`, say so rather than sending a link that won't open;
+   - the patch attached: `git diff` (or the branch's diff) written to a `.patch` file in the task's scratch directory and passed in `attachments`.
+2. **The guided review**, `get_guide_brief` then `submit_guide` with `review: true` and `reply_to` set to the report, covering every repository. It shows the full diff beside your walkthrough, takes line comments, and has Approve and Send feedback; the verdict comes back as a reply. Use the `plannotator-guide` skill instead when the user wants an exported file.
+3. **The decision**, its own message last: the next steps as a `:::question-multi` block, so the user can tick several (options in step 4). Word the question to fit the change and make clear it is for when they have no notes.
 
-Send it into the work stream's existing thread: set `reply_to` to a message already in it, or repeat the thread's `thread` name. A message that names neither starts a new thread, so the handoff would land apart from the work it belongs to.
+Set `reply_to` to a message already in the thread, or repeat the thread's `thread` name. A message that names neither starts a new thread, so the handoff would land apart from the work it belongs to.
 
 Put any question of the thread this change settles, such as the plan review question, in `supersedes`. When the work has a Board card, move it to `in_review` with `you:` naming the tick and `thread_id` this thread.
 
-When the user wants a guided review, send it into the same thread (`get_guide_brief`, then `submit_guide` with `reply_to` set to this message, covering every repository), or use the `plannotator-guide` skill when they want an exported file. The diff review stays open alongside it, and the next-steps question still stands.
+An Approve on the guided review counts the same as an Approve on the diff review: whichever comes first stands.
 
 An option can be one step or several at once ("Commit, push and create the pull request"), and can say briefly what it does or why after a spaced hyphen. Write them for the change rather than repeating the same list every time.
 
@@ -54,7 +57,7 @@ Recommended: Commit, push and create the pull request
 
 ## 3. Act On What Arrives
 
-- **Feedback** (review comments, guide comments, which arrive as a reply in the guide's thread, comments on the words of the handoff message, such as its `diff` block, or notes asking for changes): if the question is still open, replace it first with `supersedes: ["<old message id>"]` so a tick on the old diff can't be sent. Then make each change, rerun the checks, reopen the review, and send a new question with it, in the same thread (`reply_to` or `thread`, as in step 2). A review comment the user sent to you from the review window arrives as its own Inbox thread, one per comment, and a reply there shows under its lines in the review: answer each in its own thread, and say in the handoff thread which comments you handled.
+- **Feedback** (review comments, guide comments, which arrive as a reply in the guide's thread, comments on the words of the handoff message or its patch, or notes asking for changes): if the question is still open, replace it first with `supersedes: ["<old message id>"]` so a tick on the old diff can't be sent. Then make each change, rerun the checks, reopen the review, and send a new question with it, in the same thread (`reply_to` or `thread`, as in step 2). A review comment the user sent to you from the review window arrives as its own Inbox thread, one per comment, and a reply there shows under its lines in the review: answer each in its own thread, and say in the handoff thread which comments you handled.
 - **Approved with notes:** notes are guidance, not change requests. Make the small, clear ones and say how you handled each. Replace the question only if that changed the diff or which steps fit.
 - **Ticked steps:** treat as approval with no notes and run them (step 4).
 - **The Inbox answered first:** whichever answer comes first counts, from the review or the Inbox. When ticks or a note arrive in the Inbox while the review is still open, close the review (the `plannotator` tool's `close` action, with its session from `list`) so it stops waiting, then act on the answer as above. A note is feedback, just as from the review; line comments still need the review, and closing keeps unsent ones as a draft. If review comments arrive after the Inbox answer, say in the thread that the first answer was used and ask whether the later one changes anything.
