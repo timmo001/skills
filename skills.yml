@@ -53,7 +53,7 @@ skills:
   change-review-handoff:
     tools:
       - repo: backnotprop/plannotator
-        reviewed: "v0.29.28"
+        reviewed: "v0.29.29"
   cloudflare:
     import:
       upstreamSha: a2a6b8909fefcc5324a6f62ffe7b8909a7e602fa
