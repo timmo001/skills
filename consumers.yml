@@ -265,7 +265,7 @@ repositories:
       - testing
       - types-enforce-ts
       - writing-style
-  timmo001/arch-repo:
+  timmo001/packages:
     skills:
       - changeset-scope
       - code-review
