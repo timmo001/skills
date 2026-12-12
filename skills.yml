@@ -172,6 +172,20 @@ skills:
       license: "Apache-2.0"
       localEdits: []
       distribution: external
+  groundwork-pages:
+    import:
+      upstreamSha: 6545bfc7525321ef8540c7cc7b9838cc70a4607e
+      origin: "https://github.com/timmo001/groundwork/tree/main/skills/groundwork-pages"
+      license: "Apache-2.0"
+      localEdits: []
+      distribution: external
+  groundwork-presenting:
+    import:
+      upstreamSha: 6545bfc7525321ef8540c7cc7b9838cc70a4607e
+      origin: "https://github.com/timmo001/groundwork/tree/main/skills/groundwork-presenting"
+      license: "Apache-2.0"
+      localEdits: []
+      distribution: external
   groundwork-setup:
     import:
       upstreamSha: a7d76137737c2f2afec04bb1964a707031a4166b

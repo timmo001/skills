@@ -208,6 +208,36 @@
       }
     },
     {
+      "name": "timmo-groundwork-pages",
+      "description": "External import from timmo001/groundwork",
+      "license": "Apache-2.0",
+      "metadata": {
+        "skill": "groundwork-pages"
+      },
+      "skills": "./",
+      "source": {
+        "source": "git-subdir",
+        "url": "timmo001/groundwork",
+        "path": "skills/groundwork-pages",
+        "sha": "6545bfc7525321ef8540c7cc7b9838cc70a4607e"
+      }
+    },
+    {
+      "name": "timmo-groundwork-presenting",
+      "description": "External import from timmo001/groundwork",
+      "license": "Apache-2.0",
+      "metadata": {
+        "skill": "groundwork-presenting"
+      },
+      "skills": "./",
+      "source": {
+        "source": "git-subdir",
+        "url": "timmo001/groundwork",
+        "path": "skills/groundwork-presenting",
+        "sha": "6545bfc7525321ef8540c7cc7b9838cc70a4607e"
+      }
+    },
+    {
       "name": "timmo-groundwork-setup",
       "description": "External import from timmo001/groundwork",
       "license": "Apache-2.0",
