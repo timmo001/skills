@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 # Issue Loop
 
-Works through an issue and the issues around it without waiting to be told to carry on. Pair it with `inbox-reporting` so the user can follow from the Inbox, and with one review mode: `review-stages` for a gated review before each stage is pushed, or `review-steering` for no gates, with the user steering as the work goes.
+Works through an issue and the issues around it without waiting to be told to carry on. Pair it with `inbox-reporting` so the user can follow from the Inbox, and with one review mode: `review-stages` for a guided review before each stage is pushed, or `review-steering` for no gates, with the user steering as the work goes.
 
 ```text
 /goal @issue-loop @inbox-reporting @review-steering #32

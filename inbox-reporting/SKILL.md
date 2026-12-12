@@ -1,8 +1,8 @@
 ---
 name: inbox-reporting
 license: Apache-2.0
-description: Keep the user in the loop through the Plannotator Inbox while work with several steps runs, with progress on the thread's checklist, short messages only when something lands or needs them, directions as gated Plannotator reviews and questions as Inbox questions, so they can follow and steer without the terminal. Use whenever the `plannotator_inbox` tool is available and the work spans more than one reply or several steps, whether or not the user mentions the Inbox, and as an OpenCode `/goal` objective alongside a loop skill and a review mode, such as `/goal @issue-loop @inbox-reporting @review-steering`.
-compatibility: Requires the Plannotator Inbox and Plannotator review tools, and the asking-questions skill. Works in any session with those tools, and with OpenCode 2 `/goal`.
+description: Keep the user in the loop through the Plannotator Inbox while work with several steps runs, with progress on the thread's checklist, short messages in Groundwork's message standard only when something lands or needs them, sign-off through the Inbox's own reviews and questions as Inbox questions, so they can follow and steer without the terminal. Use whenever the `plannotator_inbox` tool is available and the work spans more than one reply or several steps, whether or not the user mentions the Inbox, and as an OpenCode `/goal` objective alongside a loop skill and a review mode, such as `/goal @issue-loop @inbox-reporting @review-steering`.
+compatibility: Requires the Plannotator Inbox and its guided reviews, the groundwork-presenting skill for message shapes, and the asking-questions skill. Works in any session with those tools, and with OpenCode 2 `/goal`.
 ---
 
 # Inbox Reporting
@@ -15,7 +15,7 @@ If the Inbox tool answers that the person turned it off for this session (`/plan
 
 ## Thread
 
-Use one Inbox thread for the work, named after it, and start it when the work starts rather than at the end. Keep every update, review link and question in it. A message that names no thread starts a new one, so give every message the same `thread` name, or `reply_to` a message in the thread. Keep the remaining steps as the thread's checklist (`steps`, or `steps` sent with the update), changed when a step starts, ends or waits on the user. Keep it to a few high-level steps in plain words, never your own to-do list; the Inbox shows it as a button in the thread's bottom bar. Where the Board is on, link the thread from the work's card.
+Use one Inbox thread for the work, named `<repository or area>: <the work>`, and start it when the work starts rather than at the end. Taking over a thread another session started, read it first and open with the "Picked up" line from `groundwork-presenting`. Keep every update, review link and question in it. A message that names no thread starts a new one, so give every message the same `thread` name, or `reply_to` a message in the thread. Keep the remaining steps as the thread's checklist (`steps`, or `steps` sent with the update), changed when a step starts, ends or waits on the user. Keep it to a few high-level steps in plain words, never your own to-do list; the Inbox shows it as a button in the thread's bottom bar. Where the Board is on, link the thread from the work's card.
 
 Add each pull request the work opens to the thread with `pulls`.
 
@@ -29,22 +29,25 @@ Keep the thread quiet: every message lands in the user's Inbox, and a thread ful
 
 ## How a message reads
 
-The user often reads on a phone, and stops reading when a message is long. Write each message top to bottom:
+Every message follows Groundwork's message standard, in the `groundwork-presenting` skill: the outcome first in plain words, one coloured box only when something landed or something is wrong, a table where it shows the picture faster, folds for the recap and evidence, and the whole thing as an attached page (`groundwork-pages`), never pasted in. Its references have a template for each kind of message: opener, landed, blocker, picked up, report, a change for review and wrap-up. The user often reads on a phone and stops reading when a message is long, so keep to the template.
 
-1. **The issue:** what happened or what this is about, in a line or two.
-2. **The fix:** what you did or propose, in a few short lines.
-3. **The details, attached:** evidence, findings, plans, logs and diffs go in an attached file (`attachments`), never pasted in. The file explains itself: what each part means, real examples, links to sources. The user can comment on it, and skip it when they don't need it.
+The decision, when there is one, comes last as its own message straight after: why one way over the other, then the `:::question`, as `asking-questions` describes.
 
-A table or picture that shows what happened, such as counts, a before and after, or what landed where, goes in the message itself as well as the file.
-
-The decision, when there is one, comes last as its own message straight after: why one way over the other, then the `:::question` with the recommendation, as `asking-questions` describes.
-
-## Directions and questions
+## Sign-off and questions
 
 A loaded review mode can narrow this: under `review-steering` nothing is put up for sign-off and design questions aren't asked.
 
-- A direction the user has to set (a design choice, a plan, a document to sign off) goes in a gated Plannotator review (`gate: true`, or the plan review for a plan, as `plan` describes). Link it from the thread with a `Holds up:` line, or `Stopped:` only if nothing else can move.
+| What the user signs off | How |
+| --- | --- |
+| A code change | A guided review per repository, as `change-review-handoff` says, ending in what Approve does |
+| A plan | The plan card with the full plan attached, as `plan` says |
+| A document | The file attached with `approval` |
+| A change to a live system | A guided review of the change's patch, as `remote-change-diff` says |
+
+Open a review in a browser window only when the user asks for one, or when the Inbox can't show the review (it's off, or set to review only). Link a review from the thread with a `Holds up:` line, or `Stopped:` only if nothing else can move.
+
 - Any other question goes in the thread as a `:::question` block, as `asking-questions` describes.
+- Show what a question is about: a picture choice for looks, a `Prototype:` page to try, a diagram for a flow, as `groundwork-presenting` describes.
 - Keep working on whatever doesn't depend on the answer while it's open.
 
 ## Acknowledging steering
@@ -53,4 +56,4 @@ When a steer, answer or review decision arrives in chat, an Inbox reply or revie
 
 ## Ending
 
-Don't come back in chat with something that waits on a reply; that goes to the Inbox. When the work stops or finishes, send the report to the thread in the shape above: what changed, what to look at and what's left, with the full detail attached. If work is left, close with the multi-select next-steps question `asking-questions` describes, as its own message, not a "next I'll..." line. Resolve the thread only once nothing in it waits on the user.
+Don't come back in chat with something that waits on a reply; that goes to the Inbox. When the work stops or finishes, send the wrap-up from `groundwork-presenting`: what changed, what to look at and what's left, with the full detail attached. If work is left, close with the multi-select next-steps question `asking-questions` describes, as its own message, not a "next I'll..." line. Resolve the thread only once nothing in it waits on the user.

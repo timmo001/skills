@@ -44,7 +44,7 @@ These are agent-agnostic in format, but their workflows or specific branches dep
 | Skill | Required environment |
 | --- | --- |
 | `agentic-workflows` | GitHub `gh aw` extension and Agentic Workflows. |
-| `change-review-handoff` | Plannotator, through its agent tool or CLI; the Plannotator Inbox for guided reviews and next-step questions when available. |
+| `change-review-handoff` | The Plannotator Inbox's guided reviews and the `groundwork-presenting` import for the message; Plannotator's browser review, through its agent tool or CLI, when the Inbox is unavailable or the user asks. |
 | `ci-loop` | Git, authenticated GitHub CLI and GitHub Actions; a client that can run background shells and wake on their end, such as OpenCode 2 with `/goal`. |
 | `decision-models` | A decision model provider: local Ollaya (CLI, MCP server or HTTP API) or Ollama 0.35.0 or later (HTTP API, or the CLI from 0.40.4), or hosted Cloudflare Clef via the Cloudflare API MCP server or authenticated Workers AI API access, billed per input token beyond the free daily allocation. |
 | `github-bot-posts` | The effect-gh OpenCode plugin's `gh` Code Mode tools with a bot account and token command in the plugin's options; the Plannotator Inbox for the draft approval when available. |
@@ -52,7 +52,7 @@ These are agent-agnostic in format, but their workflows or specific branches dep
 | `github-repository-setup` | Authenticated GitHub CLI, Git, jq, and repository creation/settings write access. Encodes preferred personal repository defaults, discovers workflow examples from the authenticated account, and uses the owner-selected shared source, including `timmo001/workflows` for the personal Renovate caller. Delegates reusable workflows and post-push rulesets to `shared-workflows` and `github-development-rulesets`. |
 | `herdr-workflows` | Herdr, its CLI environment, and the external `herdr` skill. |
 | `hyprland-crash-recovery` | Hyprland under uwsm with systemd user services, hyprctl, journalctl and coredumpctl; the cursor branch assumes Omarchy's startup cursor. |
-| `inbox-reporting` | Plannotator Inbox and review tools; any session with them, and OpenCode 2 `/goal` alongside a loop skill. |
+| `inbox-reporting` | Plannotator Inbox and its guided reviews, with the `groundwork-presenting` import for message shapes; any session with them, and OpenCode 2 `/goal` alongside a loop skill. |
 | `issue-loop` | Git, authenticated GitHub CLI; designed for OpenCode 2 `/goal` with background shells; the Plannotator Inbox checklist and Board when available. |
 | `home-assistant-frontend` | Home Assistant frontend checkout, or a custom card or dashboard repository with the frontend's `ha-frontend-*` skills linked from a submodule. |
 | `home-assistant-lit-rendering` | Home Assistant frontend checkout, or a custom card or dashboard repository, with Lit. |
@@ -62,8 +62,8 @@ These are agent-agnostic in format, but their workflows or specific branches dep
 | `pitchfork-dev-servers` | Project-declared dev-server runtime and tasks; Pitchfork and daemon configuration only for the fallback tier. The hosting standard assumes Pitchfork's HTTPS proxy is set up on the machine (`pitchfork proxy setup`). |
 | `pkexec-root` | Linux with polkit/pkexec; pacman or yay for Arch package operations, sudo as fallback. |
 | `release-oxlint-rules` | Writable central Oxlint rules checkout, mise, Bun, npm, and registry access; authenticated GitHub CLI and release access for publication. |
-| `remote-change-diff` | Git for the scratch repository; Plannotator, through its agent tool or CLI, for the review and the Plannotator Inbox for the report when available; whatever tool reads the target system. |
-| `review-stages` | Plannotator review tools and Git; designed for OpenCode 2 `/goal` alongside a loop skill; the Plannotator Inbox when available. |
+| `remote-change-diff` | Git for the scratch repository; the Plannotator Inbox's guided reviews for approval when available, Plannotator's browser review otherwise; whatever tool reads the target system. |
+| `review-stages` | The Plannotator Inbox's guided reviews and Git, with Plannotator's browser review when the Inbox is unavailable; designed for OpenCode 2 `/goal` alongside a loop skill. |
 | `review-steering` | Designed for OpenCode 2 `/goal` alongside a loop skill, for work whose design is already settled; the Plannotator Inbox when available. |
 | `safe-process-signals` | Linux shell process tools, including pgrep, pkill, killall, and timeout. |
 | `shared-workflows` | Authenticated GitHub access and consumer and owner-selected shared GitHub Actions workflow source, including pinned historical revisions. |

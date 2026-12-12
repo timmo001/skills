@@ -1,7 +1,7 @@
 ---
 name: remote-change-diff
 license: Apache-2.0
-compatibility: Requires Git for the scratch repository. Uses Plannotator, through its `plannotator` agent tool or CLI, for the diff review and the Plannotator Inbox for the report when available; works with whatever reads the target system (an API CLI such as ha-bridge, SSH, a web API, a database client).
+compatibility: Requires Git for the scratch repository. Uses the Plannotator Inbox's guided reviews for approval when available, and Plannotator's browser review (its `plannotator` agent tool or CLI) otherwise; works with whatever reads the target system (an API CLI such as ha-bridge, SSH, a web API, a database client).
 description: Show a proposed change to a live system outside Git as a diff for approval before applying it, then snapshot, apply, read back and keep a rollback record. Use before every write to an external server, service or device, such as Home Assistant automations, scripts, helpers, entity or device settings (ha-bridge or the API), device web APIs like WLED or ESPHome, servers over SSH, containers, databases or cloud APIs, and when asked what was changed there. Not for calling actions that only operate devices, such as turning a light on.
 ---
 
@@ -48,7 +48,7 @@ Write the intended "after" into the working tree, without touching the live syst
 - Validate it first where the system can check without applying, such as ha-bridge `validate_entity_config` for automations and scripts.
 - Check the diff yourself (`git -C <dir> diff`): every hunk should be a change you mean, with no unredacted secrets.
 - Write the patch file for this round beside the scratch directory, `git -C <dir> diff --output=<dir>-<n>.diff`, numbered per round and never overwritten.
-- Open it as a gated review: the `plannotator` tool's `review` action with `target` set to the scratch directory and `gate: true` (or `plannotator review` run there). Report it in the Inbox when available and in chat with a link, the patch file, the targets with a short summary of the main hunks, and a `Stopped:` line, then end the turn.
+- Send it as a guided review in the Inbox: `get_guide_brief`, then `submit_guide` with `review: true` and that round's diff as its `patch`, its message naming the targets, a short summary of the main hunks, "Approve applies this change." and a `Stopped:` line. Then end the turn. Without the Inbox, or when the user asks for one, open a gated browser review instead: the `plannotator` tool's `review` action with `target` set to the scratch directory and `gate: true` (or `plannotator review` run there), reported in chat with its link and the patch file.
 
 Apply nothing until the user approves. Feedback means revising the working tree, rewriting that round's patch file and reopening the review.
 
