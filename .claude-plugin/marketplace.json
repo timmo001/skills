@@ -433,6 +433,21 @@
       }
     },
     {
+      "name": "timmo-tear",
+      "description": "External import from anomalyco/tear",
+      "license": "MIT",
+      "metadata": {
+        "skill": "tear"
+      },
+      "skills": "./",
+      "source": {
+        "source": "git-subdir",
+        "url": "anomalyco/tear",
+        "path": "skills/tear",
+        "sha": "e1d4b044b519c9784d1493318c345af41ddc29d3"
+      }
+    },
+    {
       "name": "timmo-terminal-control",
       "description": "External import from anomalyco/terminal-control",
       "license": "MIT",
