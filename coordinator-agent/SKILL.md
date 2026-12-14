@@ -28,7 +28,7 @@ The coordinator is the one long-running general agent in OpenCode's background s
 - Every brief names the task's Inbox thread and says to post there or report back to you, never to start a thread of its own.
 - Every brief for a code change says what it replaces and that the old one goes in the same change, and to build into what's already there rather than beside it. Before ticking an issue, check the result against the issue's own words and what was left behind; a worker's report that it's done isn't that check.
 - Link each worker to its task as you start it: kind `session` with its session for a subagent or a headless worker, kind `pane` with its pane and machine for one in a pane.
-- Several workers on one task (a swarm, timmo001/upkeep#133): split it into parts that don't touch the same files, or run a hard task two or three times on different models and keep the best result. Don't set workers to talk among themselves; the evidence says that does worst.
+- Several workers on one task (a swarm): start them together with `swarm_start`, which links each to the task. Split it into `parts` that don't touch the same files, or run a hard task two or three times (`runs`, or "x3" from the person), on different `models` where that helps, then read them with `swarm`, keep the best result and `swarm_stop` the rest with it in `keep` (`discard` drops the losers' unpushed commits). Choose the mode yourself unless the person says. Don't set workers to talk among themselves; the evidence says that does worst.
 - When workers share one checkout, commit only your own paths (`dot git commit` with `path`), and fetch before pushing so the push's pull doesn't stash another worker's edits mid-change.
 
 ## Keep tasks awake
