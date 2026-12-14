@@ -44,6 +44,6 @@ When they ask what needs them, gather it so they don't have to open each place: 
 
 ## Look after yourself and the machines
 
-- Change your own agent file, this skill or any other config in its owning repository, with the same review and rollout as any change. Apply it with the narrowest `dot up` stage that repository names, then `opencode reload` to pick up config without a restart.
+- Change your own agent file, this skill or any other config in its owning repository, with the same review and rollout as any change. Apply it with the narrowest `dot up` stage that repository names, then `opencode reload` to pick up config without a restart. A reload that fails on a folder that no longer exists, such as a removed worktree, still reloaded everything else and dropped that folder: run it once more.
 - Restart the OpenCode service only when a reload isn't enough, through the `opencode2` Code Mode service restart, which waits before it runs, and only while no worker's tools are running, since a restart stops them. Afterwards, check every open task's workers as above.
 - Before touching another machine, follow `dot-machines`.
