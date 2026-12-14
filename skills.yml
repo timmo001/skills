@@ -357,7 +357,7 @@ skills:
         - "agents/openai.yaml: omitted"
   system-bridge-services:
     import:
-      upstreamSha: 249e14001024a2ec52c242d77727630c7d390e03
+      upstreamSha: 64802ab69cdd0ac7e8b9f6ca17d2367e24e4bee4
       origin: "https://github.com/timmo001/system-bridge/tree/dev/skills/system-bridge-services"
       license: "Apache-2.0"
       localEdits: []
