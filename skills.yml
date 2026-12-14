@@ -167,7 +167,7 @@ skills:
       distribution: external
   groundwork-interfaces:
     import:
-      upstreamSha: 4c9509ec3c777623517044eaa2516754138cc172
+      upstreamSha: 5632de9ec8d4d9d62c61597c676cddfc2cfeed7a
       origin: "https://github.com/timmo001/groundwork/tree/main/skills/groundwork-interfaces"
       license: "Apache-2.0"
       localEdits: []
