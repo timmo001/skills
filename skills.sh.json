@@ -70,6 +70,7 @@
       "description": "Skills coupled to the current OpenCode, dotfiles, notes, or maintainer workflow.",
       "skills": [
         "check-skill-updates",
+        "coordinator-agent",
         "git-context",
         "handoff",
         "import-external-skill",

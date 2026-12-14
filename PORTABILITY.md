@@ -76,6 +76,7 @@ These encode the current OpenCode, dotfiles, notes, or maintainer workflow. Comp
 | Skill | Portability work needed |
 | --- | --- |
 | `check-skill-updates` | Consumer updates use mise and the Skills CLI; repository reviews depend on the built skill-maintenance CLI, skills.yml, Git, and authenticated GitHub CLI. |
+| `coordinator-agent` | The owner's coordinator agent: OpenCode 2's background service, Herdr workers, the Plannotator Inbox, Upkeep's Code Mode tools and the `dot` Code Mode tools, through `session-coordination`, `herdr`, `inbox-reporting` and `wiki`. |
 | `git-context` | Uses Context for repository snapshots (its Code Mode namespace, or the `context-cli` skill) and dotfiles Git helpers. |
 | `handoff` | Uses Notes for repository-note storage and cleanup (its Code Mode namespace, or the `notes-cli` skill). |
 | `import-external-skill` | Depends on this repository's skills.yml and built skill-maintenance CLI, Git, mise, Skills CLI, authenticated GitHub CLI, and upstream access. |
