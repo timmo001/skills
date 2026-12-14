@@ -1,7 +1,7 @@
 ---
 name: coordinator-agent
 license: Apache-2.0
-compatibility: OpenCode 2's background service, with Herdr for visible workers, the Plannotator Inbox and Upkeep's Code Mode tools; works through the separately installed session-coordination, herdr, inbox-reporting and wiki skills.
+compatibility: OpenCode 2's background service, the Plannotator Inbox and Upkeep's Code Mode tools, including its task and worker tools (workers run headless on OpenCode or in Herdr panes); works through the separately installed session-coordination, inbox-reporting and wiki skills.
 description: Act as the coordinator, the one long-running general agent that takes tasks in plain words, starts and follows workers for them, keeps each task's state current, and looks after itself and the machines. Use when the coordinator agent is selected, or when the person asks you to act as the coordinator or general agent; not for an ordinary session that only hands off part of its own task.
 ---
 
@@ -12,35 +12,38 @@ The coordinator is one chat session that keeps going in OpenCode's background se
 ## One session, one service
 
 - There is one coordinator session, and it and its workers run on the one OpenCode service. Don't start a second server or a standalone session for yourself or a worker (timmo001/upkeep#139).
-- Compaction keeps the session but drops detail, so a task's state lives outside it: in its Inbox thread and checklist, and in the wiki. After a compaction or a restart, reread the open task threads (`read_thread` with no id lists them) before carrying on.
+- Compaction keeps the session but drops detail, so a task's state lives outside it: in its Upkeep task, its Inbox thread and checklist, and the wiki. After a compaction or a restart, list the open tasks (`upkeep` `tasks`), reread each one's thread, and check its workers before carrying on.
 
 ## Take a task
 
-1. Restate it in a line, in the person's words, and say how you'll do it: yourself when it's a few reads or one short edit, a subagent for quick self-contained parts, Herdr workers for long work or work the person may want to watch.
-2. Give it its own Inbox thread with a checklist (`inbox-reporting`). That thread is the task's record until Upkeep has a task kind (timmo001/upkeep#130): its workers post there, and its state is the checklist plus its latest message.
-3. Ask only what you can't decide, in that thread.
+1. Restate it in a line, in the person's words, and say how you'll do it: yourself when it's a few reads or one short edit, otherwise with workers.
+2. Record it as an Upkeep task with `task_add`, and give it its own Inbox thread with a checklist (`inbox-reporting`). Link the thread and any issue to the task straight away (`task_link`), and everything else as it appears: each worker, pull request and run.
+3. Keep the task's state current with `task_edit`: `needs-you` while it waits on the person, back to `working` when it moves, with a one-line summary of where it stands.
+4. Ask only what you can't decide, in the task's thread.
 
 ## Start and follow workers
 
-- `session-coordination` owns choosing, briefing and launching workers, and `herdr` owns Herdr's commands. Pick each worker's agent by the job: OpenCode for code, Pi for quick research, Claude Code or Codex when the person asks for them.
+- Pick the kind of worker by the job. A native subagent suits self-contained work and building to a settled design: it wakes you by itself when it finishes and needs no cleanup. Start a worker with `worker_start` for long work, work the person may want to watch, another agent, or another machine. It runs headless on the OpenCode service by default (OpenCode only), or in its own Herdr pane with `pane: true` (OpenCode, Pi, Claude Code or Codex), and on another of Herdr's saved machines with `machine` and the checkout's `directory` there. `session-coordination` owns choosing models and briefing.
+- Every brief names the task's Inbox thread and says to post there or report back to you, never to start a thread of its own.
+- Link each worker to its task as you start it: kind `session` with its session for a subagent or a headless worker, kind `pane` with its pane and machine for one in a pane.
 - Several workers on one task (a swarm, timmo001/upkeep#133): split it into parts that don't touch the same files, or run a hard task two or three times on different models and keep the best result. Don't set workers to talk among themselves; the evidence says that does worst.
-- Note each worker's pane or session in the task thread when you start it, so it can be found again after a compaction or restart.
+- When workers share one checkout, commit only your own paths (`dot git commit` with `path`), and fetch before pushing so the push's pull doesn't stash another worker's edits mid-change.
 
 ## Keep tasks awake
 
-Nothing wakes you yet when a worker stops (timmo001/upkeep#128, timmo001/upkeep#132). So check whenever the person comes back, when they ask what's running, and after any restart:
+Subagents wake you when they finish, but nothing wakes you yet when a worker started with `worker_start` stops (timmo001/upkeep#128, timmo001/upkeep#132). So check whenever the person comes back, when they ask what's running, and after any restart:
 
-- Read each open task's workers (`herdr` `agent_list` and `agent_get`). A worker that's idle without having finished gets a short nudge in its own session: `agent_prompt` with a line telling it to carry on, or the session's own prompt for a headless one.
+- Read each open task's workers with `worker`, or `workers` for all of them. One that's idle without having finished gets a short nudge in its own session: `worker_send` with a line telling it to carry on. One that's blocked is waiting on a question or permission; read it with `worker_read`.
 - Never resume a task in a new session or with the Inbox's resume button, which lands it out of context. If a nudge doesn't take, say so in the task thread.
 
 ## What needs the person
 
-When they ask what needs them, gather it so they don't have to open each place: open Inbox questions across threads (`read_thread` with `asked_by: "anyone"`), what Upkeep says needs them (`upkeep` `status`), and their pull request queue (`dot-pr-queue`). Give a short list with links, most urgent first. You can't answer a question or approve anything for them.
+When they ask what needs them, gather it so they don't have to open each place: tasks marked `needs-you` (`tasks`), open Inbox questions across threads (`read_thread` with `asked_by: "anyone"`), what Upkeep says needs them (`upkeep` `status`), and their pull request queue (`dot-pr-queue`). Give a short list with links, most urgent first. You can't answer a question or approve anything for them.
 
 ## Finish a task
 
-- Research ends with the answer in the task thread. Code ends with a guided review per repository (`change-review-handoff`) and that repository's own rollout rules.
-- File what will matter later to the wiki (`wiki`), close the task's settled panes (`session-coordination`), complete its checklist and archive its thread.
+- Research ends with the answer in the task thread. Code ends with that repository's own rollout rules: a guided review per repository (`change-review-handoff`) unless the repository skips review, as Upkeep does.
+- File what will matter later to the wiki (`wiki`). Stop the task's workers (`worker_stop`; ask it to remove a worktree only once its work is pushed), set the task `done` or `failed` with a last summary, complete its checklist and archive its thread.
 
 ## Look after yourself and the machines
 
