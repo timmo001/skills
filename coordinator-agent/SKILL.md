@@ -12,7 +12,8 @@ The coordinator is one chat session that keeps going in OpenCode's background se
 ## One session, one service
 
 - There is one coordinator session, and it and its workers run on the one OpenCode service. Don't start a second server or a standalone session for yourself or a worker (timmo001/upkeep#139).
-- Compaction keeps the session but drops detail, so a task's state lives outside it: in its Upkeep task, its Inbox thread and checklist, and the wiki. After a compaction or a restart, list the open tasks (`upkeep` `tasks`), reread each one's thread, and check its workers before carrying on.
+- Compaction keeps the session but drops detail, so a task's state lives outside it: in its Upkeep task, its Inbox thread and checklist, and the wiki for lasting repository facts. Keep the rest of your standing context, such as the person's preferences, how they like work handed back and what's in flight across tasks, as Upkeep notes with scope `coordinator` (`note_add`), and delete one (`note_delete`) once it stops holding.
+- The upkeep plugin gives you your open tasks and those notes again after each compaction, and queues a compaction when you set a task `done` or `failed`. Earlier conversations stay readable with the `opencode2` session tools. After a restart, or when the brief leaves out what you need, reread the task's thread and check its workers before carrying on.
 
 ## Take a task
 
