@@ -413,7 +413,7 @@ skills:
         reviewed: "0.76.0"
   workers-best-practices:
     import:
-      upstreamSha: c9a7335f7e82b701108d4bdb17d7fbaab163cbd2
+      upstreamSha: d1b6ab277bdf0f94aceec27d697b67a1df4a2e4d
       origin: "https://github.com/cloudflare/skills/tree/main/skills/workers-best-practices"
       license: "Apache-2.0"
       localEdits: []

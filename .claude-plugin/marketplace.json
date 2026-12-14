@@ -504,7 +504,7 @@
         "source": "git-subdir",
         "url": "cloudflare/skills",
         "path": "skills/workers-best-practices",
-        "sha": "c9a7335f7e82b701108d4bdb17d7fbaab163cbd2"
+        "sha": "d1b6ab277bdf0f94aceec27d697b67a1df4a2e4d"
       }
     }
   ]
