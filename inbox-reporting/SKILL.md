@@ -31,7 +31,7 @@ Keep the thread quiet: every message lands in the user's Inbox, and a thread ful
 
 Every message follows Groundwork's message standard, in the `groundwork-presenting` skill: the outcome first in plain words, one coloured box only when something landed or something is wrong, a table where it shows the picture faster, folds for the recap and evidence, and the whole thing as an attached page (`groundwork-pages`), never pasted in. Its references have a template for each kind of message: opener, landed, blocker, picked up, report, a change for review and wrap-up. The user often reads on a phone and stops reading when a message is long, so keep to the template.
 
-The decision, when there is one, comes last as its own message straight after: why one way over the other, then the `:::question`, as `asking-questions` describes.
+The decision, when there is one, comes last as its own message straight after: why one way over the other, then the `:::question`, as `asking-questions` describes. A guided review beats both: while one is open it is the thread's last message, and anything sent after it means sending it again, as `change-review-handoff`'s Keep the review last says.
 
 ## Sign-off and questions
 
@@ -56,4 +56,4 @@ When a steer, answer or review decision arrives in chat, an Inbox reply or revie
 
 ## Ending
 
-Don't come back in chat with something that waits on a reply; that goes to the Inbox. When the work stops or finishes, send the wrap-up from `groundwork-presenting`: what changed, what to look at and what's left, with the full detail attached. If work is left, close with the multi-select next-steps question `asking-questions` describes, as its own message, not a "next I'll..." line. Resolve the thread only once nothing in it waits on the user.
+Don't come back in chat with something that waits on a reply; that goes to the Inbox. When the work stops or finishes, send the wrap-up from `groundwork-presenting`: what changed, what to look at and what's left, with the full detail attached. If work is left, close with the multi-select next-steps question `asking-questions` describes, as its own message, not a "next I'll..." line. When a guided review is open, the review's body is the wrap-up, and the next-steps question waits until it's decided. Resolve the thread only once nothing in it waits on the user.
