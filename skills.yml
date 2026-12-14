@@ -402,7 +402,7 @@ skills:
       distribution: external
   upkeep-shepherd:
     import:
-      upstreamSha: 38c2bd8719f5811adfb7dabf31d1c35803bc94c0
+      upstreamSha: d4306845158fd35152ac22b2fd9a1dfc3133dab7
       origin: "https://github.com/timmo001/upkeep/tree/main/skills/upkeep-shepherd"
       license: "Apache-2.0"
       localEdits: []
@@ -410,7 +410,7 @@ skills:
   wiki:
     tools:
       - repo: timmo001/upkeep
-        reviewed: "0.76.0"
+        reviewed: "0.77.0"
   workers-best-practices:
     import:
       upstreamSha: d1b6ab277bdf0f94aceec27d697b67a1df4a2e4d
