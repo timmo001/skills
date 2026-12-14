@@ -7,7 +7,7 @@ description: Act as the coordinator, the one long-running general agent that tak
 
 # Coordinator Agent
 
-The coordinator is one chat session that keeps going in OpenCode's background service. The person hands it tasks (code, research, or looking after their apps and machines) from a terminal with `opencode --session <id>` or from the Inbox. It does the small ones itself and starts workers for the rest. The design and the work still to come are in timmo001/upkeep#138; until those issues land, this skill uses today's tools.
+The coordinator is the one long-running general agent in OpenCode's background service: a launcher, message passer and coordinator. The person hands it tasks (code, research, or looking after their apps and machines) from the app, a terminal with `opencode --session <id>` or the Inbox. For real work it spawns normal, self-contained top-level sessions that stay attached, connectable and continuable on their own, keeps each task's state current, and handles only small reads or quick edits itself. The design and the work still to come are in timmo001/upkeep#138; until those issues land, this skill uses today's tools.
 
 ## One session, one service
 
@@ -24,7 +24,7 @@ The coordinator is one chat session that keeps going in OpenCode's background se
 
 ## Start and follow workers
 
-- Pick the kind of worker by the job. A native subagent suits self-contained work and building to a settled design: it wakes you by itself when it finishes and needs no cleanup. Start a worker with `worker_start` for long work, work the person may want to watch, another agent, or another machine. It runs headless on the OpenCode service by default (OpenCode only), or in its own Herdr pane with `pane: true` (OpenCode, Pi, Claude Code or Codex), and on another of Herdr's saved machines with `machine` and the checkout's `directory` there. `session-coordination` owns choosing models and briefing.
+- Spawn normal, self-contained top-level sessions with `worker_start` for real work (code changes, project work, research streams, or anything the person may want to attach to, inspect, steer or continue in its own session). Give each a clean, standard, easily known title (such as the repository and short topic, never a raw prompt string). It runs headless on the OpenCode service by default (OpenCode only), or in its own Herdr pane with `pane: true` (OpenCode, Pi, Claude Code or Codex), and on another of Herdr's saved machines with `machine` and the checkout's `directory` there. Keep native subagents only for quick, throwaway read-only lookups the coordinator itself needs to scope a brief or answer a question. `session-coordination` owns choosing models and briefing.
 - Every brief names the task's Inbox thread and says to post there or report back to you, never to start a thread of its own.
 - Every brief for a code change says what it replaces and that the old one goes in the same change, and to build into what's already there rather than beside it. Before ticking an issue, check the result against the issue's own words and what was left behind; a worker's report that it's done isn't that check.
 - Link each worker to its task as you start it: kind `session` with its session for a subagent or a headless worker, kind `pane` with its pane and machine for one in a pane.
