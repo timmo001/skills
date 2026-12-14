@@ -111,7 +111,7 @@ skills:
         - "inspect the harness's saved output for huge repro output instead of redirecting to a file"
   docs-kit:
     import:
-      upstreamSha: 3522c4a316f76cb672a4d7dcb82402935a03eacd
+      upstreamSha: 5632de9ec8d4d9d62c61597c676cddfc2cfeed7a
       origin: "https://github.com/timmo001/groundwork/tree/main/skills/docs-kit"
       license: "Apache-2.0"
       localEdits: []
