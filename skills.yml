@@ -153,7 +153,7 @@ skills:
       distribution: external
   groundwork-changes:
     import:
-      upstreamSha: 34efb23ff249a9f4d81ab41e23b906e08fb14469
+      upstreamSha: b22a7ccbc9c43114db3be14d8924e3274769a1ce
       origin: "https://github.com/timmo001/groundwork/tree/main/skills/groundwork-changes"
       license: "Apache-2.0"
       localEdits: []
