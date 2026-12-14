@@ -27,7 +27,7 @@ skills:
         reviewed: "v1.4.8"
   android-cli:
     import:
-      upstreamSha: 196e1a6768014b45b7743cb8d47fb23468f5145f
+      upstreamSha: a1a783a21d0ca76a5b2ff5d440d180fe3276a8c4
       origin: "https://github.com/android/skills/tree/main/devtools/android-cli"
       license: "Apache-2.0"
       localEdits: []
