@@ -420,7 +420,7 @@ skills:
       distribution: external
   wrangler:
     import:
-      upstreamSha: 29de2b2f187f5ddbcbac048d1a480298e76d619a
+      upstreamSha: d1b6ab277bdf0f94aceec27d697b67a1df4a2e4d
       origin: "https://github.com/cloudflare/skills/tree/main/skills/wrangler"
       license: "Apache-2.0"
       localEdits:

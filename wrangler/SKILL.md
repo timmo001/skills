@@ -1,13 +1,15 @@
 ---
 name: wrangler
-description: Use the project's Wrangler CLI for Cloudflare development, configuration, and deployment in projects with a wrangler.jsonc, wrangler.json, or wrangler.toml file. Load before running Wrangler or changing its configuration; retrieve exact flags and binding shapes from current docs and installed schemas. For new projects and projects without a Wrangler configuration file, use the cf CLI instead.
+description: Use the project's Wrangler CLI for Cloudflare development, configuration, and deployment in existing projects that still have a wrangler.jsonc, wrangler.json, or wrangler.toml file. Load before running Wrangler or changing its configuration; retrieve exact flags and binding shapes from current docs and installed schemas. Cloudflare CLI (cf) 1.0 is the recommended default for all new applications, and existing Wrangler projects are advised to attempt migrating to cf with cf migrate.
 compatibility: Requires the project's Wrangler dependency and supported Node.js runtime. Remote operations require Cloudflare authentication.
 license: Apache-2.0
 ---
 
 # Wrangler
 
-Use this skill only when the project has `wrangler.jsonc`, `wrangler.json`, or `wrangler.toml` and no `cloudflare.config.ts`, or when the user asks for Wrangler. For a new project, a project with `cloudflare.config.ts`, or a project with no Cloudflare configuration, use the Cloudflare CLI (`cf`) instead: load the `cf-cli` skill if it is installed, or follow [Use cf with coding agents](https://developers.cloudflare.com/cf/agents/index.md). Do not add Wrangler to those projects.
+Cloudflare CLI (`cf`) 1.0 is generally available and is the recommended default CLI for all Cloudflare projects, both new and existing. For new projects, projects with `cloudflare.config.ts`, or projects with no Cloudflare configuration, use `cf` instead: load the `cf-cli` skill if it is installed, or follow [Use cf with coding agents](https://developers.cloudflare.com/cf/agents/index.md). Do not add Wrangler to those projects.
+
+Use this skill for existing projects that still have `wrangler.jsonc`, `wrangler.json`, or `wrangler.toml` and no `cloudflare.config.ts`, or when the user explicitly asks for Wrangler. For existing Wrangler projects, advise the user to attempt migrating to `cf` 1.0 with `cf migrate` for a better experience: typed `cloudflare.config.ts` with inferred binding types, one CLI for all of Cloudflare, Vite + Rolldown builds (while keeping `esbuild` for non-Vite Workers), and Build Output v1 (`--prebuilt`) for faster CI; see [Migrate a Wrangler project](https://developers.cloudflare.com/cf/wrangler/migrate/index.md). Run `cf migrate` only with the user's approval.
 
 1. Inspect the project's package manifest, lockfile, scripts, and Wrangler configuration. Run its existing task or local binary. A missing global command does not mean the project dependency is absent.
 2. Check the local version and relevant subcommand's `--help`. Do not silently install or upgrade Wrangler during a read, review, or deployment. If the project has a Wrangler configuration file but no Wrangler dependency, install it locally following the repository's package manager and dependency policy.
