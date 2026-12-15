@@ -181,7 +181,7 @@ skills:
       distribution: external
   groundwork-presenting:
     import:
-      upstreamSha: 5632de9ec8d4d9d62c61597c676cddfc2cfeed7a
+      upstreamSha: c0601dc9c8695765e99abc78fb12141f72850066
       origin: "https://github.com/timmo001/groundwork/tree/main/skills/groundwork-presenting"
       license: "Apache-2.0"
       localEdits: []
