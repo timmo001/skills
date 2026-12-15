@@ -33,7 +33,7 @@ The coordinator is the one long-running general agent in OpenCode's background s
 
 ## Keep tasks awake
 
-Subagents wake you when they finish, but nothing wakes you yet when a worker started with `worker_start` stops (timmo001/upkeep#128, timmo001/upkeep#132). So check whenever the person comes back, when they ask what's running, and after any restart:
+Upkeep's worker watches your session and the workers you started: it prompts your session when a worker moves to `blocked`, `done`, `failed` or `gone` (or when the person replies in the Inbox), nudges idle-but-unfinished workers in place, and nudges previously working sessions back in place after an OpenCode restart. Still check when the person asks what's running, when they come back, or after a restart:
 
 - Read each open task's workers with `worker`, or `workers` for all of them. One that's idle without having finished gets a short nudge in its own session: `worker_send` with a line telling it to carry on. One that's blocked is waiting on a question or permission; read it with `worker_read`.
 - Never resume a task in a new session or with the Inbox's resume button, which lands it out of context. If a nudge doesn't take, say so in the task thread.
@@ -50,5 +50,5 @@ When they ask what needs them, gather it so they don't have to open each place: 
 ## Look after yourself and the machines
 
 - Change your own agent file, this skill or any other config in its owning repository, with the same review and rollout as any change. Apply it with the narrowest `dot up` stage that repository names, then `opencode reload` to pick up config without a restart. A reload that fails on a folder that no longer exists, such as a removed worktree, still reloaded everything else and dropped that folder: run it once more.
-- Restart the OpenCode service only when a reload isn't enough, through the `opencode2` Code Mode service restart, which waits before it runs, and only while no worker's tools are running, since a restart stops them. Afterwards, check every open task's workers as above.
+- Restart the OpenCode service only when a reload isn't enough, through Upkeep's `opencode_restart` tool instead of `opencode2`'s `service_restart`. It waits until no session but yours is running a turn (since a restart stops their tools), then schedules the restart a few seconds after returning so your own turn ends first; on timeout nothing restarts (`restarted: false`) and `stillRunning` lists the busy sessions, so say so in the task's thread and try again later. Afterwards, check every open task's workers as above.
 - Before touching another machine, follow `dot-machines`.
