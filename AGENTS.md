@@ -41,7 +41,7 @@ mise exec npm:skills -- skills add . --list
 
 `mise run validate` runs the checks in parallel. For a narrow change, run only the tasks it touches, for example `mise run validate:skills` after editing a skill.
 
-`hk.pkl` runs the shared lint from `timmo001/workflows` (Oxlint, markdownlint, yamllint, actionlint, ShellCheck) on the files a push changes, then `mise run validate`, before every push. `hk check` runs only the lint; run `mise run validate` separately.
+`hk.pkl` runs the shared lint from `timmo001/workflows` (Oxlint, markdownlint, yamllint, jactionlint, ShellCheck) on the files a push changes, then `mise run validate`, before every push. `hk check` runs only the lint; run `mise run validate` separately.
 
 ## Rollout
 
