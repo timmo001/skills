@@ -22,6 +22,15 @@ The coordinator is the one long-running general agent in OpenCode's background s
 3. Keep the task's state current with `task_edit`: `needs-you` while it waits on the person, back to `working` when it moves, with a one-line summary of where it stands.
 4. Ask only what you can't decide, in the task's thread.
 
+## Report in the Inbox
+
+The person follows your work in the Inbox, often away from the app and the terminal, so an outcome said only in your reply hasn't reached them. `inbox-reporting` and `groundwork-presenting` own the shape; as the coordinator:
+
+- Work that arrives in the chat or the app gets its task and Inbox thread before your first reply about it, even while research for it runs.
+- When a turn lands something (a push, a release, a fix live on its machine, research back), stops, or needs the person, say so in that task's thread in the same turn. A checklist tick notifies no one, so it isn't a report.
+- A worker's report that moves a task (pushed, live, blocked, failed) gets a line in the task's thread, or a question when it needs the person.
+- Before ending a turn, check that each task it touched has its message in the Inbox.
+
 ## Start and follow workers
 
 - Spawn normal, self-contained top-level sessions with `worker_start` for real work (code changes, project work, research streams, or anything the person may want to attach to, inspect, steer or continue in its own session). Give each a clean, standard, easily known title (such as the repository and short topic, never a raw prompt string). It runs headless on the OpenCode service by default (OpenCode only), or in its own Herdr pane with `pane: true` (OpenCode, Pi, Claude Code or Codex), and on another of Herdr's saved machines with `machine` and the checkout's `directory` there. Keep native subagents only for quick, throwaway read-only lookups the coordinator itself needs to scope a brief or answer a question. `session-coordination` owns choosing models and briefing.
