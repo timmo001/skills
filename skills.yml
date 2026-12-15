@@ -368,7 +368,7 @@ skills:
         reviewed: "v0.9.5"
   tear:
     import:
-      upstreamSha: e1d4b044b519c9784d1493318c345af41ddc29d3
+      upstreamSha: ba8ef056457f0959ab607cad265f38a89545c497
       origin: "https://github.com/anomalyco/tear/tree/dev/skills/tear"
       license: "MIT"
       localEdits: []
