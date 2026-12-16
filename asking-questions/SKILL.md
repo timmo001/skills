@@ -21,6 +21,7 @@ Ask only when the answer changes the work, and never ask cold. The user reads th
 - Repository conventions or the user's earlier choices give a safe default and the impact is low.
 - The step is routine and safe; do not ask permission for it.
 - The user has made a clear choice or set a limit; follow it rather than confirming it.
+- Your recommendation is clear and can be undone: act on it and say so in a line that starts `Decided:`, with how to undo it. Ask only what turns on the user's taste, intent, money or risk, what is sent or published in their name, and what can't be undone; never ask whether to merge or ship what they approved.
 - The turn's job is to present something: research findings, an explanation, a diagnosis, or a review. Present it first and don't open with a question. A closing offer or question is fine, but it still needs an answer, so it follows How to Ask below.
 - The user wants to be interviewed, grilled or to stress-test a plan; use the `interview` skill.
 
@@ -47,6 +48,7 @@ Each question must make sense from the chat directly above it. If the thing bein
 
 ## How to Ask
 
+- Say which request of the user's a question comes from. If there is none, don't ask unless money, data or something permanent is at risk.
 - Ask the fewest questions that unblock the work, ideally one. In the Inbox, keep one question open at a time, read-backs included, and post nothing else to the thread while it's open: each new card or message buries the last, and a thread of open questions gets answered without being read. Hold the rest in the session, in a file under the scratch directory when they have to survive a compaction, and send the next once the open one is answered.
 - When the `plannotator_inbox` tool is available, send every question that needs an answer to the Plannotator Inbox, as `:::question` blocks, even if the user never mentioned it. This applies whether or not the work has started and whether or not the answer blocks anything. The user may read it away from the terminal, so the message carries its own short explainer and recommendation. Also ask the same question in plain chat at the end of the response, so the user can answer in either place.
 - An offer that ends a turn ("Want me to...?", "Shall I...?", "Do you want me to fix this now?") is a question the user has to answer, so it goes to the Inbox and chat the same way.
