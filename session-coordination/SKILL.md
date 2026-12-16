@@ -2,7 +2,7 @@
 name: session-coordination
 license: Apache-2.0
 compatibility: Uses host-native child sessions (subagents) and, for visible workers, Herdr-managed sessions with the separately installed herdr skill.
-description: Delegate work to subagents or visible Herdr workers, choosing the kind of agent, model and effort for each assignment. Use when a task has quick self-contained pieces or independent work that can run in parallel, when the user requests coordination or model selection, when a coordinator agent is selected, or when a Plannotator swarm or coordinator is in play.
+description: Delegate work to subagents or visible Herdr workers, choosing the kind of agent, model and effort for each assignment. Use when a task has quick self-contained pieces or independent work that can run in parallel, when the user requests coordination or model selection, when a coordinator agent is selected, when asked to message a coordinator session, or when a Plannotator swarm is in play.
 ---
 
 # Session Coordination
@@ -20,12 +20,14 @@ Keep scope, assignments, decisions, and accepted results in the coordinator's co
 - Don't go overboard: open only the agents the work needs, one per independent unit, and close settled Herdr workers before starting more. Reuse a worker for the same task and its fixes rather than opening another.
 - During planning, workers may investigate but must not implement; keep each worker within the current phase and the user's scope.
 
-## Plannotator Swarm And Coordinator
+## Coordinators And Swarms
 
-When the Plannotator Inbox has these experimental switches on, the person can run agents from the Inbox instead of you running them. Both are theirs to start, so don't set one up unasked.
+When the person refers to a coordinator or a named `"Coordinator: <name>"` session (such as `"Coordinator: Groundwork"`), always assume an **Upkeep** coordinator session (`coordinator-agent`, reached via Upkeep's `tasks`, `worker`, and `worker_send` tools on the server machine such as `station`), not Plannotator Inbox's experimental coordinator.
+
+When the Plannotator Inbox has its experimental switches on, the person can run agents from the Inbox instead of you running them. Both are theirs to start, so don't set one up unasked.
 
 - **Swarm**: several agents work one Inbox thread as a team, each with its own status line, and talk among themselves in a side thread the person can read. It suits several agents on one piece of work that the person wants to watch and steer from the Inbox. Once you are in one, read `plannotator inbox swarm --help`, and have any subagent you bring in join with `--for <your name>`.
-- **Coordinator**: the person makes one chat a coordinator, which starts and looks after other threads, each with its own agent session, and keeps where each one stands up to date in the Inbox. It suits separate work streams the person wants tracked over hours or days. The Inbox tells a chat when it becomes a coordinator; from then on, follow `plannotator inbox coordinator --help`.
+- **Plannotator Coordinator**: only when the person explicitly asks for Plannotator's coordinator or the Inbox tells a chat it became one (`plannotator inbox coordinator --help`).
 - Their `--help` owns the commands. The rest of this skill still applies inside them, and neither lets you answer a question or approve anything for the person.
 
 ## Assign

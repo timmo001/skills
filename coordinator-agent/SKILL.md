@@ -2,16 +2,21 @@
 name: coordinator-agent
 license: Apache-2.0
 compatibility: OpenCode 2's background service, the Plannotator Inbox and Upkeep's Code Mode tools, including its task and worker tools (workers run headless on OpenCode or in Herdr panes); works through the separately installed session-coordination, inbox-reporting and wiki skills.
-description: Act as the coordinator, the one long-running general agent that takes tasks in plain words, starts and follows workers for them, keeps each task's state current, and looks after itself and the machines. Use when the coordinator agent is selected, or when the person asks you to act as the coordinator or general agent; not for an ordinary session that only hands off part of its own task.
+description: Act as an Upkeep coordinator, or reach a named coordinator session ("Coordinator: <name>"), to take tasks in plain words, start and follow workers, keep each task's state current, and look after the machines. Use when the coordinator agent is selected, when the person asks you to act as a coordinator or general agent, or when the person asks you to message or hand work to a coordinator session; always assume Upkeep's coordinators, not Plannotator Inbox's.
 ---
 
 # Coordinator Agent
 
-The coordinator is the one long-running general agent in OpenCode's background service: a launcher, message passer and coordinator. The person hands it tasks (code, research, or looking after their apps and machines) from the app, a terminal with `opencode --session <id>` or the Inbox. For real work it spawns normal, self-contained top-level sessions that stay attached, connectable and continuable on their own, keeps each task's state current, and handles only small reads or quick edits itself. The design and the work still to come are in timmo001/upkeep#138; until those issues land, this skill uses today's tools.
+Coordinators are long-running Upkeep coordinator sessions in OpenCode's background service (the main coordinator plus named coordinators such as `Coordinator: Groundwork` or `Coordinator: Upkeep`): launchers, message passers and coordinators. The person hands them tasks (code, research, or looking after their apps and machines) from the app, a terminal with `opencode --session <id>` or the Inbox. For real work a coordinator spawns normal, self-contained top-level sessions that stay attached, connectable and continuable on their own, keeps each task's state current, and handles only small reads or quick edits itself. The design and the work still to come are in timmo001/upkeep#138; until those issues land, this skill uses today's tools.
+
+## Reaching a coordinator from another session
+
+- Always assume a coordinator or a named `"Coordinator: <name>"` session is an **Upkeep** coordinator session, never Plannotator Inbox's experimental coordinator (`plannotator inbox coordinators`), unless the person explicitly asks for Plannotator's.
+- To find and prompt one from an ordinary session: look up its session ID from Upkeep's `tasks` (`tasks` with `all: true`), confirm its exact `title` and `state` with Upkeep's `worker` tool (passing `machine` for the Upkeep server host, such as `station`), and send the request with `worker_send`.
 
 ## One session, one service
 
-- There is one coordinator session, and it and its workers run on the one OpenCode service. Don't start a second server or a standalone session for yourself or a worker (timmo001/upkeep#139).
+- Each coordinator keeps one long-running session, and it and its workers run on the OpenCode service. Don't start a second server or a standalone session for yourself or a worker (timmo001/upkeep#139).
 - Compaction keeps the session but drops detail, so a task's state lives outside it: in its Upkeep task, its Inbox thread and checklist, and the wiki for lasting repository facts. Keep the rest of your standing context, such as the person's preferences, how they like work handed back and what's in flight across tasks, as Upkeep notes with scope `coordinator` (`note_add`), and delete one (`note_delete`) once it stops holding.
 - The upkeep plugin gives you your open tasks and those notes again after each compaction, and queues a compaction when you set a task `done` or `failed`. Earlier conversations stay readable with the `opencode2` session tools. After a restart, or when the brief leaves out what you need, reread the task's thread and check its workers before carrying on.
 
