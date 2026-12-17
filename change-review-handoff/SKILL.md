@@ -2,7 +2,7 @@
 name: change-review-handoff
 license: Apache-2.0
 compatibility: Requires the Plannotator Inbox's guided reviews (`get_guide_brief` and `submit_guide`) and the groundwork-presenting skill for the message. A browser diff review uses Plannotator's `plannotator` agent tool or CLI; the `plannotator-guide` skill exports a guide as a file.
-description: Hand a finished, verified code change to the user as a guided review in the Plannotator Inbox, one per repository, whose message says what Approve does (commit and push, unless a box says commit only), kept as the thread's last message and replaced at once when the diff changes, never a diff pasted into a message. Use before reporting an implementation, fix, refactor or cleanup done, and before committing or pushing, including fixes made during a rebase or for a review comment.
+description: Hand a finished, verified code change to the user as a guided review in the Plannotator Inbox, one per repository, whose message says what Approve does (commit and push, unless a box says commit only), kept in sight without being sent again needlessly, and replaced at once when the diff changes, never a diff pasted into a message. Use before reporting an implementation, fix, refactor or cleanup done, and before committing or pushing, including fixes made during a rebase or for a review comment.
 ---
 
 # Change Review Handoff
@@ -23,7 +23,7 @@ Send one guided review per repository, into the work stream's existing thread (`
 
 Put any question of the thread this change settles, such as an earlier plan question, in `supersedes`. When the work has a Board card, move it to `in_review` with `you:` naming the review and `thread_id` this thread.
 
-In chat, say in one line what's waiting, with the thread's link. Then end the turn. Don't poll, and send the review again only as Keep the review last says.
+In chat, say in one line what's waiting, with the thread's link. Then end the turn. Don't poll, and send the review again only as Keep the review in sight says.
 
 ### What Approve does
 
@@ -35,13 +35,15 @@ In chat, say in one line what's waiting, with the thread's link. Then end the tu
 
 Opening a pull request is part of Approve only when the user asked for one; otherwise the guide says nothing about it and the question comes after the push. A release, or a change to another repository, is never part of Approve: ask it as its own question once Approve has run, as Releases below describes.
 
-### Keep the review last
+### Keep the review in sight
 
-The review is the thread's last message, so it's what the user sees when they open the thread, never something they have to scroll back for.
+The open review should be easy to find when the user opens the thread, without sending it over and over.
 
-- Send everything else first. The review's `body` is the turn's report and status update: don't follow it with a wrap-up, a status line, a landed note or a next-steps question. With several repositories, their reviews go back to back at the end.
-- While it's open, post nothing else to the thread. Progress goes on the checklist, and questions about what comes next wait until Approve has run.
-- When a message has to go in the thread anyway (an answer to the user, a blocker, other work landing), put it at the top of the same review sent again, or send it and then the review straight after it. Open the resent body with a line saying it's the same review, sent again so it stays last.
+- Send the review last in the turn that hands it over. Its `body` is that turn's report: don't follow it with a wrap-up, a status line or a next-steps question. With several repositories, their reviews go back to back.
+- While it's open, keep the thread quiet. Progress goes on the checklist, and questions about what comes next wait until Approve has run.
+- A message after an open review is fine (an answer to the user, a blocker, another change landing). Name the review that still waits in a line of it rather than sending the review again.
+- Send an unchanged review again only when the thread has moved on far enough to bury it: several messages after it, or a later day. A message or two minutes later doesn't count. Open the copy with a line saying it's the same review, sent again.
+- Never send a review again once it has a verdict (Approve, feedback or mark read), even one that crossed with your message.
 - When anything the review covers changes before its verdict (another edit, a fix for a check, a rebase, an amended commit), send a new review of the new diff at once. Open its body with a line saying it replaces the earlier review and what changed. Don't wait for a verdict on a diff that no longer exists.
 - Retract the old review as far as the Inbox allows: `supersedes` closes questions, not reviews, so name the old review's "Commit only, don't push" box there when it had one. A review with no box can't go in `supersedes` (the send is refused with `invalid_supersedes`), and its Approve button stays, so the opening line is what retracts it.
 - A verdict on a review replaced because its diff changed doesn't count: say in the thread which review is current, and act only on a verdict on that one. A verdict on an unchanged review that was only sent again counts.
@@ -59,7 +61,7 @@ An Approve in the browser review counts the same as one on the guided review: wh
 ## 3. Act On What Arrives
 
 - **Approve:** read the thread first (`read_thread`). When the "Commit only, don't push" box is ticked, whether it arrived with the verdict or on its own, only commit. Otherwise run what the guide's last line said (step 4).
-- **Feedback** (guide comments, line comments, comments on the message's words, or notes asking for changes): make each change, rerun the checks, and send a new guided review for that repository in the same thread, retracting the old one as Keep the review last says. A review comment sent from a browser review window arrives as its own Inbox thread: answer each there, and say in the handoff thread which you handled.
+- **Feedback** (guide comments, line comments, comments on the message's words, or notes asking for changes): make each change, rerun the checks, and send a new guided review for that repository in the same thread, retracting the old one as Keep the review in sight says. A review comment sent from a browser review window arrives as its own Inbox thread: answer each there, and say in the handoff thread which you handled.
 - **Approved with notes:** notes are guidance, not change requests. Make the small, clear ones, say how you handled each, then run what Approve said.
 - **A review closed without a decision:** nothing was decided. Don't resend it; point to it in chat if the user says "approved" somewhere else.
 - **Mark read:** the user set it aside. Stop, and don't send it again.

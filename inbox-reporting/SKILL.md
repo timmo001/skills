@@ -31,7 +31,7 @@ Keep the thread quiet: every message lands in the user's Inbox, and a thread ful
 
 Every message follows Groundwork's message standard, in the `groundwork-presenting` skill: the outcome first in plain words, one coloured box only when something landed or something is wrong, a table where it shows the picture faster, folds for the recap and evidence, and the whole thing as an attached page (`groundwork-pages`), never pasted in. Its references have a template for each kind of message: opener, landed, blocker, picked up, report, a change for review and wrap-up. The user often reads on a phone and stops reading when a message is long, so keep to the template.
 
-The decision, when there is one, comes last as its own message straight after: why one way over the other, then the `:::question`, as `asking-questions` describes. A guided review beats both: while one is open it is the thread's last message, and anything sent after it means sending it again, as `change-review-handoff`'s Keep the review last says.
+The decision, when there is one, comes last as its own message straight after: why one way over the other, then the `:::question`, as `asking-questions` describes. A guided review comes after both, as the last message of the turn that hands it over. Later messages don't mean sending it again: `change-review-handoff`'s Keep the review in sight says when a copy is worth it.
 
 ## Sign-off and questions
 

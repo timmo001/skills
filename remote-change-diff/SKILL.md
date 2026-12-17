@@ -50,7 +50,7 @@ Write the intended "after" into the working tree, without touching the live syst
 - Write the patch file for this round beside the scratch directory, `git -C <dir> diff --output=<dir>-<n>.diff`, numbered per round and never overwritten.
 - Send it as a guided review in the Inbox: `get_guide_brief`, then `submit_guide` with `review: true` and that round's diff as its `patch`, its message naming the targets, a short summary of the main hunks, "Approve applies this change." and a `Stopped:` line. Then end the turn. Without the Inbox, or when the user asks for one, open a gated browser review instead: the `plannotator` tool's `review` action with `target` set to the scratch directory and `gate: true` (or `plannotator review` run there), reported in chat with its link and the patch file.
 
-Apply nothing until the user approves. Feedback means revising the working tree, rewriting that round's patch file and sending a new review that opens by saying it replaces the earlier one. Keep the review the thread's last message until it's decided, as `change-review-handoff`'s Keep the review last says, and replace it at once if the proposal or the live system changes under it.
+Apply nothing until the user approves. Feedback means revising the working tree, rewriting that round's patch file and sending a new review that opens by saying it replaces the earlier one. Keep the review in sight until it's decided, as `change-review-handoff`'s Keep the review in sight says, and replace it at once if the proposal or the live system changes under it.
 
 ## 4. Apply, Then Read It Back
 
