@@ -56,7 +56,7 @@ skills:
         reviewed: "v0.29.37"
   cloudflare:
     import:
-      upstreamSha: 7b45b52348c1888575d504704d8b3749d81abdf7
+      upstreamSha: 632f781b4a1f889050af7dbf70e83375135ba1ad
       origin: "https://github.com/cloudflare/skills/tree/main/skills/cloudflare"
       license: "Apache-2.0"
       localEdits: []
