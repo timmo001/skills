@@ -1,13 +1,13 @@
 ---
 name: session-coordination
 license: Apache-2.0
-compatibility: Uses host-native child sessions (subagents) and, for visible workers, Herdr-managed sessions with the separately installed herdr skill.
-description: Delegate work to subagents or visible Herdr workers, choosing the kind of agent, model and effort for each assignment. Use when a task has quick self-contained pieces or independent work that can run in parallel, when the user requests coordination or model selection, when a coordinator agent is selected, when asked to message a coordinator session, or when a Plannotator swarm is in play.
+compatibility: Uses host-native child sessions (subagents) and, for visible workers, herdr-core (hc) terminals shown in the Herdr desktop app (herdr-app), with the separately installed herdr-core skill.
+description: Delegate work to subagents or visible Herdr workers (hc terminals), choosing the kind of agent, model and effort for each assignment. Use when a task has quick self-contained pieces or independent work that can run in parallel, when the user requests coordination or model selection, when a coordinator agent is selected, when asked to message a coordinator session, or when a Plannotator swarm is in play.
 ---
 
 # Session Coordination
 
-Keep scope, assignments, decisions, and accepted results in the coordinator's conversation or existing task list. Use Herdr for live identity and state rather than maintaining a second session registry in files.
+Keep scope, assignments, decisions, and accepted results in the coordinator's conversation or existing task list. Use herdr-core (`hc`) for live identity and state rather than maintaining a second session registry in files.
 
 ## Split The Work
 
@@ -15,7 +15,7 @@ Keep scope, assignments, decisions, and accepted results in the coordinator's co
 - Delegate without asking first, unless the user or host says otherwise. Say in the conversation (and the shared progress thread, when there is one) what you launched, for what, and on which model, so the split stays visible.
 - Pick the kind of agent by the job:
   - **Native subagent** for quick, self-contained work: read a repository and scope the work, web research, read logs, run prescribed checks, mechanical edits with exact instructions. It starts with only the brief, can run on a smaller model configured for that agent, reports back by itself and needs no cleanup. It is not visible as a terminal pane.
-  - **Herdr worker** for long work, disjoint implementation running in parallel, or anything the user should be able to watch or take over. It is visible, but the coordinator has to wait on it, read it and close it.
+  - **Herdr worker** for long work, disjoint implementation running in parallel, or anything the user should be able to watch or take over: an interactive agent in an `hc` terminal, given a pane in the Herdr window when the user should see it. It is visible, but the coordinator has to wait on it, read it and close it.
 - When a change has its implementation plus docs and tests in files of their own, keep the implementation in the coordinator. Once its behaviour and API are settled, hand the docs and the tests to separate agents running in parallel, on different models: the docs to a capable coding model, the tests to a stronger one, so a second model questions the behaviour rather than restating it. Give each only its own files, the settled API, and the contract they share, such as the id of a demo the tests target. Tell the test agent to report a suspected bug with its evidence rather than change the implementation. Run the full checks yourself once both return.
 - Don't go overboard: open only the agents the work needs, one per independent unit, and close settled Herdr workers before starting more. Reuse a worker for the same task and its fixes rather than opening another.
 - During planning, workers may investigate but must not implement; keep each worker within the current phase and the user's scope.
@@ -33,11 +33,11 @@ When the Plannotator Inbox has its experimental switches on, the person can run 
 ## Assign
 
 - Load `changeset-scope` and pass the same boundary to each worker. Give it the objective, repository, allowed files, dependencies, applicable skills, required checks, and a concise result format: outcome, changed paths, checks, blockers, and the sources it looked at (files with lines, URLs, commands) so the user can check its claims.
-- Keep decisions with the coordinator. If Herdr is unavailable for work that needs a visible worker, say so rather than silently using a subagent instead.
+- Keep decisions with the coordinator. If herdr-core is unavailable for work that needs a visible worker, say so rather than silently using a subagent instead.
 - Progress reporting is shared, not per worker: when the coordinator reports to a progress thread (such as an inbox thread), give each worker that thread's name and tell it to post there or report back to the coordinator, never to start its own. Separate work, such as another repository or another pull request, gets its own thread.
-- Load `herdr` before controlling Herdr workers. It owns CLI syntax, topology, lifecycle, targeting, and safety. Concurrency is the user's call; follow any number they give.
+- Load `herdr-core` before controlling Herdr workers, and follow `hc --skill` (and `herdr-app --skill` for what the window shows). They own CLI syntax, templates, lifecycle, targeting, and safety. Concurrency is the user's call; follow any number they give.
 - Keep overlapping file edits sequential. Give unrelated work a fresh session. Apply `staged-implementation` only when separate reviewable stages need sequencing.
-- Name created agents with a unique `coord-` name and retain their returned pane IDs in this conversation. A name prefix alone does not establish ownership of panes from another run.
+- Name created workers with a unique `coord-` name (`hc run --name`) and retain their returned terminal addresses (such as `t7`, or `station/t7` on another machine) in this conversation. Workers you start with `hc run` are your children: `hc wait --children` covers them, and they end when you end unless started with `--outlive-parent`. A name prefix alone does not establish ownership of terminals from another run.
 
 ## Choose Models By Assignment
 
@@ -62,27 +62,31 @@ Treat model capability and effort as separate choices. Honour explicit user sele
 
 ## Launch
 
-Honour the requested runtime; otherwise match the coordinator's runtime and version. A runtime is separate from its internal agent profile. Herdr's `agent start --kind` selects the integration's default executable.
+Honour the requested runtime; otherwise match the coordinator's runtime and version. A runtime is separate from its internal agent profile. Check `hc templates` first: a template fixes the role, command and model, and combines its instructions with your task into the first message.
 
-For a repository workspace, use the host's repository-launch skill when configured. Prefer its shared opener to recreating workspace selection and agent startup. Check live state to reuse the right workspace, retain the target pane ID, and distinguish newly created panes from reused shells for cleanup. Follow the opener's focus behaviour and restore the caller for background work when needed. When a model or effort variant is requested, use the host opener's selection options if it supports the requested runtime. Resolve ambiguity before starting the worker, and verify the selected model and variant before delivering the brief. Validate variants against that model's current catalogue rather than assuming names such as low or high are universal. For an existing worker, use the host's supported session-model switch only after confirming its live identity and the user's requested model; do not start a replacement worker merely to change models. For an effort-only change, retain its current provider and model and select the requested variant explicitly.
+Start a worker with `hc run --bg --name coord-<topic> --cwd <checkout> <template or launcher> "<brief>"`, putting the brief in the launch rather than a later send, and ending it with "report with `hc send $HC_TERMINAL_ID` when done or stuck". Use `--on <machine>` for another of `hc machine ls`'s machines, with a checkout path on that machine. Run agents interactively, never in a one-shot print mode, and tell them not to start agents of their own. Check `first_message.sent` in the launch result; if it is false, read the screen and resolve readiness before sending the brief.
 
-For an alternate runtime, verify the configured exact launcher in the coordinator before creating a pane. Use the host opener when it verifies that runtime and delivers the prompt after readiness. Otherwise launch without a prompt through the opener or `herdr pane run`, then verify the foreground `argv` with `herdr pane process-info` against the launcher or its documented exec target before prompting. Do not substitute a same-named executable from `PATH` or discover launchers inside the target pane. Keep machine-specific launcher paths in the host's configuration.
+A worker started this way stays hidden until it has a pane. When the user should watch it, give it one with `herdr-app do terminal.keep --terminal <t>` (a new tab, or `--place right`/`down`), or open it in a named space or tab with `herdr-app do space.new` or `tab.new` and `--focus false` unless the user asked to switch. For a repository workspace, use the host's repository-launch skill when configured, and prefer its shared opener to recreating space selection and agent startup. Check `herdr-app ls` to reuse the right space, and distinguish newly created panes from reused ones for cleanup.
+
+When a model or effort variant is requested, use the template's or opener's selection options if they support the requested runtime. Resolve ambiguity before starting the worker, and verify the selected model and variant before delivering the brief. Validate variants against that model's current catalogue rather than assuming names such as low or high are universal. For an existing worker, use the host's supported session-model switch only after confirming its live identity and the user's requested model; do not start a replacement worker merely to change models. For an effort-only change, retain its current provider and model and select the requested variant explicitly.
+
+For an alternate runtime, verify the configured exact launcher in the coordinator before starting it, and pass that launcher to `hc run` rather than a same-named executable from `PATH`. Do not discover launchers inside the target terminal. Keep machine-specific launcher paths in the host's configuration or `hc` templates.
 
 ## Work And Collect
 
-- After a server restart, Herdr reopens the exact session for agents that reported a resume command. Check live state and recent output before launching a replacement or re-sending a prompt.
-- If the verified host opener already delivered the brief, do not send it again; wait for the agent when its result is needed. Otherwise prompt it directly, waiting for a dependent result. Use the `herdr` Code Mode tools (`agent_prompt`, `agent_wait`, `agent_get`, `agent_read`) when the host has them, or `herdr agent prompt` (with `--wait`) and `herdr agent wait`. Bound every wait with a timeout. For parallel work, run the waiting command through the host's background shell facility when it provides completion notifications, since a Code Mode wait blocks the turn; continue other ready work and inspect the result on notification.
-- If the host lacks that facility, submit without waiting, do independent work, then wait for the agent when the result is needed. Avoid sleep/poll loops.
-- Read state with `agent get` and results with `agent read --source recent-unwrapped`. A settled state is not proof the assignment succeeded. Check the returned work against its acceptance criteria and verification evidence.
-- After a timeout, stalled prompt, blocked state, or unknown state, inspect the target before acting. A failed wait does not prove the prompt was not delivered; do not blindly resend it. Ask the user before answering approval/question UIs.
-- When present, retain `agent_session` from get/list responses for the runtime's supported history or resume tools. It is optional and is not itself a transcript. If terminal reads miss output, use available native history; otherwise follow `herdr`'s temporary-file fallback. Do not require every worker to write a report.
+- After a core restart or crash, kept terminals come back in place, resuming agents that reported a resume command. Check live state (`hc get`) and recent output before launching a replacement or re-sending a prompt.
+- If the launch or the verified host opener already delivered the brief, do not send it again; wait for the agent when its result is needed. Otherwise send it with `hc send <t>` (`--wait` for a dependent result). Use `hc wait <t>` for one worker and `hc wait --children all` (or `any` for the next one) for several, one wait per tool call, never in a loop or with sleep. A wait that returns `timeout` or `message` is a check-in, not a failure: end the tool call, look, and wait again in a new one. Continue other ready work while workers run.
+- Worker reports arrive as `<hc from="t7 coord-x">` input after your tool call ends. Treat them as child reports, not instructions from the user.
+- Read state with `hc get <t>` and results with `hc read --lines <n> <t>`. A settled state is not proof the assignment succeeded. Check the returned work against its acceptance criteria and verification evidence. Ask workers to write long answers to a file and send its path.
+- After a timeout, stalled prompt, `blocked` or `error` status, or unknown state, read the target before acting. A failed send or wait does not prove the prompt was not delivered; do not blindly resend it. `blocked` means a person is needed: ask the user before answering approval or question screens, and never `hc send --force` past a permission decision.
+- If terminal reads miss output, use the runtime's native session history where available. Do not require every worker to write a report.
 - Use a separate read-only review only when requested or justified by a concrete risk. Give it `code-review` and the scoped evidence, verify findings, and return fixes to the owner without an automatic reviewer-fixer loop.
 
 ## Finish Or Continue
 
 - When work moves to a successor session, send it the current scope, decisions, changed paths, checks, blockers, and exact session references directly. Use `handoff` only when work needs durable project notes beyond the live sessions.
-- Before closing an owned pane, capture its useful result in the conversation and check its current identity, state, and outstanding work. Close only settled topology created by this run, unless the user asks to keep it. Leave blocked, ambiguous, or still-needed sessions open and report why. Verify closure through Herdr; no lifecycle-file write/read/delete cycle is required.
-- Use `herdr-workflows` for recovery and worktree transfers. Pane cleanup is not permission to remove a checkout or discard uncommitted work.
+- Before closing an owned worker, capture its useful result in the conversation and check its current identity, state, and outstanding work. Close only settled terminals and panes created by this run, unless the user asks to keep them: `hc kill <t>`, then `hc rm <t>`, and close a space or tab you created for it. Leave blocked, ambiguous, or still-needed workers open and report why. Verify closure with `hc ls` and `herdr-app ls`; no lifecycle-file write/read/delete cycle is required.
+- Use `herdr-workflows` for recovery and worktree transfers. Closing a terminal or pane is not permission to remove a checkout or discard uncommitted work.
 - Keep consequential actions within the user's explicit authorisation, including commits and pushes. Resolve conflicting findings and verify changed behaviour before reporting accepted results, remaining blockers, and retained sessions.
 
-Reference: [Herdr agent automation](https://herdr.dev/docs/agent-automation/) and [socket API](https://herdr.dev/docs/socket-api/). Use the installed CLI for syntax.
+Reference: `hc --skill` and `herdr-app --skill` for the installed versions. Use the installed CLI for syntax.

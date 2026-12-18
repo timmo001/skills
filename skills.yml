@@ -214,17 +214,31 @@ skills:
       license: "Apache-2.0"
       localEdits: []
       distribution: external
-  herdr:
+  herdr-core:
     import:
-      upstreamSha: 7e26bad94044eba205033111a0ce8033ede7e24f
-      origin: "https://github.com/herdrdev/herdr/tree/master/skills/herdr"
+      upstreamSha: ae1ba8a50ff9714054ff5f310c5965d332309d51
+      origin: "https://github.com/herdrdev/herdr-core/tree/master/skills/herdr-core"
       license: "Apache-2.0"
-      localEdits: []
-      distribution: external
+      localEdits:
+        - "description and body keep native subagents for quick, self-contained work and route visible or long-running workers, persistent terminals, other machines and the Herdr window to hc and herdr-app, instead of preferring hc over the host's own sub-agent tool, shell '&', nohup or tmux"
+        - "added pointers to session-coordination for delegation and herdr-workflows for worktrees, recovery and cleanup"
+        - "dropped the mention of the older herdr skill, which is no longer installed"
+        - "added compatibility metadata for concrete environment requirements"
+    tools:
+      - repo: herdrdev/herdr-app
+        reviewed: "v0.1.21"
+        tags: "^v"
+      - repo: herdrdev/herdr-core
+        reviewed: "v0.1.23"
+        tags: "^v"
   herdr-workflows:
     tools:
-      - repo: herdrdev/herdr
-        reviewed: "v0.9.5"
+      - repo: herdrdev/herdr-app
+        reviewed: "v0.1.21"
+        tags: "^v"
+      - repo: herdrdev/herdr-core
+        reviewed: "v0.1.23"
+        tags: "^v"
   home-assistant:
     import:
       upstreamSha: 25eaccd3458f8f3061d30df0908ec26d06b545d8
@@ -342,8 +356,12 @@ skills:
         reviewed: "v0.29.37"
   session-coordination:
     tools:
-      - repo: herdrdev/herdr
-        reviewed: "v0.9.5"
+      - repo: herdrdev/herdr-app
+        reviewed: "v0.1.21"
+        tags: "^v"
+      - repo: herdrdev/herdr-core
+        reviewed: "v0.1.23"
+        tags: "^v"
   show-me:
     import:
       upstreamSha: bba9d13ab34f0a87f1cc33df4dd196372393ddfc
@@ -364,8 +382,12 @@ skills:
       distribution: external
   task-focus:
     tools:
-      - repo: herdrdev/herdr
-        reviewed: "v0.9.5"
+      - repo: herdrdev/herdr-app
+        reviewed: "v0.1.21"
+        tags: "^v"
+      - repo: herdrdev/herdr-core
+        reviewed: "v0.1.23"
+        tags: "^v"
   tear:
     import:
       upstreamSha: 6ec057dfdfd1b04f095f522ce437dab66dc326fc

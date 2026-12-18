@@ -1,7 +1,7 @@
 ---
 name: task-focus
 license: Apache-2.0
-compatibility: Separate-session workflows need a client that can start fresh agent sessions. The preferred separate-implementation path uses Herdr workspaces/worktrees and the herdr skill.
+compatibility: Separate-session workflows need a client that can start fresh agent sessions. The preferred separate-implementation path uses a linked worktree in its own Herdr space, through herdr-core (hc), the Herdr desktop app (herdr-app) and the herdr-core and herdr-workflows skills.
 description: Keep the original task on track when the user raises a side thought, side question, tentative branch idea, or explicit change of task. Use before diverting work, switching branches, or choosing between a BTW session, a fresh session, and the current conversation.
 ---
 
@@ -18,8 +18,8 @@ Stay on the original task unless the user explicitly redirects it. Corrections a
 ## 2. Choose The Session
 
 - Follow an explicit redirect in the current session unless the user chose otherwise.
-- When the user wants separate work, prefer a BTW ("by the way") session for side questions, or a dedicated Herdr workspace with a Herdr-managed worktree and a fresh agent session for separate implementation. Apply `herdr` for creation and launch, preserving the current workspace and focus.
-- If Herdr is unavailable, say so rather than switching the current checkout or silently substituting a raw Git worktree.
+- When the user wants separate work, prefer a BTW ("by the way") session for side questions, or a linked worktree in its own Herdr space with a fresh agent session for separate implementation. Apply `herdr-workflows` to create the worktree and its space, and `herdr-core` to launch the agent, preserving the current space and focus.
+- If herdr-core or the Herdr app is unavailable, say so rather than switching the current checkout or silently starting work in an unseen worktree.
 
 ## 3. Hand Over Bounded Context
 

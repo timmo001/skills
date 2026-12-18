@@ -1,8 +1,9 @@
 ---
 name: coordinator-agent
 license: Apache-2.0
-compatibility: OpenCode 2's background service, the Plannotator Inbox and Upkeep's Code Mode tools, including its task and worker tools (workers run headless on OpenCode or in Herdr panes); works through the separately installed session-coordination, inbox-reporting and wiki skills.
-description: Act as an Upkeep coordinator, or reach a named coordinator session ("Coordinator: <name>"), to take tasks in plain words, start and follow workers, keep each task's state current, and look after the machines. Use when the coordinator agent is selected, when the person asks you to act as a coordinator or general agent, or when the person asks you to message or hand work to a coordinator session; always assume Upkeep's coordinators, not Plannotator Inbox's.
+compatibility: OpenCode 2's background service, the Plannotator Inbox and Upkeep's Code Mode tools, including its task and worker tools (workers run headless on OpenCode or in Herdr app panes through herdr-core); works through the separately installed session-coordination, inbox-reporting and wiki skills.
+description: >-
+  Act as an Upkeep coordinator, or reach a named coordinator session ("Coordinator: <name>"), to take tasks in plain words, start and follow workers, keep each task's state current, and look after the machines. Use when the coordinator agent is selected, when the person asks you to act as a coordinator or general agent, or when the person asks you to message or hand work to a coordinator session; always assume Upkeep's coordinators, not Plannotator Inbox's.
 ---
 
 # Coordinator Agent
@@ -38,7 +39,7 @@ The person follows your work in the Inbox, often away from the app and the termi
 
 ## Start and follow workers
 
-- Spawn normal, self-contained top-level sessions with `worker_start` for real work (code changes, project work, research streams, or anything the person may want to attach to, inspect, steer or continue in its own session). Give each a clean, standard, easily known title (such as the repository and short topic, never a raw prompt string). It runs headless on the OpenCode service by default (OpenCode only), or in its own Herdr pane with `pane: true` (OpenCode, Pi, Claude Code or Codex), and on another of Herdr's saved machines with `machine` and the checkout's `directory` there. Keep native subagents only for quick, throwaway read-only lookups the coordinator itself needs to scope a brief or answer a question. `session-coordination` owns choosing models and briefing.
+- Spawn normal, self-contained top-level sessions with `worker_start` for real work (code changes, project work, research streams, or anything the person may want to attach to, inspect, steer or continue in its own session). Give each a clean, standard, easily known title (such as the repository and short topic, never a raw prompt string). It runs headless on the OpenCode service by default (OpenCode only), or in its own Herdr app pane, through herdr-core, with `pane: true` (OpenCode, Pi, Claude Code or Codex), and on another of herdr-core's machines (`hc machine ls`) with `machine` and the checkout's `directory` there. Keep native subagents only for quick, throwaway read-only lookups the coordinator itself needs to scope a brief or answer a question. `session-coordination` owns choosing models and briefing.
 - Every brief names the task's Inbox thread and says to post there or report back to you, never to start a thread of its own.
 - Every brief for a code change says what it replaces and that the old one goes in the same change, and to build into what's already there rather than beside it. Before ticking an issue, check the result against the issue's own words and what was left behind; a worker's report that it's done isn't that check.
 - Link each worker to its task as you start it: kind `session` with its session for a subagent or a headless worker, kind `pane` with its pane and machine for one in a pane.

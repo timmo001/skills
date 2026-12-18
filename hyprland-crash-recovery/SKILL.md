@@ -24,12 +24,13 @@ When Hyprland crashes, uwsm's `start-hyprland` starts a new instance with a new 
 
 ## 2. Shells that still point at the old instance
 
-Your own shell, and every terminal, Herdr pane or service started before the crash, still has the old `HYPRLAND_INSTANCE_SIGNATURE`. In those, `hyprctl` fails with `Couldn't connect to …/.socket.sock`.
+Your own shell, and every terminal, Herdr app pane, herdr-core (`hc`) terminal or service started before the crash, still has the old `HYPRLAND_INSTANCE_SIGNATURE`. In those, `hyprctl` fails with `Couldn't connect to …/.socket.sock`.
 
 - Run your `hyprctl` commands with the new signature in front of each one: `env HYPRLAND_INSTANCE_SIGNATURE=<new> hyprctl …`.
 - Tools that run inside the agent's service, such as OpenCode's Code Mode namespaces, inherit its old address too. When one fails with that socket error, run the same CLI from the shell with the `env` prefix.
 - Give the user the `export HYPRLAND_INSTANCE_SIGNATURE=<new>` line for their open shells. Terminals opened after the restart are already right.
-- Leave Herdr's server and the OpenCode service alone unless the user agrees: restarting them closes every pane and the session you're running in.
+- Leave the OpenCode service and the Herdr app alone unless the user agrees: restarting the OpenCode service ends the session you're running in.
+- herdr-core gives new `hc` terminals the environment it started with, so after the crash they still get the old signature. Offer `hc server restart --fresh`, which the user runs from a terminal outside Herdr opened after the crash: running terminals keep going and new ones get the new signature. Never stop or restart the core without their agreement.
 
 ## 3. User services
 

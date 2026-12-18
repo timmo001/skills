@@ -50,7 +50,8 @@ These are agent-agnostic in format, but their workflows or specific branches dep
 | `github-bot-posts` | The effect-gh OpenCode plugin's `gh` Code Mode tools with a bot account and token command in the plugin's options; the Plannotator Inbox for the draft approval when available. |
 | `github-development-rulesets` | Authenticated GitHub CLI, jq, Bash, and ruleset write access for mutations. Includes the Development JSON baseline for creation, whose bypass list names the Upkeep GitHub App installed on `timmo001`; other owners drop that entry. |
 | `github-repository-setup` | Authenticated GitHub CLI, Git, jq, and repository creation/settings write access. Encodes preferred personal repository defaults, discovers workflow examples from the authenticated account, and uses the owner-selected shared source, including `timmo001/workflows` for the personal Renovate caller. Delegates reusable workflows and post-push rulesets to `shared-workflows` and `github-development-rulesets`. |
-| `herdr-workflows` | Herdr, its CLI environment, and the external `herdr` skill. |
+| `herdr-core` | herdr-core (`hc`) for persistent terminals, visible workers and other machines; the Herdr desktop app (`herdr-app`) for spaces, tabs, layouts and mods. Defers the subagent-or-worker choice to `session-coordination`. |
+| `herdr-workflows` | herdr-core (`hc`), the Herdr desktop app (`herdr-app`) for spaces, Git for linked worktrees, and the `herdr-core` skill. |
 | `hyprland-crash-recovery` | Hyprland under uwsm with systemd user services, hyprctl, journalctl and coredumpctl; the cursor branch assumes Omarchy's startup cursor. |
 | `inbox-reporting` | Plannotator Inbox and its guided reviews, with the `groundwork-presenting` import for message shapes; any session with them, and OpenCode 2 `/goal` alongside a loop skill. |
 | `issue-loop` | Git, authenticated GitHub CLI; designed for OpenCode 2 `/goal` with background shells; the Plannotator Inbox checklist and Board when available. |
@@ -76,13 +77,13 @@ These encode the current OpenCode, dotfiles, notes, or maintainer workflow. Comp
 | Skill | Portability work needed |
 | --- | --- |
 | `check-skill-updates` | Consumer updates use mise and the Skills CLI; repository reviews depend on the built skill-maintenance CLI, skills.yml, Git, and authenticated GitHub CLI. |
-| `coordinator-agent` | The owner's coordinator agent: OpenCode 2's background service, the Plannotator Inbox, Upkeep's Code Mode tools (including its task and worker tools, which start workers headless or in Herdr panes) and the `dot` Code Mode tools, through `session-coordination`, `inbox-reporting` and `wiki`. |
+| `coordinator-agent` | The owner's coordinator agent: OpenCode 2's background service, the Plannotator Inbox, Upkeep's Code Mode tools (including its task and worker tools, which start workers headless or in Herdr app panes through herdr-core) and the `dot` Code Mode tools, through `session-coordination`, `inbox-reporting` and `wiki`. |
 | `git-context` | Uses Context for repository snapshots (its Code Mode namespace, or the `context-cli` skill) and dotfiles Git helpers. |
 | `handoff` | Uses Notes for repository-note storage and cleanup (its Code Mode namespace, or the `notes-cli` skill). |
 | `import-external-skill` | Depends on this repository's skills.yml and built skill-maintenance CLI, Git, mise, Skills CLI, authenticated GitHub CLI, and upstream access. |
 | `retro` | Reads other sessions through the OpenCode 2 CLI and routes findings to the dot-managed skills, dotfiles, and private overlay repositories. |
-| `session-coordination` | Host-native child sessions (subagents), plus Herdr-managed sessions for visible workers; uses host background completion notifications when available. Plannotator's swarm and coordinator are optional and only apply when they are on. |
-| `task-focus` | Uses BTW or fresh sessions and Herdr-managed workspaces/worktrees through the separately installed `herdr` skill. |
+| `session-coordination` | Host-native child sessions (subagents), plus herdr-core (`hc`) terminals shown in the Herdr desktop app for visible workers, through the `herdr-core` skill. Plannotator's swarm and coordinator are optional and only apply when they are on. |
+| `task-focus` | Uses BTW or fresh sessions, and linked worktrees in their own Herdr spaces through the `herdr-core` and `herdr-workflows` skills. |
 | `wiki` | Reads the wiki in the notes vault and files entries through Upkeep's `wiki_add` operation, whose `wiki` job writes it. |
 
 ## Follow-Up
