@@ -11,7 +11,7 @@ When a change is complete and its checks pass, hand it to the user as a guided r
 
 Never commit or push changes the user hasn't reviewed. Small fixes made along the way count too: conflict or compile fixes after a rebase, and fixes for review comments.
 
-Skip this when the user said not to review, the turn changed no files, or the user has already reviewed this exact diff.
+Skip this when the user said not to review, the turn changed no files, the user has already reviewed this exact diff, or the repository's `AGENTS.md` pushes first, as dotfiles does, with its review after the push.
 
 ## 1. Send The Guided Review
 
@@ -83,7 +83,7 @@ When the repository ships releases, a commit is rarely the end. Once Approve has
 
 - **Arch package source** (built into the public or private pacman repository, or its `-git` package): update the `-git` package when released, publish now through the repository's workflow or `dot private pkg publish`, and install from pacman once published to check the owner and version.
 - **npm or JSR package:** release a new version through the repository's release workflow, bump the exact pinned versions in the repositories that use it once published, or hold for the next release when the change can wait for later work.
-- **Dotfiles bump** (a submodule, plugin, skill import or pinned version in `~/.config/dotfiles`, `~/.config/dotfiles-private` or `~/repos/skills`): a bump does nothing until machines pull it, so the repository's rule makes commit and push what Approve does. After a push, run the matching stage on this machine yourself rather than offering it.
+- **Dotfiles bump** (a submodule, plugin, skill import or pinned version in `~/.config/dotfiles-private` or `~/repos/skills`): a bump does nothing until machines pull it, so the repository's rule makes commit and push what Approve does. A bump in `~/.config/dotfiles` pushes without a review first, as its rollout says. After a push, run the matching stage on this machine yourself rather than offering it.
 - **Source and the repository using it together:** offer the chain as one option ("Push the source, wait for its release, then bump and push the repository using it"), alongside doing only the source side now.
 
 ### Prefilled Pull Request Links

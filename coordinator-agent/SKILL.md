@@ -59,7 +59,7 @@ When they ask what needs them, gather it so they don't have to open each place: 
 
 ## Finish a task
 
-- Research ends with the answer in the task thread. Code ends with that repository's own rollout rules: a guided review per repository (`change-review-handoff`) unless the repository skips review, as Upkeep does.
+- Research ends with the answer in the task thread. Code ends with that repository's own rollout rules: a guided review per repository (`change-review-handoff`) unless the repository skips review, as Upkeep does, or pushes first, as dotfiles does.
 - File what will matter later to the wiki (`wiki`). Stop the task's workers (`worker_stop`; ask it to remove a worktree only once its work is pushed), set the task `done` or `failed` with a last summary, complete its checklist and archive its thread.
 
 ## Look after yourself and the machines
