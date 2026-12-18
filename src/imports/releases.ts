@@ -35,14 +35,6 @@ const sourceKey = ({ repo, tags }: ReleaseSource) =>
 export const releaseOf = (releases: LatestReleases, source: ReleaseSource) =>
   releases.get(sourceKey(source));
 
-/** Repositories some skill lists as a tool, so their releases call for a review. */
-export const toolRepositories = (file: SkillsFile) =>
-  new Set(
-    Object.values(file.skills).flatMap((entry) =>
-      (entry.tools ?? []).map((tool) => repoKey(tool.repo)),
-    ),
-  );
-
 /** Every distinct place a skill's tools are read from. */
 export const toolSources = (file: SkillsFile): ReleaseSource[] => [
   ...new Map(
@@ -155,30 +147,48 @@ export const latestReleases = Effect.fn("Releases.latest")(function* (
 });
 
 /**
- * Latest releases of the tool repositories that imports also come from. Those
- * imports move only at release tags, so one release brings them and the
- * skills reviewed against it together.
+ * Latest releases of the tool repositories that imports also come from, read
+ * from the same source as their tool entries (the newest matching tag when
+ * one sets `tags`) and keyed by repository alone. Those imports move only at
+ * those tags, so one release brings them and the skills reviewed against it
+ * together.
  */
 export const importReleases = Effect.fn("Releases.imports")(function* (
   root: string,
 ) {
   const { file } = yield* readSkillsFile(root);
-  const tools = toolRepositories(file);
+  const tools = toolSources(file);
 
-  const repos = Object.values(file.skills).flatMap((entry) => {
+  const sources = Object.values(file.skills).flatMap((entry) => {
     const repo = entry.import?.origin.match(
       /^https:\/\/github\.com\/([^/]+\/[^/]+)\//,
     )?.[1];
 
-    return repo && tools.has(repoKey(repo)) ? [{ repo }] : [];
+    const matching = repo
+      ? tools.filter((tool) => repoKey(tool.repo) === repoKey(repo))
+      : [];
+
+    const source =
+      matching.find(({ tags }) => tags !== undefined) ?? matching[0];
+
+    return source ? [source] : [];
   });
 
-  return yield* latestReleases(repos);
+  const latest = yield* latestReleases(sources);
+
+  return new Map(
+    sources.flatMap((source) => {
+      const release = releaseOf(latest, source);
+
+      return release ? [[repoKey(source.repo), release] as const] : [];
+    }),
+  ) satisfies LatestReleases;
 });
 
 /**
- * The release tag an import follows: its repository's latest release when it
- * is a tool repository, or null to follow the origin's branch.
+ * The release tag an import follows: its repository's entry in
+ * {@link importReleases} when it is a tool repository, or null to follow the
+ * origin's branch.
  */
 export const releaseTag = (
   origin: SkillOrigin,
