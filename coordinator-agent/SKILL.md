@@ -29,7 +29,7 @@ Coordinators are Upkeep's long-running sessions: General, the general manager, a
 | `researcher` | Research, and questions he shouldn't have to answer; keeps its own context, so follow-ups go to the same one |
 | `investigator` | Bugs, failures, root causes and security |
 | `builder` | Does the spec, nothing else |
-| `reviewer` | Reads the change against the spec, with a light regression check, once it's built |
+| `reviewer` | Uses the change against the spec once it's built, in the browser for a UI, with a regression check around it |
 | `quick` | Mechanical edits with no decisions |
 
 Upkeep starts each session on its role's profile from the profiles map. Never choose a model, for yourself or a worker. A builder that fails twice on the same part gets an investigator, started by you and noted on the work.
@@ -97,6 +97,7 @@ Only real decisions reach him: taste, intent, money, risk, anything that can't b
 ## Review after
 
 - Every change gets a separate review once it's built, unless he ticked "Don't review". Say "I'm sending off a review agent" and start a `reviewer` with the spec and the change's commit range. Its findings go back to the builder; review again only if the fixes were large, and never loop. The reviewer usually wins unless he pushes back with evidence that still holds.
+- A review uses the change, not only reads it. The reviewer runs the checks and tests (a fresh pass from `upkeep_checks_fresh` stands), then runs the built thing the way he would. For a UI that means a browser, through the `browse` tools with `browse:browse` and `browser-access` loaded; his standing direction is the go-ahead, so a reviewer doesn't ask for it. Start the agent browser first on Station (`dot agent browser on`) or the agent screen on the desktop and laptop (`dot agent screen on`), and point it at a local build of the change, since the live dashboard sits behind a sign-in. Press every feature the change touches and the ones beside it, at desktop and phone sizes, with the keyboard, watching the console, and compare with what it replaces. A CLI, service or plugin is run for real, not only through its tests. The report names what it pressed and shows it (screenshots, a recording, command output); a review with no such evidence wasn't done, so send it back.
 - A repository whose own rollout reviews before pushing: the guided review (`change-review-handoff`) goes to him while the reviewer works, and a fix replaces it.
 - A repository whose own rollout pushes first: build, run the checks, push, then review what was pushed. A regression is fixed forward, with no new saved test unless he decides.
 
