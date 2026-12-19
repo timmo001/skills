@@ -77,12 +77,12 @@ These encode the current OpenCode, dotfiles, notes, or maintainer workflow. Comp
 | Skill | Portability work needed |
 | --- | --- |
 | `check-skill-updates` | Consumer updates use mise and the Skills CLI; repository reviews depend on the built skill-maintenance CLI, skills.yml, Git, and authenticated GitHub CLI. |
-| `coordinator-agent` | The owner's coordinator agent: OpenCode 2's background service, the Plannotator Inbox, Upkeep's Code Mode tools (including its task and worker tools, which start workers headless or in Herdr app panes through herdr-core) and the `dot` Code Mode tools, through `session-coordination`, `inbox-reporting` and `wiki`. |
+| `coordinator-agent` | Upkeep's coordinators after the rebuild: the upkeep OpenCode plugin's `upkeep_*` agent tools (work, sessions, coordinators, held, checks, live and wiki), which start workers on their roles' models, headless or in Herdr, and the Plannotator Inbox, through `session-coordination`, `inbox-reporting`, `change-review-handoff`, `testing` and `wiki`. |
 | `git-context` | Uses Context for repository snapshots (its Code Mode namespace, or the `context-cli` skill) and dotfiles Git helpers. |
 | `handoff` | Uses Notes for repository-note storage and cleanup (its Code Mode namespace, or the `notes-cli` skill). |
 | `import-external-skill` | Depends on this repository's skills.yml and built skill-maintenance CLI, Git, mise, Skills CLI, authenticated GitHub CLI, and upstream access. |
 | `retro` | Reads other sessions through the OpenCode 2 CLI and routes findings to the dot-managed skills, dotfiles, and private overlay repositories. |
-| `session-coordination` | Host-native child sessions (subagents), plus herdr-core (`hc`) terminals shown in the Herdr desktop app for visible workers, through the `herdr-core` skill. Plannotator's swarm and coordinator are optional and only apply when they are on. |
+| `session-coordination` | Host-native child sessions (subagents), plus herdr-core (`hc`) terminals shown in the Herdr desktop app for visible workers, through the `herdr-core` skill. Under an Upkeep coordinator, the upkeep OpenCode plugin's agent tools and `coordinator-agent`. Plannotator's swarm and coordinator are optional and only apply when they are on. |
 | `task-focus` | Uses BTW or fresh sessions, and linked worktrees in their own Herdr spaces through the `herdr-core` and `herdr-workflows` skills. |
 | `wiki` | Reads the wiki in the notes vault and files entries through Upkeep's `wiki_add` operation, whose `wiki` job writes it. |
 

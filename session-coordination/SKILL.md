@@ -1,7 +1,7 @@
 ---
 name: session-coordination
 license: Apache-2.0
-compatibility: Uses host-native child sessions (subagents) and, for visible workers, herdr-core (hc) terminals shown in the Herdr desktop app (herdr-app), with the separately installed herdr-core skill.
+compatibility: Uses host-native child sessions (subagents) and, for visible workers, herdr-core (hc) terminals shown in the Herdr desktop app (herdr-app), with the separately installed herdr-core skill. Under an Upkeep coordinator, uses the upkeep OpenCode plugin's agent tools and the coordinator-agent skill.
 description: Delegate work to subagents or visible Herdr workers (hc terminals), choosing the kind of agent, model and effort for each assignment. Use when a task has quick self-contained pieces or independent work that can run in parallel, when the user requests coordination or model selection, when a coordinator agent is selected, when asked to message a coordinator session, or when a Plannotator swarm is in play.
 ---
 
@@ -22,7 +22,15 @@ Keep scope, assignments, decisions, and accepted results in the coordinator's co
 
 ## Coordinators And Swarms
 
-When the person refers to a coordinator or a named `"Coordinator: <name>"` session (such as `"Coordinator: Groundwork"`), always assume an **Upkeep** coordinator session (`coordinator-agent`, reached via Upkeep's `tasks`, `worker`, and `worker_send` tools on the server machine such as `station`), not Plannotator Inbox's experimental coordinator.
+When the person refers to a coordinator or a named `"Coordinator: <name>"` session (such as `"Coordinator: Groundwork"`), always assume an **Upkeep** coordinator session, reached as `coordinator-agent` says, not Plannotator Inbox's experimental coordinator.
+
+### Under An Upkeep Coordinator
+
+A session that is an Upkeep coordinator, or works for one, follows `coordinator-agent` where it differs from the rest of this skill:
+
+- Workers start with `upkeep_sessions_start` and a `role`, so Upkeep links them to the work and gives them the role's model from its profiles map. No agent chooses a model; the model table below is for sessions outside Upkeep.
+- Every built change gets one separate review after it's built, by a `reviewer` session, unless he ticked "Don't review". That's still one review, never a loop.
+- Workers report to the coordinator only. They may read the work's Inbox thread, but never post in it or start one.
 
 When the Plannotator Inbox has its experimental switches on, the person can run agents from the Inbox instead of you running them. Both are theirs to start, so don't set one up unasked.
 

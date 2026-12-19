@@ -16,6 +16,21 @@ Anything other than commit and push?
 
 When Approve arrives, read the thread: if the box is ticked, whether it came with the verdict or on its own, only commit.
 
+Under an Upkeep coordinator, the box also offers to skip the review agent, and a review on a branch with no pull request gets the box with only that choice:
+
+```markdown
+Approve commits and pushes to `main`, with a review agent checking it meanwhile.
+
+:::question-multi
+Anything other than commit and push?
+
+- [ ] Commit only, don't push
+- [ ] Don't review, I'm happy with it
+:::
+```
+
+A ticked "Don't review" ends the review agent; the commit and push go ahead as the other box says.
+
 ## Questions after Approve
 
 A release, a pull request the user didn't ask for, or a change to a repository that uses this one comes after Approve has run, as its own `:::question-multi`. Write the options for the change rather than repeating one list. An option can be one step or several, with what it does or waits on after a spaced hyphen:

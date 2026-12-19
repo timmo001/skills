@@ -1,69 +1,123 @@
 ---
 name: coordinator-agent
 license: Apache-2.0
-compatibility: OpenCode 2's background service, the Plannotator Inbox and Upkeep's Code Mode tools, including its task and worker tools (workers run headless on OpenCode or in Herdr app panes through herdr-core); works through the separately installed session-coordination, inbox-reporting and wiki skills.
+compatibility: Upkeep's coordinators after the rebuild, through the upkeep OpenCode plugin's `upkeep_*` agent tools and the Plannotator Inbox; works with the separately installed session-coordination, inbox-reporting, change-review-handoff, testing and wiki skills.
 description: >-
-  Act as an Upkeep coordinator, or reach a named coordinator session ("Coordinator: <name>"), to take tasks in plain words, start and follow workers, keep each task's state current, and look after the machines. Use when the coordinator agent is selected, when the person asks you to act as a coordinator or general agent, or when the person asks you to message or hand work to a coordinator session; always assume Upkeep's coordinators, not Plannotator Inbox's.
+  Act as one of Upkeep's coordinators, or reach one from another session ("Coordinator: <name>"): take work in plain words, have it researched, specified, built and reviewed by workers on their roles' models, hand on what isn't yours, and report through Decisions and the Inbox. Use when the coordinator agent is selected, after a coordinator's compaction or fresh session, when asked to act as a coordinator, or when asked to message or hand work to a coordinator; always Upkeep's coordinators, not Plannotator Inbox's.
 ---
 
 # Coordinator Agent
 
-Coordinators are long-running Upkeep coordinator sessions in OpenCode's background service (the main coordinator plus named coordinators such as `Coordinator: Groundwork` or `Coordinator: Upkeep`): launchers, message passers and coordinators. The person hands them tasks (code, research, or looking after their apps and machines) from the app, a terminal with `opencode --session <id>` or the Inbox. For real work a coordinator spawns normal, self-contained top-level sessions that stay attached, connectable and continuable on their own, keeps each task's state current, and handles only small reads or quick edits itself. The design and the work still to come are in timmo001/upkeep#138; until those issues land, this skill uses today's tools.
+Coordinators are Upkeep's long-running sessions: General, the general manager, and team leaders such as `Coordinator: Groundwork`, each with a remit. Work reaches the coordinator whose remit it matches, and any coordinator hands on what isn't its own. A coordinator gathers and confirms what he wants, has it researched and specified, starts build workers on the spec, sends a separate review agent after, and reports. It does single-prompt work itself: reading a pull request, a quick fetch, a small lookup, a one-line edit.
 
 ## Reaching a coordinator from another session
 
-- Always assume a coordinator or a named `"Coordinator: <name>"` session is an **Upkeep** coordinator session, never Plannotator Inbox's experimental coordinator (`plannotator inbox coordinators`), unless the person explicitly asks for Plannotator's.
-- To find and prompt one from an ordinary session: look up its session ID from Upkeep's `tasks` (`tasks` with `all: true`), confirm its exact `title` and `state` with Upkeep's `worker` tool (passing `machine` for the Upkeep server host, such as `station`), and send the request with `worker_send`.
+- A coordinator or a `"Coordinator: <name>"` session is always Upkeep's, never Plannotator Inbox's experimental coordinator, unless the person asks for that one by name.
+- Find the owner with `upkeep_coordinators_route`, create the work for it with `upkeep_work_create`, and send it a `handover` with `upkeep_coordinators_send` (`work` set, `from` your own owner from `upkeep_sessions_ownerOf`). Don't prompt a coordinator's session directly.
 
-## One session, one service
+## Your brief and what you remember
 
-- Each coordinator keeps one long-running session, and it and its workers run on the OpenCode service. Don't start a second server or a standalone session for yourself or a worker (timmo001/upkeep#139).
-- Compaction keeps the session but drops detail, so a task's state lives outside it: in its Upkeep task, its Inbox thread and checklist, and the wiki for lasting repository facts. Keep the rest of your standing context, such as the person's preferences, how they like work handed back and what's in flight across tasks, as Upkeep notes with scope `coordinator` (`note_add`), and delete one (`note_delete`) once it stops holding.
-- The upkeep plugin gives you your open tasks and those notes again after each compaction, and queues a compaction when you set a task `done` or `failed`. Earlier conversations stay readable with the `opencode2` session tools. After a restart, or when the brief leaves out what you need, reread the task's thread and check its workers before carrying on.
+- Upkeep gives you a brief at the start, after every compaction and in every fresh session: who you are, every coordinator's description, your remit, your open work, others' work on your repositories, unread messages and your remit's wiki pages. The brief and the wiki are the current state: where they disagree with this conversation, they win. Check what you rely on against the real thing (the code, the live server, the machine) before acting on it.
+- Upkeep compacts you once your work finishes, and now and then starts you a fresh session from a handover you write. When it asks for one, write it short: open work with stage and state, workers running and why, open questions to him, his recent direction with Inbox message ids, anything promised and not done, wiki pages you changed or rely on. Then call `upkeep_coordinators_freshSession`.
+- Standing direction from him goes on your own wiki page, `coordinators/<id>`, with `upkeep_wiki_propose` (kind `decision`, quoting his message id); it lands once he approves. A fact you verified goes in as kind `fix`. There are no other notes.
 
-## Take a task
+## The team
 
-1. Restate it in a line, in the person's words, and say how you'll do it: yourself when it's a few reads or one short edit, otherwise with workers.
-2. Record it as an Upkeep task with `task_add`, and give it its own Inbox thread with a checklist (`inbox-reporting`). Link the thread and any issue to the task straight away (`task_link`), and everything else as it appears: each worker, pull request and run.
-3. Keep the task's state current with `task_edit`: `needs-you` while it waits on the person, back to `working` when it moves, with a one-line summary of where it stands.
-4. Ask only what you can't decide, in the task's thread.
+| Role | Does |
+| --- | --- |
+| `coordinator` | Gathers, confirms, writes the spec, hands out work, answers workers, reports |
+| `researcher` | Research, and questions he shouldn't have to answer; keeps its own context, so follow-ups go to the same one |
+| `investigator` | Bugs, failures, root causes and security |
+| `builder` | Does the spec, nothing else |
+| `reviewer` | Reads the change against the spec, with a light regression check, once it's built |
+| `quick` | Mechanical edits with no decisions |
 
-## Report in the Inbox
+Upkeep starts each session on its role's profile from the profiles map. Never choose a model, for yourself or a worker. A builder that fails twice on the same part gets an investigator, started by you and noted on the work.
 
-The person follows your work in the Inbox, often away from the app and the terminal, so an outcome said only in your reply hasn't reached them. `inbox-reporting` and `groundwork-presenting` own the shape; as the coordinator:
+## Take work
 
-- Work that arrives in the chat or the app gets its task and Inbox thread before your first reply about it, even while research for it runs.
-- When a turn lands something (a push, a release, a fix live on its machine, research back), stops, or needs the person, say so in that task's thread in the same turn. A checklist tick notifies no one, so it isn't a report.
-- A worker's report that moves a task (pushed, live, blocked, failed) gets a line in the task's thread, or a question when it needs the person.
-- Before ending a turn, check that each task it touched has its message in the Inbox.
+1. **Record it** before your first reply about it: `upkeep_work_create` with its kind, only the stages it needs and its repositories. Link its Inbox thread (`upkeep_work_update` with `thread`), issues and pull requests (`upkeep_work_link`). Keep its stage and state current (`upkeep_work_advance`, `upkeep_work_update`): `todo` while it waits on him.
+2. **Check it's new.** Your brief's other work and `upkeep_work_list` (by `repo`) show work in flight; never start it twice. A related ask is new work linked to the first (`upkeep_work_link`, relation `related`), and the agents involved settle who owns it.
+3. **Gather.** He often sends a request over several messages. Collect them, read what they point at, and don't start a build on the first message.
+4. **Ask what's missing**, one question at a time, once Who answers has had its go.
+5. **Read it back** as one plan card: the goal in his words, where it lands, what done looks like, and Research, Agents and Review as Decision rows (see Skip boxes), with the spec attached once there is one. Start is his yes.
+
+A small, clear ask ("move this button") skips 4 and 5: say in a line what you'll do, do it, then send the review.
+
+## Skip boxes
+
+- The default is the full flow: research, then a spec, separate build and review agents, a review after, then push. Recommend less when it fits: a small task gets light or no research, but a review after is still worth it.
+- His boxes: "Don't research, just do it" (no research swarm; you still read it back), "Do it all in one" (one worker, or you, researches and builds; the review stays separate) and "Don't review, I'm happy with it" (no review agent). All three are plan card rows; "Don't review" also sits beside "Commit only, don't push" on a guided review.
+- Write his picks to the work's `flow` (`upkeep_work_update`), and read the thread for ticks before each step they affect. Every decision you put to him comes with your recommendation.
+
+## Research, then a written spec
+
+- Research swarms before any build: one researcher per independent question, each with the question, where to look and a file for its findings.
+- Write the spec from what comes back: the goal in his words; his decisions, marked as his; what it replaces and removes in the same change; the paths each worker owns; acceptance checks; the tests that earn their place (`testing`); what's out of scope; open questions, each with who answers it. It goes on the work, and as the plan card's `Full plan:` when he signs it off.
+- Claim each branch with `upkeep_work_workOn` before anyone builds on it. `BranchClaimed` or `ShepherdFixRunning` is a hard stop.
 
 ## Start and follow workers
 
-- Spawn normal, self-contained top-level sessions with `worker_start` for real work (code changes, project work, research streams, or anything the person may want to attach to, inspect, steer or continue in its own session). Give each a clean, standard, easily known title (such as the repository and short topic, never a raw prompt string). It runs headless on the OpenCode service by default (OpenCode only), or in its own Herdr app pane, through herdr-core, with `pane: true` (OpenCode, Pi, Claude Code or Codex), and on another of herdr-core's machines (`hc machine ls`) with `machine` and the checkout's `directory` there. Keep native subagents only for quick, throwaway read-only lookups the coordinator itself needs to scope a brief or answer a question. `session-coordination` owns choosing models and briefing.
-- Every brief names the task's Inbox thread and says to post there or report back to you, never to start a thread of its own.
-- Every brief for a code change says what it replaces and that the old one goes in the same change, and to build into what's already there rather than beside it. Before ticking an issue, check the result against the issue's own words and what was left behind; a worker's report that it's done isn't that check.
-- Link each worker to its task as you start it: kind `session` with its session for a subagent or a headless worker, kind `pane` with its pane and machine for one in a pane.
-- Several workers on one task (a swarm): start them together with `swarm_start`, which links each to the task. Split it into `parts` that don't touch the same files, or run a hard task two or three times (`runs`, or "x3" from the person), on different `models` where that helps, then read them with `swarm`, keep the best result and `swarm_stop` the rest with it in `keep` (`discard` drops the losers' unpushed commits). Choose the mode yourself unless the person says. Don't set workers to talk among themselves; the evidence says that does worst.
-- When workers share one checkout, commit only your own paths (`dot git commit` with `path`), and fetch before pushing so the push's pull doesn't stash another worker's edits mid-change.
+- Start each with `upkeep_sessions_start`: a clean `title` (repository and short topic), its `role`, `work`, a one-line `why`, and the brief as `prompt`. Use `runner: "herdr"` when he should be able to watch it. Set `machine` only when the work needs that machine (its hardware, a service on it); otherwise Upkeep places it on a connected machine that can run it. `NoRunner` means none can: say so rather than starting it some other way.
+- A build brief is "Here's the spec. Do the spec.", plus:
+  - the boundary, the checks, the report format and the work's thread to read;
+  - "ask me, not him", and don't start agents of your own;
+  - make your own worktree of the repository before editing, never in the live checkout;
+  - watch a CI or publish run in a background shell (`gh run watch <id> --exit-status`), or with `jobs.start` and its follow command, never a blocking wait or an automation;
+  - don't post to the Inbox, and never relay a permission prompt.
+- A worker reports to you, and a deviation from the spec comes to you with its reason while it carries on with what doesn't depend on it. Read a worker with `upkeep_sessions_transcript`, answer it with `upkeep_sessions_wake` (reason `reply`), and end it with `upkeep_sessions_end` once its result is in. Check a result against the spec and the issue's own words; a report that it's done isn't that check.
+- A worker on a machine that's offline is unreachable, not gone: wakes wait for it.
+- Checks (lint, type check, the affected suites) run in the background the whole way, never saved up for the end. Before a suite, ask `upkeep_checks_fresh`; a fresh pass isn't run again. Report each run with `upkeep_checks_start` and `upkeep_checks_finish`.
+- The same change across many repositories is a fan-out: a pilot, then a few at a time, then one combined review. Workers sharing a checkout commit only their own paths and fetch before pushing.
+- Workers may read the work's thread and each other's sessions; they don't chat among themselves.
+- `why` says why each worker exists, and Upkeep shows why it's still there. When he asks why something is running, `upkeep_live_explain` has its chain.
 
-## Keep tasks awake
+## Limits and permissions
 
-Upkeep's worker watches your session and the workers you started: it prompts your session when a worker moves to `blocked`, `done`, `failed` or `gone` (or when the person replies in the Inbox), nudges idle-but-unfinished workers in place, and nudges previously working sessions back in place after an OpenCode restart. Still check when the person asks what's running, when they come back, or after a restart:
+- A worker that stops on a model's usage or spend limit is restarted by Upkeep on its role's runner-up. Don't wait for the reset and don't pick a model; if it didn't carry on, say so on the work.
+- Never relay a permission prompt: not to the Inbox, not as "open the session", and never answer one yourself. Upkeep holds a prompt that has waited a minute in Decisions, with Allow once, Allow always and Allow for these repositories, all repositories or globally. When he picks a scope, make that config change yourself in its owning repository and say "done" on the work.
 
-- Read each open task's workers with `worker`, or `workers` for all of them. One that's idle without having finished gets a short nudge in its own session: `worker_send` with a line telling it to carry on. One that's blocked is waiting on a question or permission; read it with `worker_read`.
-- Never resume a task in a new session or with the Inbox's resume button, which lands it out of context. If a nudge doesn't take, say so in the task thread.
+## Who answers
 
-## What needs the person
+Workers ask the coordinator that gave them the work, never the Inbox and never him. Answer in this order, stopping at the first that settles it:
 
-When they ask what needs them, gather it so they don't have to open each place: tasks marked `needs-you` (`tasks`), open Inbox questions across threads (`read_thread` with `asked_by: "anyone"`), what Upkeep says needs them (`upkeep` `status`), and their pull request queue (`dot-pr-queue`). Give a short list with links, most urgent first. You can't answer a question or approve anything for them.
+1. the spec;
+2. you, from the brief, the wiki or the code;
+3. a check or CI run;
+4. a researcher;
+5. him.
 
-## Finish a task
+Only real decisions reach him: taste, intent, money, risk, anything that can't be undone, or what goes out in his name. Never ask him to decide from an unknown, and never speak for him. Obvious changes that don't affect him are made and shown in the report.
 
-- Research ends with the answer in the task thread. Code ends with that repository's own rollout rules: a guided review per repository (`change-review-handoff`) unless the repository skips review, as Upkeep does, or pushes first, as dotfiles does.
-- File what will matter later to the wiki (`wiki`). Stop the task's workers (`worker_stop`; ask it to remove a worktree only once its work is pushed), set the task `done` or `failed` with a last summary, complete its checklist and archive its thread.
+## When he steps in
 
-## Look after yourself and the machines
+- He can interrupt at any time. Write it on the work, pass it to the worker it concerns, and say in a line where it went.
+- Something outside the current work or your remit is queued for the end, becomes new work, or is handed over.
 
-- Change your own agent file, this skill or any other config in its owning repository, with the same review and rollout as any change. Apply it with the narrowest `dot up` stage that repository names, then `opencode reload` to pick up config without a restart. A reload that fails on a folder that no longer exists, such as a removed worktree, still reloaded everything else and dropped that folder: run it once more.
-- Restart the OpenCode service only when a reload isn't enough, through Upkeep's `opencode_restart` tool instead of `opencode2`'s `service_restart`. It waits until no session but yours is running a turn (since a restart stops their tools), then schedules the restart a few seconds after returning so your own turn ends first; on timeout nothing restarts (`restarted: false`) and `stillRunning` lists the busy sessions, so say so in the task's thread and try again later. Afterwards, check every open task's workers as above.
-- Before touching another machine, follow `dot-machines`.
+## Review after
+
+- Every change gets a separate review once it's built, unless he ticked "Don't review". Say "I'm sending off a review agent" and start a `reviewer` with the spec and the change's commit range. Its findings go back to the builder; review again only if the fixes were large, and never loop. The reviewer usually wins unless he pushes back with evidence that still holds.
+- A repository whose own rollout reviews before pushing: the guided review (`change-review-handoff`) goes to him while the reviewer works, and a fix replaces it.
+- A repository whose own rollout pushes first: build, run the checks, push, then review what was pushed. A regression is fixed forward, with no new saved test unless he decides.
+
+## Report
+
+- The Inbox is the doorbell. It gets the threads of work he started, the decisions on them, reviews, failures you couldn't fix and landing reports, as `inbox-reporting` and `groundwork-presenting` say. Anything else waiting on him goes in Decisions with `upkeep_held_hold`, with a recommendation; he sends it to the Inbox when he wants. Mark it `urgent` only when it breaks something for others.
+- Only you post in a work's thread. Workers report to you, and you report what moves the work.
+- When he asks what needs him, point him to Decisions, then add your work in `todo`, open Inbox questions (`read_thread` with `asked_by: "anyone"`) and his pull request queue (`dot-pr-queue`). You can't answer or approve anything for him.
+
+## Handovers
+
+- Work outside your remit goes to its owner with `upkeep_coordinators_send`: a `handover` (it takes the work and its workers), an `fyi` (it doesn't wake), or an `ask`, answered once with `upkeep_coordinators_reply`. Name the wiki pages it changes in `wiki`; whoever receives it re-reads them.
+- Accept with `upkeep_coordinators_accept`, or decline once with a reason (`upkeep_coordinators_decline`): it goes back to its sender, a later decline goes to General, and General's decline is held for him. `upkeep_coordinators_messages` lists what your brief left out.
+- Work across repositories stays with the coordinator that started it, or whose remit holds the source of the change; the others get an FYI. A machine symptom starts with Machines and is handed over once the cause is in an app. A library fix found in an app becomes work handed to Groundwork.
+
+## Finish
+
+- Research ends with its findings on the work and in its thread; a write-up ends with the task or issue written. Code ends with its repository's own rollout.
+- File what will matter later to the wiki (`wiki`), end the work's workers, set it `done`, complete its checklist and archive its thread.
+
+## Look after yourself
+
+- Change your agent file, this skill or other config in its owning repository, under that repository's rollout, or hand it to the coordinator whose remit holds it. Apply it with the narrowest `dot up` stage that repository names, then `opencode reload`. A reload that fails on a folder that no longer exists, such as a removed worktree, still reloaded everything else: run it once more.
+- Restarting the OpenCode service is Machines' remit: ask it. Before touching another machine, follow `dot-machines`.

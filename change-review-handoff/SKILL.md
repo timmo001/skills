@@ -13,6 +13,8 @@ Never commit or push changes the user hasn't reviewed. Small fixes made along th
 
 Skip this when the user said not to review, the turn changed no files, the user has already reviewed this exact diff, or the repository's `AGENTS.md` pushes first, as dotfiles does, with its review after the push.
 
+Working for an Upkeep coordinator, don't send the review yourself: give the coordinator the guide, the patch and what Approve does, and it sends the review and relays the verdict.
+
 ## 1. Send The Guided Review
 
 Send one guided review per repository, into the work stream's existing thread (`reply_to` a message in it, or its `thread` name; a message that names neither starts a new thread). Per repository:
@@ -32,6 +34,8 @@ In chat, say in one line what's waiting, with the thread's link. Then end the tu
 | A branch with no pull request yet | "Approve commits and pushes to `<branch>`." | None |
 | The main branch, or a branch with an open pull request | "Approve commits and pushes to `<branch>`." | "Commit only, don't push" |
 | A repository whose `AGENTS.md` sets what approval does | That rule, in words, such as "Approve commits and pushes, then runs `dot up skills`." | None |
+
+Under an Upkeep coordinator, a review agent checks the change while the guided review waits, so every guided review also gets a "Don't review, I'm happy with it" box, beside "Commit only, don't push" where that applies (`references/next-steps.md`).
 
 Opening a pull request is part of Approve only when the user asked for one; otherwise the guide says nothing about it and the question comes after the push. A release, or a change to another repository, is never part of Approve: ask it as its own question once Approve has run, as Releases below describes.
 
@@ -60,7 +64,7 @@ An Approve in the browser review counts the same as one on the guided review: wh
 
 ## 3. Act On What Arrives
 
-- **Approve:** read the thread first (`read_thread`). When the "Commit only, don't push" box is ticked, whether it arrived with the verdict or on its own, only commit. Otherwise run what the guide's last line said (step 4).
+- **Approve:** read the thread first (`read_thread`). When the "Commit only, don't push" box is ticked, whether it arrived with the verdict or on its own, only commit. When "Don't review, I'm happy with it" is ticked, end the review agent. Otherwise run what the guide's last line said (step 4).
 - **Feedback** (guide comments, line comments, comments on the message's words, or notes asking for changes): make each change, rerun the checks, and send a new guided review for that repository in the same thread, retracting the old one as Keep the review in sight says. A review comment sent from a browser review window arrives as its own Inbox thread: answer each there, and say in the handoff thread which you handled.
 - **Approved with notes:** notes are guidance, not change requests. Make the small, clear ones, say how you handled each, then run what Approve said.
 - **A review closed without a decision:** nothing was decided. Don't resend it; point to it in chat if the user says "approved" somewhere else.

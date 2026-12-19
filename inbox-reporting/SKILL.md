@@ -13,6 +13,8 @@ If the Inbox's own instructions say it is for code review only (started with `pl
 
 If the Inbox tool answers that the person turned it off for this session (`/plannotator-inbox off`, or the session started with `PLANNOTATOR_INBOX=off`), don't retry: send updates and questions in the chat as plain text until they turn it back on. Reading a thread and searching still work.
 
+Working for an Upkeep coordinator, don't post to the Inbox at all: no thread, checklist, question or review of your own. Report to the coordinator, which owns the thread, as `coordinator-agent` says; you may read the thread. The rest of this skill is for the coordinator and for sessions outside Upkeep.
+
 ## Thread
 
 Use one Inbox thread for the work, named `<repository or area>: <the work>`, and start it when the work starts rather than at the end. Taking over a thread another session started, read it first and open with the "Picked up" line from `groundwork-presenting`. Keep every update, review link and question in it. A message that names no thread starts a new one, so give every message the same `thread` name, or `reply_to` a message in the thread. Keep the remaining steps as the thread's checklist (`steps`, or `steps` sent with the update), changed when a step starts, ends or waits on the user. Keep it to a few high-level steps in plain words, never your own to-do list; the Inbox shows it as a "Step 3 of 6 · name" line at the end of the thread's foot, with how long you've been on that step, so keep step names short. Where the Board is on, link the thread from the work's card.
