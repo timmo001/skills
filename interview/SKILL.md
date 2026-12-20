@@ -33,7 +33,7 @@ With the `plannotator_inbox` tool, run the interview in one Inbox thread and say
 - Keep one question open at a time, read-backs included. A reply lands at the bottom of the thread, so a second card buries the first, and a thread of open cards gets answered without being read. Send the next only once the open one is answered.
 - Hold everything else, new questions, findings and feedback, in the session until then. Don't post parked lists, status notes or progress messages into the thread while a question is open: each one is another message the user has to read. Keep what you're holding in a file under the session's scratch directory, so it survives a context compaction.
 - When the user asks you to send one thing, or to slow down, send nothing more until what's open is settled.
-- When an answer changes another open question, replace that question at once (`Replaces:` or `supersedes`) with a corrected version, or withdraw it. Never leave a stale card open.
+- When an answer changes another open question, replace that question at once (`Replaces:` or `supersedes`) with a corrected version, or withdraw it. A question the user has already picked on can't be replaced by plain id: reply instead. Never leave a stale card open.
 - Before asking, and after any compaction, read the thread back (`read_thread`, `search`) and your held file for earlier answers rather than relying on memory.
 
 ## Stay in Planning

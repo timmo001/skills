@@ -49,7 +49,7 @@ A loaded review mode can narrow this: under `review-steering` nothing is put up 
 Open a review in a browser window only when the user asks for one, or when the Inbox can't show the review (it's off, or set to review only). Link a review from the thread with a `Holds up:` line, or `Stopped:` only if nothing else can move.
 
 - Any other question goes in the thread as a `:::question` block, as `asking-questions` describes.
-- Show what a question is about: a picture choice for looks, a `Prototype:` page to try, a diagram for a flow, as `groundwork-presenting` describes.
+- Show what a question is about: a picture choice for looks, a `Prototype:` page to try, a diagram for a flow, as `groundwork-presenting` describes. When asking whether something you made is right or may ship, show its real pictures or a recording.
 - Keep working on whatever doesn't depend on the answer while it's open.
 
 ## Acknowledging steering
