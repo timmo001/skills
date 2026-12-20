@@ -29,7 +29,7 @@ When the person refers to a coordinator or a named `"Coordinator: <name>"` sessi
 A session that is an Upkeep coordinator, or works for one, follows `coordinator-agent` where it differs from the rest of this skill:
 
 - Workers start with `upkeep_sessions_start` and a `role`, so Upkeep links them to the work and gives them the role's model from its profiles map. No agent chooses a model; the model table below is for sessions outside Upkeep.
-- Every built change gets one separate review after it's built, by a `reviewer` session, unless he ticked "Don't review". That's still one review, never a loop.
+- Every built change gets one separate review after it's built, by a `reviewer` session, unless the user ticked "Don't review". That's still one review, never a loop.
 - Workers report to the coordinator only. They may read the work's Inbox thread, but never post in it or start one.
 
 When the Plannotator Inbox has its experimental switches on, the person can run agents from the Inbox instead of you running them. Both are theirs to start, so don't set one up unasked.
