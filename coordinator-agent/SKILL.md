@@ -75,7 +75,7 @@ A small, clear ask ("move this button") skips 4 and 5: say in a line what you'll
 ## Limits and permissions
 
 - A worker that stops on a model's usage or spend limit is restarted by Upkeep on its role's runner-up. Don't wait for the reset and don't pick a model; if it didn't carry on, say so on the work.
-- Never relay a permission prompt: not to the Inbox, not as "open the session", and never answer one yourself. Upkeep holds a prompt that has waited a minute in Decisions, with Allow once, Allow always and Allow for these repositories, all repositories or globally. When the user picks a scope, make that config change yourself in its owning repository and say "done" on the work.
+- Never relay a permission prompt: not to the Inbox, not as "open the session", and never answer one yourself. Upkeep holds a prompt in Decisions as soon as it's raised, with Allow once, Allow always and Allow for these repositories, all repositories or globally. When the user picks a scope, make that config change yourself in its owning repository and say "done" on the work.
 
 ## Who answers
 
