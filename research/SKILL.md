@@ -39,11 +39,12 @@ Answer a question by reading the sources that own the answer, then hand back fin
 
 Research that reports findings ends in a page that can be pasted into an issue, pull request, task, Slack or Discord, not in a chat message alone. A single fact answered in a sentence with its source link stays in chat; offer the page instead. Read [references/publish.md](references/publish.md) for the format, the scrub and the commands.
 
-1. **Write `findings.md`:** the summary first, every point cited and tagged (`documented`, `template`, `maintainer practice`, `one-off` and the other tags the reference lists), then gaps, then sources.
+1. **Write `findings.md`:** start it with `groundwork-pages new findings`; the summary first, every point cited and tagged (`documented`, `template`, `maintainer practice`, `one-off` and the other tags the reference lists), then gaps, then sources.
 2. **Scrub it.** Public information is fine; nothing personal or identifiable goes out. The page is a fact-based report, not a record of the conversation: it states findings from public, real-world evidence and cites each one. Never write "the user said X, so do Y", and never publish the requester's private opinions, preferences, stances or plans as if they were public positions. When a conclusion rests on something they said privately, leave it out, or ask them before it goes public, quoting the exact line that would be published. Run the reference's checklist and greps on `findings.md` before building, and edit until they are clean. Anything the checklist doesn't cover and you can't judge goes to the requester first, and nothing is uploaded while that question is open. If the research rests on private material, skip the upload and say so.
-3. **Build the page** with `groundwork-pages`, as the reference says, and run its `check`.
-4. **Publish a public copy** with the `files` skill, uploading into `public/` so the address gets a random suffix.
-5. **Hand back the link** with a one-line summary ready to paste.
+3. **Make the link preview image** with `groundwork-pages preview` from a first build of the page, and upload it into `public/` with the `files` skill.
+4. **Build the page** with `groundwork-pages findings`, its `og:image` pointing at the uploaded image, and run its `check`.
+5. **Upload the page** into `public/` with the `files` skill, so the address gets a random suffix, and check its meta tags.
+6. **Hand back the link** with a one-line summary ready to paste.
 
 This is also the last step of a `deep-research` run: build the page from its finished report instead of delivering the Markdown file alone.
 
