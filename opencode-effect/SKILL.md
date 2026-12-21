@@ -29,6 +29,7 @@ Use OpenCode V2 and its Effect-native APIs unless the user explicitly asks for a
 - Use the generated client instead of hand-written HTTP calls when an endpoint is available. For direct API work, verify the operation and schema in the V2 API reference or the running server's `/openapi.json`, use Effect's `HttpClient`, and decode request and response boundaries with `Schema`.
 - Keep decoded branded values such as `AbsolutePath`, `Location.Ref`, and resource IDs. Do not cast plain strings or untrusted responses into them.
 - Expect partial results right after server startup: plugins load in the background and the model, provider, `generate.*`, `voice.*` and `websearch.query` endpoints answer with whatever has loaded, without waiting or returning 503. Long-lived clients should refresh on the matching `*.updated` event, such as `model.updated`. One-shot scripts should poll `plugin.list`, or the endpoint, until the entry they need appears.
+- GUI plugins run on Psychoscript from 2.6.0 and are experimental: import from `@opencode/plugin/gui-experimental/*`, not `@opencode/plugin/gui*`. Server and TUI entrypoints are unchanged.
 - Keep expected client failures in the Effect error channel. Use `Effect.orDie` only when the surrounding application deliberately treats that failure as a defect.
 
 ## Plugin Example

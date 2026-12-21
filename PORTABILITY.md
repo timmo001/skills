@@ -84,7 +84,7 @@ These encode the current OpenCode, dotfiles, notes, or maintainer workflow. Comp
 | `retro` | Reads other sessions through the OpenCode 2 CLI and routes findings to the dot-managed skills, dotfiles, and private overlay repositories. |
 | `session-coordination` | Host-native child sessions (subagents), plus herdr-core (`hc`) terminals shown in the Herdr desktop app for visible workers, through the `herdr-core` skill. Under an Upkeep coordinator, the upkeep OpenCode plugin's agent tools and `coordinator-agent`. Plannotator's swarm and coordinator are optional and only apply when they are on. |
 | `task-focus` | Uses BTW or fresh sessions, and linked worktrees in their own Herdr spaces through the `herdr-core` and `herdr-workflows` skills. |
-| `wiki` | Reads the wiki in the notes vault and files entries through Upkeep's `wiki_add` operation, whose `wiki` job writes it. |
+| `wiki` | Reads the wiki in the notes vault and proposes changes through Upkeep's `upkeep_wiki_propose` tool, whose `wiki-filing` automation writes it. |
 
 ## Follow-Up
 

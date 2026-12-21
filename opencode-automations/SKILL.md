@@ -2,7 +2,7 @@
 name: opencode-automations
 license: Apache-2.0
 description: Watch for something that happens later, such as a pull request merging, a release landing or a deploy finishing, with an OpenCode automation that checks in code and wakes the session only when something changes. Use when asked to check back, wait for, watch, remind or repeat something over minutes to days, before choosing between an automation, a background shell, a job or an Inbox routine.
-compatibility: Designed for OpenCode 2 with the Code Mode `automation` namespace (create, list, pause, resume and delete). The routing table also names background shells, Code Mode jobs and Plannotator Inbox routines where they exist.
+compatibility: Designed for OpenCode 2 with the Code Mode `automation` namespace (create, list, update, pause, resume and delete). The routing table also names background shells, Code Mode jobs and Plannotator Inbox routines where they exist.
 ---
 
 # OpenCode Automations
@@ -13,7 +13,7 @@ A `code` action runs Code Mode on each trigger with no model, so a check that fi
 
 | Situation | Use |
 | --- | --- |
-| A command that runs until the thing ends (`gh run watch`, `upkeep shepherd watch`, a build) | A background shell, or `jobs.start` when it must outlive an OpenCode restart |
+| A command that runs until the thing ends (`gh run watch`, a build) | A background shell, or `jobs.start` when it must outlive an OpenCode restart |
 | A condition to check over hours or days, or on a schedule | An automation with a `code` action |
 | Each run needs judgement or writing, such as a morning triage | An Inbox routine or a `prompt` action |
 | A fixed command on a schedule, with no decision | An automation with a `shell` action |
@@ -26,10 +26,10 @@ A `code` action runs Code Mode on each trigger with no model, so a check that fi
 3. When it changes, return `{ send: { prompt }, done: true }`. Write the prompt so the woken session can act on it cold: what changed, what the user asked for, and the facts to re-check before acting (such as the head SHA that was tested). For a check that keeps watching, leave out `done` and update `state` so it doesn't send the same news twice.
 4. Handle every ending, not only success: a pull request closed without merging, or a release that failed, should also send and stop.
 5. Run the script once through `execute` with a stubbed `input` before creating it. A script that throws fails each run without waking anyone.
-6. Set `expires` to match how long the wait could reasonably take, and pick an interval to match how quickly a reply matters. Hourly suits most pull request waits.
+6. Set `expires` to match how long the wait could reasonably take, and pick an interval to match how quickly a reply matters. Hourly suits most pull request waits. A code or shell action has no time limit unless you set `timeout`, so give one to a script that calls a command or a slow tool.
 
 Keep the script read-only. Each tool it calls is approved once at creation and then runs unattended, so let the woken session make changes such as merging after it checks again. Only write from the script when the user asked for it to happen without them.
 
 ## After creating it
 
-Tell the user what it watches, how often, when it expires and what happens when it fires, in the session's Inbox thread when there is one. Delete it with `automation.delete` once the work it watches is settled some other way.
+Tell the user what it watches, how often, when it expires and what happens when it fires, in the session's Inbox thread when there is one. To change what it watches, how often or when it expires, use `automation.update`, which keeps its id and state, rather than deleting and creating it again. Delete it with `automation.delete` once the work it watches is settled some other way.
