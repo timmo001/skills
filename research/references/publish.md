@@ -1,6 +1,6 @@
 # Publishing research findings
 
-How `research` ends: write the findings in a fixed shape, build the page, scrub, upload a public copy, hand back the link. Do the steps in order and publish nothing before the scrub is clean. Without Bun, `groundwork-pages` or the `files` tools, write and scrub the findings, give them in chat, and say that no link was made.
+How `research` ends: write the findings in a fixed shape, scrub them, build the page, upload a public copy, hand back the link. Do the steps in order and publish nothing before the scrub is clean. Without Bun, `groundwork-pages` or the `files` tools, write and scrub the findings, give them in chat, and say that no link was made.
 
 ## 1. Write `findings.md`
 
@@ -41,18 +41,9 @@ One or two sentences on what was researched and when. A legend of the tags used 
 - Gaps name what the research did not settle, each with the smallest next check. Sources are grouped by type, and the page folds them.
 - A table can end in a `Tag` column; it renders as chips. `mermaid` fences render as diagrams. Keep it to what the findings need.
 
-## 2. Build the page
+## 2. Scrub
 
-Interim, until `groundwork-pages` ships its own findings template: copy [scripts/findings-page.ts](../scripts/findings-page.ts) into the scratch folder, away from any `node_modules`, and run it with Bun, which fetches `@timmo001/groundwork-pages` itself:
-
-```sh
-bun run findings-page.ts findings.md findings.html
-bunx @timmo001/groundwork-pages check findings.html
-```
-
-`check` must pass. The page is built from `findings.md` and nothing else, so scrubbing the Markdown scrubs the page. `groundwork-pages` (the skill) has the page kinds, blocks and how to attach a page to an Inbox message.
-
-## 3. Scrub
+Run this on `findings.md` before building: the page is built from it and nothing else, so a clean file gives a clean page.
 
 Public information is fine. Nothing personal or identifiable goes out. Remove or reword:
 
@@ -66,22 +57,33 @@ Run these on `findings.md`, and read every hit. Each is a flag to review, not pr
 
 ```sh
 grep -nE '/home/|/Users/|/tmp/|~/|file://|\.cache/|\.config/' findings.md
-grep -nEi 'localhost|127\.0\.0\.1|\.local\b|\.lan\b|\.internal\b|\.ts\.net|\.home\.arpa|\b(10|192\.168|172\.(1[6-9]|2[0-9]|3[01]))\.[0-9]+\.[0-9]+(\.[0-9]+)?\b|:[0-9]{4,5}\b' findings.md
-grep -nEi 'ghp_|gho_|ghs_|github_pat_|sk-[a-z0-9]|xox[abpr]-|AKIA[0-9A-Z]|bearer |api[_-]?key|secret|token|password|BEGIN [A-Z ]*PRIVATE' findings.md
-grep -nE '[[:alnum:]._+-]+@[[:alnum:].-]+\.[a-z]{2,}' findings.md
+grep -nEi 'localhost|127\.0\.0\.1|\.local\b|\.lan\b|\.internal\b|\.ts\.net|\.home\.arpa|\b(10\.[0-9]+\.[0-9]+\.[0-9]+|192\.168\.[0-9]+\.[0-9]+|172\.(1[6-9]|2[0-9]|3[01])\.[0-9]+\.[0-9]+|100\.(6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7])\.[0-9]+\.[0-9]+)\b|:[0-9]{4,5}\b' findings.md
+grep -nEi 'ghp_|gho_|ghs_|github_pat_|glpat-|npm_|AIza|xapp-|sk-[a-z0-9]|xox[abpr]-|AKIA[0-9A-Z]|bearer |api[_-]?key|secret|token|password|BEGIN [A-Z ]*PRIVATE' findings.md
+grep -nEi '[[:alnum:]._+-]+@[[:alnum:].-]+\.[a-z]{2,}' findings.md
 grep -nEi 'discord|slack|telegram|whatsapp|matrix|signal|\bdm\b|direct message|private|internal|workspace|\b(my|your|the user)\b' findings.md
 ```
 
 Then check that every repository the page names is public, by opening it without signing in. A private repository answers 404:
 
 ```sh
-grep -oE 'github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+' findings.md | sort -u
+grep -oE 'github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]*[A-Za-z0-9_-]' findings.md | sort -u
 curl -s -o /dev/null -w '%{http_code}\n' https://github.com/<owner>/<repo>
 ```
 
 Do this for each result, and for any `owner/repo` named in text rather than a link. Anything but 200 comes out. If the research is mostly about private material, so little is left once scrubbed, do not publish: keep the page for the person who asked (an Inbox attachment, `groundwork-pages`) and say why.
 
-Rebuild after any edit, and run the greps again until nothing is left to explain.
+Edit `findings.md` and run the greps again until nothing is left to explain.
+
+## 3. Build the page
+
+Interim, until `groundwork-pages` ships its own findings template: copy [scripts/findings-page.ts](../scripts/findings-page.ts) into the scratch folder, away from any `node_modules`, and run it with Bun, which fetches `@timmo001/groundwork-pages` itself:
+
+```sh
+bun run findings-page.ts findings.md findings.html
+bunx @timmo001/groundwork-pages check findings.html
+```
+
+`check` must pass. The first paragraph under the title becomes the page description, shown in the header, and is not repeated in the body. A table cell that is a single link keeps it; a cell that mixes text and links loses the links (the table block takes one link per cell), so put such links in a list instead. `groundwork-pages` (the skill) has the page kinds, blocks and how to attach a page to an Inbox message.
 
 ## 4. Upload and hand back
 

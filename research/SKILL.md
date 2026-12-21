@@ -40,8 +40,8 @@ Answer a question by reading the sources that own the answer, then hand back fin
 Research that reports findings ends in a page that can be pasted into an issue, pull request, task, Slack or Discord, not in a chat message alone. A single fact answered in a sentence with its source link stays in chat; offer the page instead. Read [references/publish.md](references/publish.md) for the format, the scrub and the commands.
 
 1. **Write `findings.md`:** the summary first, every point cited and tagged (`documented`, `template`, `maintainer practice`, `one-off` and the other tags the reference lists), then gaps, then sources.
-2. **Build the page** with `groundwork-pages`, as the reference says, and run its `check`.
-3. **Scrub it.** Public information is fine; nothing personal or identifiable goes out. Run the reference's checklist and greps on `findings.md`, and rebuild after any change. If the research rests on private material, skip the upload and say so.
+2. **Scrub it.** Public information is fine; nothing personal or identifiable goes out. Run the reference's checklist and greps on `findings.md` before building, and edit until they are clean. If the research rests on private material, skip the upload and say so.
+3. **Build the page** with `groundwork-pages`, as the reference says, and run its `check`.
 4. **Publish a public copy** with the `files` skill, uploading into `public/` so the address gets a random suffix.
 5. **Hand back the link** with a one-line summary ready to paste.
 
