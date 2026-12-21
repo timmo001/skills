@@ -35,7 +35,7 @@ skills:
   asking-questions:
     tools:
       - repo: backnotprop/plannotator
-        reviewed: "v0.29.47"
+        reviewed: "v0.29.49"
   bro:
     import:
       upstreamSha: cbd1929589267453029859a43d2ecf411c865b54
@@ -49,11 +49,11 @@ skills:
   browser-access:
     tools:
       - repo: backnotprop/plannotator
-        reviewed: "v0.29.47"
+        reviewed: "v0.29.49"
   change-review-handoff:
     tools:
       - repo: backnotprop/plannotator
-        reviewed: "v0.29.47"
+        reviewed: "v0.29.49"
   cloudflare:
     import:
       upstreamSha: 632f781b4a1f889050af7dbf70e83375135ba1ad
@@ -88,9 +88,10 @@ skills:
         - "noted Ollaya 0.16.0's ROCm pack, which runs winnow:e4b on an AMD GPU on Linux, in the cascade's first pick"
         - "listed Ollaya 0.17.0's coba models in the model table"
         - "listed Ollaya 0.18.0's sura and gliclass-v4 models in the model table"
+        - "listed Ollama 0.40.23's nemotron-3.5-decision, clef-2 and d3.1-nano models and their version floors"
     tools:
       - repo: ollama/ollama
-        reviewed: "v0.40.22"
+        reviewed: "v0.40.25"
       - repo: ollaya-dev/ollaya
         reviewed: "v0.18.0"
   diagnose:
@@ -256,7 +257,7 @@ skills:
   inbox-reporting:
     tools:
       - repo: backnotprop/plannotator
-        reviewed: "v0.29.47"
+        reviewed: "v0.29.49"
   install-timmo-oxlint-rules:
     import:
       upstreamSha: 3957285b12d63766f1f4f67ba83ad6c28c6df368
@@ -267,7 +268,7 @@ skills:
   interview:
     tools:
       - repo: backnotprop/plannotator
-        reviewed: "v0.29.47"
+        reviewed: "v0.29.49"
   notes-cli:
     import:
       upstreamSha: d35837ac3171f59c0e3dd960df483950b562d1a1
@@ -278,12 +279,12 @@ skills:
   opencode-automations:
     tools:
       - repo: anomalyco/opencode
-        reviewed: "v2.5.1"
+        reviewed: "v2.6.7"
         tags: "^v2\\."
   opencode-effect:
     tools:
       - repo: anomalyco/opencode
-        reviewed: "v2.5.1"
+        reviewed: "v2.6.7"
         tags: "^v2\\."
   opentui:
     import:
@@ -299,7 +300,7 @@ skills:
   plan:
     tools:
       - repo: backnotprop/plannotator
-        reviewed: "v0.29.47"
+        reviewed: "v0.29.49"
   plannotator:
     import:
       upstreamSha: e90e8c58c7adabe76894754662b65b05841cf2fc
@@ -333,11 +334,11 @@ skills:
   remote-change-diff:
     tools:
       - repo: backnotprop/plannotator
-        reviewed: "v0.29.47"
+        reviewed: "v0.29.49"
   research:
     tools:
       - repo: backnotprop/plannotator
-        reviewed: "v0.29.47"
+        reviewed: "v0.29.49"
   retro:
     import:
       upstreamSha: b6bfc4e8dc8520259ea3f8a396e37a36bc85deb6
@@ -355,12 +356,12 @@ skills:
         - "agents/openai.yaml: omitted"
     tools:
       - repo: anomalyco/opencode
-        reviewed: "v2.6.4"
+        reviewed: "v2.6.7"
         tags: "^v2\\."
   review-stages:
     tools:
       - repo: backnotprop/plannotator
-        reviewed: "v0.29.47"
+        reviewed: "v0.29.49"
   session-coordination:
     tools:
       - repo: herdrdev/herdr-app
@@ -412,7 +413,7 @@ skills:
   testing:
     tools:
       - repo: backnotprop/plannotator
-        reviewed: "v0.29.47"
+        reviewed: "v0.29.49"
   to-questionnaire:
     import:
       upstreamSha: 321658273cb1d20b76026717d027d505790106d4
@@ -431,7 +432,7 @@ skills:
       distribution: external
   upkeep-shepherd:
     import:
-      upstreamSha: d4306845158fd35152ac22b2fd9a1dfc3133dab7
+      upstreamSha: 9dc487ba911d979daf34e242543bb6499a9d3a1b
       origin: "https://github.com/timmo001/upkeep/tree/main/skills/upkeep-shepherd"
       license: "Apache-2.0"
       localEdits: []
@@ -439,7 +440,7 @@ skills:
   wiki:
     tools:
       - repo: timmo001/upkeep
-        reviewed: "0.84.0"
+        reviewed: "0.90.0"
   workers-best-practices:
     import:
       upstreamSha: d1b6ab277bdf0f94aceec27d697b67a1df4a2e4d
