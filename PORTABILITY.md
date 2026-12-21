@@ -26,7 +26,7 @@ These skills use general engineering concepts and ordinary agent capabilities. T
 | `maintain-docs` | Uses ordinary repository and documentation tools. |
 | `plan` | General planning workflow. |
 | `remove-single-use-functions` | General code guidance. |
-| `research` | Capability-based primary-source research workflow. |
+| `research` | Capability-based primary-source research workflow. Its publish step needs Bun, `groundwork-pages` and the `files` skill, and falls back to scrubbed Markdown in chat without them. |
 | `show-me` | Uses ordinary text diagrams and an optional HTML artefact. |
 | `skill-prefixes` | General Agent Skills naming guidance. |
 | `staged-implementation` | General implementation sequencing. |

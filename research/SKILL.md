@@ -1,7 +1,7 @@
 ---
 name: research
 license: Apache-2.0
-description: Investigate a topic against primary sources and return cited findings. Use when the user asks why, wants evidence or validation, needs docs, API, spec or library behaviour verified, or compares competing views.
+description: Investigate a topic against primary sources and return cited findings, ending in a scrubbed findings page published at a public link. Use when the user asks why, wants evidence or validation, needs docs, API, spec or library behaviour verified, or compares competing views.
 ---
 
 # Research
@@ -35,9 +35,21 @@ Answer a question by reading the sources that own the answer, then hand back fin
 7. **Compare the strongest cases.** For evaluative work, explain the strongest support, strongest credible challenge, agreements, real tensions, decisive evidence, and remaining uncertainty. Recommend the position best supported for the user's context, even when it comes from an unfamiliar source. Do not settle disagreement by counting sources.
 8. **Report with citations.** Every factual claim carries a source URL or permalink. Prefer the exact line, comment, commit, or section over a bare repo or page link. Clearly label source facts and your synthesis, and include limitations and the smallest next check that would resolve material uncertainty. Keep direct factual answers concise; use fuller comparison only when the question needs judgement.
 
+## Publish the findings
+
+Research that reports findings ends in a page that can be pasted into an issue, pull request, task, Slack or Discord, not in a chat message alone. A single fact answered in a sentence with its source link stays in chat; offer the page instead. Read [references/publish.md](references/publish.md) for the format, the scrub and the commands.
+
+1. **Write `findings.md`:** the summary first, every point cited and tagged (`documented`, `template`, `maintainer practice`, `one-off` and the other tags the reference lists), then gaps, then sources.
+2. **Build the page** with `groundwork-pages`, as the reference says, and run its `check`.
+3. **Scrub it.** Public information is fine; nothing personal or identifiable goes out. Run the reference's checklist and greps on `findings.md`, and rebuild after any change. If the research rests on private material, skip the upload and say so.
+4. **Publish a public copy** with the `files` skill, uploading into `public/` so the address gets a random suffix.
+5. **Hand back the link** with a one-line summary ready to paste.
+
+This is also the last step of a `deep-research` run: build the page from its finished report instead of delivering the Markdown file alone.
+
 ## Keep the findings
 
-The findings live in the conversation, so persistence reuses the notes vault rather than a direct file write:
+Beyond the published page, the findings live in the conversation, so persistence reuses the notes vault rather than a direct file write:
 
 - Offer the client's note workflow when one is configured. Do not write into an external notes store through ordinary file tools.
 - File lasting facts about a repository or outside source, such as a quirk, a behaviour a repository depends on or an answered gap, into the knowledge base through its own workflow (`wiki`), so the next agent doesn't research them again.
@@ -49,5 +61,5 @@ Research feeds the thinking, it does not replace it. A visible plan is not alway
 - When the findings leave a clear, bounded implementation, offer to continue with an edit-capable agent or mode.
 - Do not treat completed research as permission to edit. Wait for explicit authorisation to continue.
 - Present the findings in chat first. Do not replace or preface them with a question.
-- Send the findings to the Plannotator Inbox as a status update when the `plannotator_inbox` tool is available: the findings themselves with their citations, not a pointer to chat, and any closing offer or question as a `:::question` block in the same message (see `asking-questions`). When the Inbox is set up for code review only (`plannotator inbox --review`, with the Inbox's note saying so) or turned off for this session (`/plannotator-inbox off`), keep the findings and any question in chat instead.
+- Send the findings to the Plannotator Inbox as a status update when the `plannotator_inbox` tool is available: the short report from `groundwork-presenting` with the public link and the built page attached, not a pointer to chat, and any closing offer or question as a `:::question` block in the same message (see `asking-questions`). Working for an Upkeep coordinator, report the link and summary to it instead; it owns the Inbox thread. When the Inbox is set up for code review only (`plannotator inbox --review`, with the Inbox's note saying so) or turned off for this session (`/plannotator-inbox off`), keep the findings and any question in chat instead.
 - If a material unknown remains, stop before implementation. For a bounded choice, ask it through `asking-questions`; recommend the client's planning workflow for broader sequencing, and recommend the `interview` skill for question-led stress-testing.
