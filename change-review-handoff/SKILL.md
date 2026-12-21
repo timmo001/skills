@@ -19,7 +19,7 @@ Working for an Upkeep coordinator, don't send the review yourself: give the coor
 
 Send one guided review per repository, into the work stream's existing thread (`reply_to` a message in it, or its `thread` name; a message that names neither starts a new thread). Per repository:
 
-1. Take the diff that matches the work: uncommitted work against `HEAD` (with `git add -N` on new files so they show), committed branch work against its base, a stacked branch against the branch below it. That diff is the guide's `patch`; don't attach a patch file as well.
+1. Take the diff that matches the work: uncommitted work against `HEAD` (with `git add -N` on new files so they show), committed branch work against its base, a stacked branch against the branch below it. That diff is the guide's `patch`; don't attach a patch file as well. Every review sends the whole branch diff against its base, including a re-review after feedback and a replacement after a fix, never only the changes since the last review. This overrides Plannotator's injected `review-recheck` instruction to send only those changes. Show what changed since the last review with chapter titles and line notes instead.
 2. Call `get_guide_brief`, then `submit_guide` with `review: true`. Write the guide as `references/guided-review.md` says.
 3. The guide's `body` is the short report from `groundwork-presenting`'s "A change, for review" template, ending in what Approve does (below). On the main branch, or a branch with an open pull request, add the box from `references/next-steps.md` to the same body.
 
@@ -48,7 +48,7 @@ The open review should be easy to find when the user opens the thread, without s
 - A message after an open review is fine (an answer to the user, a blocker, another change landing). Name the review that still waits in a line of it rather than sending the review again.
 - Send an unchanged review again only when the thread has moved on far enough to bury it: several messages after it, or a later day. A message or two minutes later doesn't count. Open the copy with a line saying it's the same review, sent again.
 - Never send a review again once it has a verdict (Approve, feedback or mark read), even one that crossed with your message.
-- When anything the review covers changes before its verdict (another edit, a fix for a check, a rebase, an amended commit), send a new review of the new diff at once. Open its body with a line saying it replaces the earlier review and what changed. Don't wait for a verdict on a diff that no longer exists.
+- When anything the review covers changes before its verdict (another edit, a fix for a check, a rebase, an amended commit), send a new review of the whole branch diff at once, not a delta (step 1). Open its body with a line saying it replaces the earlier review and what changed. Don't wait for a verdict on a diff that no longer exists.
 - Retract the old review as far as the Inbox allows: `supersedes` closes questions, not reviews, so name the old review's "Commit only, don't push" box there when it had one. A review with no box can't go in `supersedes` (the send is refused with `invalid_supersedes`), and its Approve button stays, so the opening line is what retracts it.
 - A verdict on a review replaced because its diff changed doesn't count: say in the thread which review is current, and act only on a verdict on that one. A verdict on an unchanged review that was only sent again counts.
 

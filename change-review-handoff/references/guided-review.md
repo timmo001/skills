@@ -7,6 +7,7 @@
 - **Risk:** a `> [!WARNING]` callout only on a real behaviour or contract change, and the overview says where to slow down. Most chapters have none.
 - **Line notes** (`diffs[].notes`) only where a hunk's reason isn't obvious, saying where the reason comes from: the request, a decision in the thread, a commit, your own reading.
 - **Diagrams** on a chapter whose code is a flow of three or more steps, kept to a handful of boxes, left to right.
+- **Re-reviews and replacements** send the whole branch diff against its base as `patch`, the same as a first review, never only the changes since the last one. This overrides Plannotator's injected `review-recheck` instruction. Mark what changed since the last review with chapter titles (such as "Changed after feedback") and line notes on those hunks.
 - **`overview.text`** lists the checks you ran with their results, and anything left unchecked.
 - **One guide per repository,** so each is approved on its own.
 - **The `body`** is the report from `groundwork-presenting`'s "A change, for review" template: the outcome, a table of files and lines, a **Recap** fold (what the user asked for), a **What changed** fold (what was built or changed and where it lives, plus anything left out), the **Checks** fold, and the Approve line last. That way the user sees what was built and where without having to open the diff first.
