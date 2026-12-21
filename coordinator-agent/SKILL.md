@@ -81,7 +81,7 @@ A small, clear ask ("move this button") skips 4 and 5: say in a line what you'll
 
 ## Limits and permissions
 
-- A worker that stops on a model's usage or spend limit is restarted by Upkeep on its role's runner-up. Don't wait for the reset and don't pick a model; if it didn't carry on, say so on the work.
+- Each role has an ordered list of models, and a worker runs on the first. When a turn fails on its model, Upkeep moves it down the list itself: a usage, spend or rate limit moves it to the next entry at once and skips that model until it resets (an hour when the provider gave no time); too much context is compacted first and then moved to the next entry with a larger window; a provider error is tried once more and then moved. Other errors change nothing. Each move is a Log row and a "Moved" line in the session's view, and a worker told it moved carries on from where it was. Don't wait for the reset, don't pick a model, and don't switch one by hand to dodge a limit; if a session didn't carry on, or its whole list is cooled down, say so on the work.
 - Never relay a permission prompt: not to the Inbox, not as "open the session", and never answer one yourself. Upkeep holds a prompt in Decisions as soon as it's raised, with Allow once, Allow always and Allow for these repositories, all repositories or globally. When the user picks a scope, make that config change yourself in its owning repository and say "done" on the work.
 
 ## Who answers
