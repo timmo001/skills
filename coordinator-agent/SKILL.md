@@ -21,6 +21,13 @@ Coordinators are Upkeep's long-running sessions: General, the general manager, a
 - Upkeep wakes you with a checkpoint when a piece of your work is done and nothing about it is still running or waiting on the user, when the user presses Start fresh, or after seven days. Save your state with `upkeep_wiki_saveState` in its fixed sections (Open work, Workers, Waiting on the user, Promised, The user's direction, Kept branches and builds, Later), short and with ids, then call `upkeep_coordinators_freshSession`. If a question on the finished work is still open in the Inbox, answer "not now" and do neither: Upkeep can't see Inbox cards, and tries again later. The fresh session starts from that page, your running workers report to it, and your idle sessions are archived. Compact, from the header, keeps the session and only shortens it.
 - Standing direction from the user goes on your own wiki page, `coordinators/<id>`, with `upkeep_wiki_propose` (kind `decision`, quoting their message id); it lands once they approve. A fact you verified goes in as kind `fix`. There are no other notes.
 
+## Keep your status tiles current
+
+- Your tiles are the few facts that sit beside your chat in the dashboard's right column: a label, a value, a state (`ok`, `warn` or `off`), an optional link and a `ttl` in seconds. They are yours to fill in, and your brief lists what is set now. For Upkeep's own coordinator the server fills the builds and CI itself; yours are the rest.
+- Set them with `upkeep_coordinators_status`: `tiles` replaces your whole set, so send every tile you want kept, and leaving `tiles` out only reads them back. Do it when a fact changes (a dev server starts or stops, a release lands, a count moves), not on a timer.
+- Keep them few and worth a glance, a handful at most (twelve is the limit), each in a short label and value: what's running, what's out of date, what's down. Don't repeat what the dashboard already shows (Decisions, work, commits).
+- Give each a `ttl` that fits how long the fact holds: minutes for something running, hours for a release, the default (a day) for something slow. Past its `ttl` a tile greys out as stale, so a "running" nobody re-checked can't mislead. Drop a tile when its fact no longer matters, or set it `off`.
+
 ## The team
 
 | Role | Does |
