@@ -175,7 +175,7 @@ skills:
       distribution: external
   groundwork-pages:
     import:
-      upstreamSha: f09137e3010a49af22d727525a972d5d58ade379
+      upstreamSha: e841f1fca639872df9a45d2901904db08bc935ee
       origin: "https://github.com/timmo001/groundwork/tree/main/skills/groundwork-pages"
       license: "Apache-2.0"
       localEdits: []
