@@ -1,6 +1,6 @@
 /**
  * Builds a Groundwork findings page from a findings.md in the shape
- * research/references/findings-format.md describes.
+ * research/references/publish.md describes.
  *
  * Run it from a scratch folder, away from any node_modules, so Bun fetches
  * @timmo001/groundwork-pages itself:
@@ -261,28 +261,54 @@ const slug = (text: string) =>
 
 const rawInline = (text: string) => raw(inline(text));
 
-const tagCell = (tag: string) => {
-  const name = plain(tag);
+const tagCell = (cell: string) => {
+  const tags = plain(cell)
+    .split(",")
+    .map((tag) => tag.trim())
+    .filter((tag) => tag !== "");
 
-  return { value: name, chips: [{ text: name, tone: toneOf(name) }] };
+  return { value: tags.join(", "), chips: tags.map((tag) => ({ text: tag, tone: toneOf(tag) })) };
+};
+
+// A cell takes one link, so only a cell that is a single link keeps it
+const textCell = (cell: string) => {
+  const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(cell.trim());
+
+  if (link !== null) return { text: plain(link[1] ?? ""), href: link[2] };
+
+  if (/\]\([^)]*\)/.test(cell)) {
+    console.warn(`Table cell "${plain(cell).slice(0, 40)}" mixes text and links: the links are dropped. Move them into a list.`);
+  }
+
+  return plain(cell);
 };
 
 const renderTable = (block: Extract<Block, { type: "table" }>, label: string) => {
   const tagColumn = block.header.findIndex((cell) => /^tags?$/i.test(plain(cell)));
 
+  const length = (index: number) =>
+    Math.max(0, ...block.rows.map((row) => plain(row[index] ?? "").length));
+
+  // Only the longest column takes the spare width; the table sizes the rest
+  const wideColumn = block.header.reduce(
+    (best, _cell, index) =>
+      index !== tagColumn && (best === -1 || length(index) > length(best)) ? index : best,
+    -1,
+  );
+
   return table({
     label,
     search: "never",
     columns: block.header.map((cell, index) =>
-      index === tagColumn
-        ? { id: `c${index}`, header: plain(cell) }
-        : { id: `c${index}`, header: plain(cell), wide: true },
+      index === wideColumn
+        ? { id: `c${index}`, header: plain(cell), wide: true }
+        : { id: `c${index}`, header: plain(cell) },
     ),
     rows: block.rows.map((row) =>
       Object.fromEntries(
         block.header.map((_cell, index) => [
           `c${index}`,
-          index === tagColumn ? tagCell(row[index] ?? "") : plain(row[index] ?? ""),
+          index === tagColumn ? tagCell(row[index] ?? "") : textCell(row[index] ?? ""),
         ]),
       ),
     ),
@@ -353,25 +379,29 @@ const gapContent = (part: Part): Content =>
   });
 
 const sourceContent = (part: Part): Content => {
+  const loose: Block[] = [];
   const groups: Part[] = [];
 
   for (const block of part.blocks) {
     if (block.type === "h") groups.push({ title: block.text, blocks: [] });
-    else groups.at(-1)?.blocks.push(block);
+    else (groups.at(-1)?.blocks ?? loose).push(block);
   }
 
-  return groups.map((group) => {
-    const match = /^(.*?)\s+\(`([^`]+)`\)$/.exec(group.title);
-    const tag = match?.[2];
+  return [
+    loose.map((block) => renderBlock(block, part.title)),
+    groups.map((group) => {
+      const match = /^(.*?)\s+\(`([^`]+)`\)$/.exec(group.title);
+      const tag = match?.[2];
 
-    return expansion(
-      {
-        heading: match?.[1] ?? group.title,
-        aside: tag === undefined ? undefined : raw(tagChip(tag)),
-      },
-      group.blocks.map((block) => renderBlock(block, group.title)),
-    );
-  });
+      return expansion(
+        {
+          heading: match?.[1] ?? group.title,
+          aside: tag === undefined ? undefined : raw(tagChip(tag)),
+        },
+        group.blocks.map((block) => renderBlock(block, group.title)),
+      );
+    }),
+  ];
 };
 
 const sectionContent = (part: Part): Content => {
@@ -385,16 +415,17 @@ const sectionContent = (part: Part): Content => {
   return section({ id: slug(part.title), title: part.title }, [content, backTo("#summary")]);
 };
 
+// The first paragraph is the page description, which the header shows
 const firstParagraph = intro.find((b) => b.type === "p");
 
 const markup = page({
   kind: "findings",
   title: pageTitle,
-  description: firstParagraph?.type === "p" ? plain(firstParagraph.text).slice(0, 200) : pageTitle,
+  description: firstParagraph?.type === "p" ? plain(firstParagraph.text) : pageTitle,
   assets: await assets(),
   meta: [chip(new Date().toISOString().slice(0, 10))],
   body: [
-    intro.map((block) => renderBlock(block, pageTitle)),
+    intro.flatMap((block) => (block === firstParagraph ? [] : [renderBlock(block, pageTitle)])),
     alert({ tone: "info", heading: "Summary", id: "summary" }, raw(listHtml(summaryBlock.items))),
     list(body.map((part) => pointsTo(`#${slug(part.title)}`, part.title))),
     body.map(sectionContent),
