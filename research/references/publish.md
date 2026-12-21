@@ -1,10 +1,18 @@
 # Publishing research findings
 
-How `research` ends: write the findings in a fixed shape, scrub them, build the page, upload a public copy, hand back the link. Do the steps in order and publish nothing before the scrub is clean. Without Bun, `groundwork-pages` or the `files` tools, write and scrub the findings, give them in chat, and say that no link was made.
+How `research` ends: write the findings in a fixed shape, scrub them, make the link preview image, upload it, build the page pointing at it, upload the page, hand back the link. Do the steps in order and publish nothing before the scrub is clean. Without Bun, `groundwork-pages` (0.90.0 or later) or the `files` tools, write and scrub the findings, give them in chat, and say that no link was made.
+
+`groundwork-pages` runs through `bunx @timmo001/groundwork-pages@0.90.0` (written `groundwork-pages` below), and `preview` also needs Chromium (`CHROMIUM_PATH`, or `bunx playwright-core install chromium`). Neither needs a display.
 
 ## 1. Write `findings.md`
 
-Work in a scratch folder. Every point carries a source link and a tag, so a reader can see how much weight it bears.
+Work in a scratch folder. Start it from the template, then replace every line:
+
+```sh
+groundwork-pages new findings <folder>
+```
+
+Every point carries a source link and a tag, so a reader can see how much weight it bears. The finished file has this shape:
 
 ```markdown
 # Findings: <topic>
@@ -85,20 +93,39 @@ Do this for each result, and for any `owner/repo` named in text rather than a li
 
 Edit `findings.md` and run the greps again until nothing is left to explain.
 
-## 3. Build the page
+## 3. Make the link preview
 
-Interim, until `groundwork-pages` ships its own findings template: copy [scripts/findings-page.ts](../scripts/findings-page.ts) into the scratch folder, away from any `node_modules`, and run it with Bun, which fetches `@timmo001/groundwork-pages` itself:
+The page will be pasted as a link, so it needs a preview card (Open Graph and Twitter tags with a title, description and image). The page's address and its image address are only known once uploaded, so the order is: build once, draw the image, upload the image, rebuild the page pointing at it, upload the page.
 
 ```sh
-bun run findings-page.ts findings.md findings.html
-bunx @timmo001/groundwork-pages check findings.html
+groundwork-pages findings findings.md -o findings.html
+groundwork-pages check findings.html
+groundwork-pages preview findings.html -o findings-<topic>.png
 ```
 
-`check` must pass. The first paragraph under the title becomes the page description, shown in the header, and is not repeated in the body. A table cell that is a single link keeps it; a cell that mixes text and links loses the links (the table block takes one link per cell), so put such links in a list instead. `groundwork-pages` (the skill) has the page kinds, blocks and how to attach a page to an Inbox message.
+`check` must pass. The first paragraph under the title becomes the page description and is not repeated in the body. A table cell that is a single link keeps it; a cell that mixes text and links loses the links, so put such links in a list instead. `preview` draws a 1200x630 card from the page.
 
-## 4. Upload and hand back
+Upload paths are relative to the session's folder, so copy the files there first if they are elsewhere. Upload the image into `public/` with the `files` skill, named `findings-<topic>.png`. It gets a random suffix, so the address it returns is the only one that works.
 
-Upload the built page into `public/` with the `files` skill. Name it for the topic (`findings-<topic>.html`): the upload adds a random suffix, so the address can't be guessed, and returns it. The upload path is relative to the session's folder, so copy the page there first if it is elsewhere.
+## 4. Build the final page and upload
+
+Rebuild the page with the image's address. Leave `--url` off: the upload adds a random suffix, so the page's own address isn't known beforehand, and the preview works without it.
+
+```sh
+groundwork-pages findings findings.md -o findings-<topic>.html \
+  --image https://files.timmo.dev/public/findings-<topic>-<suffix>.png \
+  --image-alt "<what the card shows>"
+groundwork-pages check findings-<topic>.html
+```
+
+Upload `findings-<topic>.html` into `public/` with the `files` skill. Then confirm the preview: fetch the published page and read its `og:title`, `og:description`, `og:image` and `twitter:card` tags, and open the image address.
+
+```sh
+curl -s <page-url> | tr '\n' ' ' | grep -oE '<meta[^>]*(og|twitter):[^>]*>'
+curl -s -o /dev/null -w '%{http_code} %{content_type}\n' <image-url>
+```
+
+`twitter:card` should be `summary_large_image`. Fix and upload again if a tag is missing or the image doesn't load.
 
 Hand back:
 
