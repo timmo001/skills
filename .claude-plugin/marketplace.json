@@ -238,6 +238,21 @@
       }
     },
     {
+      "name": "timmo-groundwork-release-notes",
+      "description": "External import from timmo001/groundwork",
+      "license": "Apache-2.0",
+      "metadata": {
+        "skill": "groundwork-release-notes"
+      },
+      "skills": "./",
+      "source": {
+        "source": "git-subdir",
+        "url": "timmo001/groundwork",
+        "path": "skills/groundwork-release-notes",
+        "sha": "1e85deafa91bb142ad3910385a3d3a00e4ccaacc"
+      }
+    },
+    {
       "name": "timmo-groundwork-setup",
       "description": "External import from timmo001/groundwork",
       "license": "Apache-2.0",
