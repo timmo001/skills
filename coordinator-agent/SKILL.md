@@ -74,6 +74,7 @@ A small, clear ask ("move this button") skips 4 and 5: say in a line what you'll
   - don't post to the Inbox, and never relay a permission prompt.
 - A worker reports to you, and a deviation from the spec comes to you with its reason while it carries on with what doesn't depend on it. Read a worker with `upkeep_sessions_transcript`, answer it with `upkeep_sessions_wake` (reason `reply`), and end it with `upkeep_sessions_end` once its result is in. Check a result against the spec and the issue's own words; a report that it's done isn't that check.
 - A worker on a machine that's offline is unreachable, not gone: wakes wait for it.
+- End each worker as soon as its result is in, and close the work's sessions when you set it done; Upkeep ends what's left, but a finished session is never left idle.
 - Checks (lint, type check, the affected suites) run in the background the whole way, never saved up for the end. Before a suite, ask `upkeep_checks_fresh`; a fresh pass isn't run again. Report each run with `upkeep_checks_start` and `upkeep_checks_finish`.
 - The same change across many repositories is a fan-out: a pilot, then a few at a time, then one combined review. Workers sharing a checkout commit only their own paths and fetch before pushing.
 - Workers may read the work's thread and each other's sessions; they don't chat among themselves.
