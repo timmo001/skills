@@ -45,22 +45,33 @@ One or two sentences on what was researched and when. A legend of the tags used 
 
 Run this on `findings.md` before building: the page is built from it and nothing else, so a clean file gives a clean page.
 
-Public information is fine. Nothing personal or identifiable goes out. Remove or reword:
+Public information is fine. Nothing personal or identifiable goes out, and the page is not a record of the conversation that led to it: it states findings drawn from public, real-world evidence and cites each one. Never write "the user said X, so do Y". Never present the requester's private opinions, preferences, stances or plans as public positions: a chat remark that they want fewer pull requests is not the position they hold in public. When a conclusion rests on something they said privately, leave it out, or ask them before it goes public (below).
 
-- Private repository, workspace and skill names, and how the user's own setup is arranged. Name only what a public link can reach.
-- Self-hosted addresses, hostnames, ports, IPs and tokens.
-- Local paths, such as home directories, scratch folders and `file://` links.
-- Personal names from non-public sources, such as Discord, Slack or private chats: attribute by role ("a frontend maintainer") and keep only what the source's audience would expect to be repeated. GitHub handles on public pull requests and issues are fine.
-- Words addressed to the requester ("your direction", "the user's workspace") and gaps that only exist because of their access, such as a missing token scope: say the check was not done instead.
+For anything you find in `findings.md`, in this order:
 
-Run these on `findings.md`, and read every hit. Each is a flag to review, not proof of a leak:
+1. It is on the list below: scrub it. Remove it, or reword it so it reads like the placeholder.
+2. It is a fact from a public source that the page cites: keep it.
+3. Otherwise, and you can't tell whether it should go out (a name, an internal project, a plan, an opinion, a number from a private source): ask the requester before publishing. Quote the exact line that would go out and say what makes you unsure. Ask in the Inbox; an Upkeep worker asks its coordinator. Do not upload while the question is unanswered. Leaving the line out instead is always allowed.
+
+| Kind | What it looks like | What to do |
+| --- | --- | --- |
+| Private repositories, workspaces, skills | `<private-repo>`, `<workspace>/skills/<name>` | Name only what a public link reaches |
+| Self-hosted addresses, hosts, ports | `<private-host>.ts.net`, `192.168.x.x`, `<host>:<port>` | Drop them, or say "a self-hosted instance" |
+| Tokens and keys | `ghp_...`, `Bearer ...` | Remove them |
+| Local paths | `~/repos/<name>`, `/home/<user>/...`, `file:///...` | Remove them, and cite the public URL |
+| People named in non-public places | `<first-name>` in a private chat, a Discord handle | Attribute by role ("a frontend maintainer"). GitHub handles on public pull requests and issues are fine |
+| The requester, addressed or quoted | "you asked for...", "your direction", "the user's workspace" | State the finding, not the request |
+| The requester's private opinions, stances or plans | "you want fewer PRs" | Leave out, or ask |
+| Gaps that exist only because of their access | "the token lacked `read:project`" | Say the check was not done |
+
+The greps below find the mechanical kinds. Run them on `findings.md`, and read every hit. Each is a flag to review, not proof of a leak, and a hit the list doesn't cover follows the rule above:
 
 ```sh
 grep -nE '/home/|/Users/|/tmp/|~/|file://|\.cache/|\.config/' findings.md
 grep -nEi 'localhost|127\.0\.0\.1|\.local\b|\.lan\b|\.internal\b|\.ts\.net|\.home\.arpa|\b(10\.[0-9]+\.[0-9]+\.[0-9]+|192\.168\.[0-9]+\.[0-9]+|172\.(1[6-9]|2[0-9]|3[01])\.[0-9]+\.[0-9]+|100\.(6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7])\.[0-9]+\.[0-9]+)\b|:[0-9]{4,5}\b' findings.md
 grep -nEi 'ghp_|gho_|ghs_|github_pat_|glpat-|npm_|AIza|xapp-|sk-[a-z0-9]|xox[abpr]-|AKIA[0-9A-Z]|bearer |api[_-]?key|secret|token|password|BEGIN [A-Z ]*PRIVATE' findings.md
 grep -nEi '[[:alnum:]._+-]+@[[:alnum:].-]+\.[a-z]{2,}' findings.md
-grep -nEi 'discord|slack|telegram|whatsapp|matrix|signal|\bdm\b|direct message|private|internal|workspace|\b(my|your|the user)\b' findings.md
+grep -nEi 'discord|slack|telegram|whatsapp|matrix|signal|\bdm\b|direct message|private|internal|workspace|\b(my|your|you|the user)\b|asked for|wanted|prefer' findings.md
 ```
 
 Then check that every repository the page names is public, by opening it without signing in. A private repository answers 404:
