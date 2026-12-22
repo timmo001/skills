@@ -22,7 +22,8 @@ Propose changes with Upkeep's `upkeep_wiki_propose` tool, or `upkeep wiki propos
 Each proposal has:
 
 - `path`: the page, such as `repos/owner/name` for a fact about a repository's own code, `sources/<slug>` for an outside source, or a topic page under either.
-- `kind`: `fix` for a fact the page has wrong, missing or out of date, which lands; `decision` for a choice made, which is held for the user, as is any change to a decision of theirs; `new-page` for a page that doesn't exist yet, which starts with front matter between `---` lines.
+- `kind`: `fix` for a fact the page has wrong, missing or out of date; `decision` for a choice made, the user's or an agent's; `new-page` for a page that doesn't exist yet, which starts with front matter between `---` lines. Each lands by itself, unless Whose decision it is says it waits.
+- `said` (Upkeep newer than 0.93): `{ quote, where }`, the user's own words or pick behind the change, and the Inbox message or question id, or the chat and its date, where they said it. Pass it whenever the change writes down or changes something they decided, or edits an `automations/` page because they asked for it.
 - `text`: the entry as it should read now, replacing what's there, not a diff. State what it says or what changed and why it matters to the repositories it touches, and cite where you learned it with links.
 - `heading`: the `###` entry `text` replaces, or adds when the page lacks it; `text` leaves the heading line out. A `decision` needs one, and so does a `fix` unless `text` is the whole page below its title, sent with no `heading` or `section`.
 - `section` (optional): the `##` section a new entry goes at the end of, such as `Decisions` or `Quirks`. It never stands in for `heading`.
@@ -35,7 +36,19 @@ Propose something lasting that the next agent would otherwise research again: wh
 
 Leave out what the page already says, anything only about the current run, and private values such as tokens or private repository details. The wiki holds facts and decisions, never how agents should work: that belongs in skills and `AGENTS.md`.
 
-A proposal is refused with `ProposalInvalid` and the reasons when its text is too short to say anything, a `decision` has no `heading`, a `fix` has a `section` but no `heading`, a new page has no front matter or a missing or wrong `indexLine`, or it makes the page fail the vault's markdown lint. Fix what it names and propose again.
+## Whose decision it is
+
+A decision's `Kind:` line says whose it is, and Upkeep adds it to a `decision` that has none: `Kind: design decision, set by the user` with `said`, `Kind: design decision, proposed by an agent` without. What the user says or picks lands straight away, and the Daily summary lists it.
+
+- Never put your own choice, or your reading of what they'd want, in `said`. Quote them, and leave it out when they didn't say it.
+- Without `said`, a change waits for the user when it would overturn, remove or unmark a decision of theirs, or edits a page under `automations/`. Don't work around that: ask them, or leave it to wait.
+- When you rewrite one of their decisions, keep its `Kind:` line, whether or not you have `said`.
+- An entry that has a `Kind:` line keeps it, even with `said`. When the user takes up a choice an agent made, change that line to `Kind: design decision, set by the user` yourself.
+- Check that the proposal you get back carries `said`. A session loaded before Upkeep had the field drops it silently, and the change then lands as an agent's, waits or is refused.
+
+## When a proposal is refused
+
+A proposal is refused with `ProposalInvalid` and the reasons when its text is too short to say anything, a `decision` has no `heading`, it marks a decision as the user's that wasn't already theirs with no `said`, a `fix` has a `section` but no `heading`, a new page has no front matter or a missing or wrong `indexLine`, or it makes the page fail the vault's markdown lint. Fix what it names and propose again.
 
 ## When a page is out of date as a whole
 
