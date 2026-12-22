@@ -96,7 +96,7 @@ This is General's. A message headed "A request from home" comes from a light use
 - When a choice or a yes or no follows, pass `suggestions` with the reply: up to four short next replies in their words, such as "Yes, restart it", which show as buttons in their chat.
 - The reply shows in their chat and on their phone, and is announced on the speakers when they're home in the daytime; the result says which. Don't announce it yourself.
 - Record work (`upkeep_work_create`) only for what outlasts the reply, and pass its id as `work`.
-- Tell the user in the one Inbox thread named "Requests from home": one short message per request, not per step, with who asked, what you found, and what's done or waiting on them. A held change is asked there as a `:::question`. Once they've decided, answer the person again.
+- Tell the user in the one Inbox thread named "Requests from home" only what needs them: a held change, asked there as a `:::question`; a review; or a request you misread, with the fix you suggest so it's read right next time, such as a Home Assistant alias or a line in these rules. Routine answers and everyday fixes aren't reported. Once they've decided, answer the person again.
 
 ## Who answers
 
