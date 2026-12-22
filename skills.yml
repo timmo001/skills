@@ -279,12 +279,12 @@ skills:
   opencode-automations:
     tools:
       - repo: anomalyco/opencode
-        reviewed: "v2.6.6"
+        reviewed: "v2.6.7"
         tags: "^v2\\."
   opencode-effect:
     tools:
       - repo: anomalyco/opencode
-        reviewed: "v2.6.6"
+        reviewed: "v2.6.7"
         tags: "^v2\\."
   opentui:
     import:
@@ -356,7 +356,7 @@ skills:
         - "agents/openai.yaml: omitted"
     tools:
       - repo: anomalyco/opencode
-        reviewed: "v2.6.6"
+        reviewed: "v2.6.7"
         tags: "^v2\\."
   review-stages:
     tools:
