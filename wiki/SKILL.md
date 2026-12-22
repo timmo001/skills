@@ -25,6 +25,7 @@ Each proposal has:
 - `kind`: `fix` for a fact the page has wrong, missing or out of date, which lands; `decision` for a choice made, which is held for the user, as is any change to a decision of theirs; `new-page` for a page that doesn't exist yet, which starts with front matter between `---` lines.
 - `text`: the entry as it should read now, replacing what's there, not a diff. State what it says or what changed and why it matters to the repositories it touches, and cite where you learned it with links.
 - `heading` and `section` (optional): the `###` entry it replaces, and the `##` section a new entry goes at the end of, such as `Decisions` or `Quirks`.
+- `indexLine` (new pages only, Upkeep 0.91 or later): the page's line in `index.md`, one list item naming it first, such as `- [[sources/hex]]: what it covers.`. Landing adds it, so don't propose `index.md`. It's required when the wiki's check wants the page listed there.
 - `why`: what prompted the change, in a line.
 - `by`: your coordinator from your brief as `coordinator`, and your `session` when you have its id.
 - `key` (optional): repeating a key returns the proposal already made, so a retry never files twice.
@@ -33,7 +34,7 @@ Propose something lasting that the next agent would otherwise research again: wh
 
 Leave out what the page already says, anything only about the current run, and private values such as tokens or private repository details. The wiki holds facts and decisions, never how agents should work: that belongs in skills and `AGENTS.md`.
 
-A proposal is refused with `ProposalInvalid` and the reasons when its text is too short to say anything, a new page has no front matter, or it makes the page fail the vault's markdown lint. Fix what it names and propose again.
+A proposal is refused with `ProposalInvalid` and the reasons when its text is too short to say anything, a new page has no front matter or a missing or wrong `indexLine`, or it makes the page fail the vault's markdown lint. Fix what it names and propose again.
 
 ## When a page is out of date as a whole
 

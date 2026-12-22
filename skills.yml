@@ -35,7 +35,7 @@ skills:
   asking-questions:
     tools:
       - repo: backnotprop/plannotator
-        reviewed: "v0.29.49"
+        reviewed: "v0.29.51"
   bro:
     import:
       upstreamSha: cbd1929589267453029859a43d2ecf411c865b54
@@ -49,11 +49,11 @@ skills:
   browser-access:
     tools:
       - repo: backnotprop/plannotator
-        reviewed: "v0.29.49"
+        reviewed: "v0.29.51"
   change-review-handoff:
     tools:
       - repo: backnotprop/plannotator
-        reviewed: "v0.29.49"
+        reviewed: "v0.29.51"
   cloudflare:
     import:
       upstreamSha: 632f781b4a1f889050af7dbf70e83375135ba1ad
@@ -257,7 +257,7 @@ skills:
   inbox-reporting:
     tools:
       - repo: backnotprop/plannotator
-        reviewed: "v0.29.49"
+        reviewed: "v0.29.51"
   install-timmo-oxlint-rules:
     import:
       upstreamSha: 3957285b12d63766f1f4f67ba83ad6c28c6df368
@@ -268,7 +268,7 @@ skills:
   interview:
     tools:
       - repo: backnotprop/plannotator
-        reviewed: "v0.29.49"
+        reviewed: "v0.29.51"
   notes-cli:
     import:
       upstreamSha: d35837ac3171f59c0e3dd960df483950b562d1a1
@@ -279,12 +279,12 @@ skills:
   opencode-automations:
     tools:
       - repo: anomalyco/opencode
-        reviewed: "v2.6.7"
+        reviewed: "v2.6.6"
         tags: "^v2\\."
   opencode-effect:
     tools:
       - repo: anomalyco/opencode
-        reviewed: "v2.6.7"
+        reviewed: "v2.6.6"
         tags: "^v2\\."
   opentui:
     import:
@@ -296,11 +296,11 @@ skills:
   pitchfork-dev-servers:
     tools:
       - repo: jdx/pitchfork
-        reviewed: "v2.39.0"
+        reviewed: "v2.40.0"
   plan:
     tools:
       - repo: backnotprop/plannotator
-        reviewed: "v0.29.49"
+        reviewed: "v0.29.51"
   plannotator:
     import:
       upstreamSha: e90e8c58c7adabe76894754662b65b05841cf2fc
@@ -334,11 +334,11 @@ skills:
   remote-change-diff:
     tools:
       - repo: backnotprop/plannotator
-        reviewed: "v0.29.49"
+        reviewed: "v0.29.51"
   research:
     tools:
       - repo: backnotprop/plannotator
-        reviewed: "v0.29.49"
+        reviewed: "v0.29.51"
   retro:
     import:
       upstreamSha: b6bfc4e8dc8520259ea3f8a396e37a36bc85deb6
@@ -356,12 +356,12 @@ skills:
         - "agents/openai.yaml: omitted"
     tools:
       - repo: anomalyco/opencode
-        reviewed: "v2.6.7"
+        reviewed: "v2.6.6"
         tags: "^v2\\."
   review-stages:
     tools:
       - repo: backnotprop/plannotator
-        reviewed: "v0.29.49"
+        reviewed: "v0.29.51"
   session-coordination:
     tools:
       - repo: herdrdev/herdr-app
@@ -413,7 +413,7 @@ skills:
   testing:
     tools:
       - repo: backnotprop/plannotator
-        reviewed: "v0.29.49"
+        reviewed: "v0.29.51"
   to-questionnaire:
     import:
       upstreamSha: 321658273cb1d20b76026717d027d505790106d4
@@ -440,7 +440,7 @@ skills:
   wiki:
     tools:
       - repo: timmo001/upkeep
-        reviewed: "0.90.0"
+        reviewed: "0.92.0"
   workers-best-practices:
     import:
       upstreamSha: d1b6ab277bdf0f94aceec27d697b67a1df4a2e4d
