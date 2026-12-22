@@ -36,7 +36,7 @@ git -C <dir> commit -q -m "Before: <target>" -- <path>
 ```
 
 - Read it with the same command you will use for the "after" read, in a stable text form: the tool's YAML or JSON output, `ssh host cat <path>`, `systemctl cat <unit>`, `crontab -l`, a `SELECT` with an `ORDER BY`. Write Home Assistant automations and scripts as YAML, the form the user edits them in. Reconstructing the config afterwards from earlier output is error-prone.
-- Record state that isn't a file as sorted `key: value` lines in one text file per kind, for example `home-assistant/entity-registry.txt` with `sensor.x_cpu_percent: disabled by integration`, or `wled/tx-power.txt` with `office (192.168.1.92): 8.5 dBm`. Capture only the items you are about to touch.
+- Record state that isn't a file as sorted `key: value` lines in one text file per kind, for example `home-assistant/entity-registry.txt` with `sensor.x_cpu_percent: disabled by integration`, or `wled/tx-power.txt` with `lamp (192.0.2.10): 8.5 dBm`. Capture only the items you are about to touch.
 - Something you are about to create has no "before". Something you are about to delete still needs one.
 - Redact secrets (tokens, passwords, keys, private addresses where the user would mind) as you write them, with a fixed placeholder such as `<redacted>` so both sides still match.
 
