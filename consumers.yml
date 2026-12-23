@@ -167,6 +167,7 @@ repositories:
       - writing-style
   timmo001/context:
     skills:
+      - blood
       - changeset-scope
       - code-review
       - docs-kit
