@@ -38,7 +38,7 @@ skills:
         reviewed: "v0.29.52"
   blood:
     import:
-      upstreamSha: 1aaccae354cb91f8256ee22b2dd00316d14f87e5
+      upstreamSha: 618dc1f74c40bbc7db639f259e6432894c762dd8
       origin: "https://github.com/anomalyco/blood/tree/dev/skills/blood"
       license: "MIT"
       localEdits: []
@@ -133,7 +133,7 @@ skills:
       distribution: external
   effect-gh:
     import:
-      upstreamSha: 2fa834163fb73d2e27a4798d4a8c4e43b69fe8e7
+      upstreamSha: 9ac169cd748386283cd3a8a25ebc2b37ee1a1640
       origin: "https://github.com/timmo001/effect-gh/tree/main/skills/effect-gh"
       license: "Apache-2.0"
       localEdits: []

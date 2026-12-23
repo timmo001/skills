@@ -54,7 +54,7 @@
         "source": "git-subdir",
         "url": "anomalyco/blood",
         "path": "skills/blood",
-        "sha": "1aaccae354cb91f8256ee22b2dd00316d14f87e5"
+        "sha": "618dc1f74c40bbc7db639f259e6432894c762dd8"
       }
     },
     {
@@ -129,7 +129,7 @@
         "source": "git-subdir",
         "url": "timmo001/effect-gh",
         "path": "skills/effect-gh",
-        "sha": "2fa834163fb73d2e27a4798d4a8c4e43b69fe8e7"
+        "sha": "9ac169cd748386283cd3a8a25ebc2b37ee1a1640"
       }
     },
     {
