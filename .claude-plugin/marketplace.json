@@ -54,7 +54,7 @@
         "source": "git-subdir",
         "url": "anomalyco/blood",
         "path": "skills/blood",
-        "sha": "643828d4b5d927e52cd0b0b3e3aefd2228ce15ef"
+        "sha": "1aaccae354cb91f8256ee22b2dd00316d14f87e5"
       }
     },
     {
@@ -189,7 +189,7 @@
         "source": "git-subdir",
         "url": "timmo001/groundwork",
         "path": "skills/groundwork-changes",
-        "sha": "b22a7ccbc9c43114db3be14d8924e3274769a1ce"
+        "sha": "3895b19af808b1b18f7cc21d1888233a1de5d0ef"
       }
     },
     {
@@ -219,7 +219,7 @@
         "source": "git-subdir",
         "url": "timmo001/groundwork",
         "path": "skills/groundwork-interfaces",
-        "sha": "5632de9ec8d4d9d62c61597c676cddfc2cfeed7a"
+        "sha": "3895b19af808b1b18f7cc21d1888233a1de5d0ef"
       }
     },
     {
@@ -339,7 +339,7 @@
         "source": "git-subdir",
         "url": "timmo001/ha-bridge",
         "path": "skills/home-assistant",
-        "sha": "25eaccd3458f8f3061d30df0908ec26d06b545d8"
+        "sha": "4791414f84548787592ebbc43a922c5e756133ec"
       }
     },
     {

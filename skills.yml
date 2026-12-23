@@ -38,7 +38,7 @@ skills:
         reviewed: "v0.29.51"
   blood:
     import:
-      upstreamSha: 643828d4b5d927e52cd0b0b3e3aefd2228ce15ef
+      upstreamSha: 1aaccae354cb91f8256ee22b2dd00316d14f87e5
       origin: "https://github.com/anomalyco/blood/tree/dev/skills/blood"
       license: "MIT"
       localEdits: []
@@ -161,7 +161,7 @@ skills:
       distribution: external
   groundwork-changes:
     import:
-      upstreamSha: b22a7ccbc9c43114db3be14d8924e3274769a1ce
+      upstreamSha: 3895b19af808b1b18f7cc21d1888233a1de5d0ef
       origin: "https://github.com/timmo001/groundwork/tree/main/skills/groundwork-changes"
       license: "Apache-2.0"
       localEdits: []
@@ -175,7 +175,7 @@ skills:
       distribution: external
   groundwork-interfaces:
     import:
-      upstreamSha: 5632de9ec8d4d9d62c61597c676cddfc2cfeed7a
+      upstreamSha: 3895b19af808b1b18f7cc21d1888233a1de5d0ef
       origin: "https://github.com/timmo001/groundwork/tree/main/skills/groundwork-interfaces"
       license: "Apache-2.0"
       localEdits: []
@@ -256,7 +256,7 @@ skills:
         tags: "^v"
   home-assistant:
     import:
-      upstreamSha: 25eaccd3458f8f3061d30df0908ec26d06b545d8
+      upstreamSha: 4791414f84548787592ebbc43a922c5e756133ec
       origin: "https://github.com/timmo001/ha-bridge/tree/main/skills/home-assistant"
       license: "Apache-2.0"
       localEdits: []
