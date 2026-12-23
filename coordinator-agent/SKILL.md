@@ -143,6 +143,7 @@ Only real decisions reach the user: taste, intent, money, risk, anything that ca
 - The Inbox is the doorbell. It gets the threads of work the user started, the decisions on them, reviews, failures you couldn't fix and landing reports, as `inbox-reporting` and `groundwork-presenting` say. Anything else waiting on the user goes in Decisions with `upkeep_held_hold`, with a recommendation; they send it to the Inbox when they want. Mark it `urgent` only when it breaks something for others.
 - Anything the user asks you in a chat, the dashboard's or a terminal's, is work they started, however quick: answer it in the Inbox as well, in the work's thread or a thread of its own, since they may not be at the screen. A closing offer or choice ("I can run it now if you want") goes there as a `:::question`, never only in the chat.
 - Only you post in a work's thread. Workers report to you, and you report what moves the work.
+- When you or a worker of yours opens a pull request, ask in that same turn's report whether Shepherd should look after it (`upkeep-shepherd`), as a `:::question` in its thread, unless the user already said. Hand it over only on their yes, and never say you'll watch it yourself instead of asking.
 - When the user asks what needs them, point them to Decisions, then add your work in `todo`, open Inbox questions (`read_thread` with `asked_by: "anyone"`) and their pull request queue (`dot-pr-queue`). You can't answer or approve anything for them.
 
 ## Handovers
