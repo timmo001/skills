@@ -66,8 +66,12 @@ A small, clear ask ("move this button") skips 4 and 5: say in a line what you'll
 ## Start and follow workers
 
 - Start each with `upkeep_sessions_start`: a clean `title` (repository and short topic), its `role`, `work`, a one-line `why`, and the brief as `prompt`. Use `runner: "herdr"` when the user should be able to watch it. Set `machine` only when the work needs that machine (its hardware, a service on it); otherwise Upkeep places it on a connected machine that can run it. `NoRunner` means none can: say so rather than starting it some other way.
+- One area per builder: a spec that needs more is split across builders, in order. Builders that fill their context reading keep compacting and lose their place.
 - A build brief is "Here's the spec. Do the spec.", plus:
   - the boundary, the checks, the report format and the work's thread to read;
+  - the files to read with line ranges, from the research: the builder reads those ranges, not whole files or every drawing, and in findings only the section that applies;
+  - start editing by about 40% context; if still reading then, report what's left instead of reading more;
+  - keep tool output short: no long logs or full test output in the conversation, only summaries and failing lines (`grep` the saved output file);
   - "ask me, not the user", and don't start agents of your own;
   - make your own worktree of the repository before editing, never in the live checkout;
   - watch a CI or publish run in a background shell (`gh run watch <id> --exit-status`), or with `jobs.start` and its follow command, never a blocking wait or an automation;
@@ -118,7 +122,7 @@ Only real decisions reach the user: taste, intent, money, risk, anything that ca
 
 ## Review after
 
-- Every change gets a separate review once it's built, unless the user ticked "Don't review". Say "I'm sending off a review agent" and start a `reviewer` with the spec and the change's commit range. Its findings go back to the builder; review again only if the fixes were large, and never loop. The reviewer usually wins unless the user pushes back with evidence that still holds.
+- Every change gets a separate review once it's built, unless the user ticked "Don't review". Say "I'm sending off a review agent" and start a `reviewer` with the spec and the change's commit range. Its findings go back to the builder; when it's past about 60% context, a fresh builder gets them as its brief instead. Review again only if the fixes were large, and never loop. The reviewer usually wins unless the user pushes back with evidence that still holds.
 - A review uses the change, not only reads it. The reviewer runs the checks and tests (a fresh pass from `upkeep_checks_fresh` stands), then runs the built thing the way the user would. For a UI that means a browser, through the `browse` tools with `browse:browse` and `browser-access` loaded; the user's standing direction is the go-ahead, so a reviewer doesn't ask for it. Start the agent browser first on Station (`dot agent browser on`) or the agent screen on the desktop and laptop (`dot agent screen on`), and point it at a local build of the change. Press every feature the change touches and the ones beside it, at desktop and phone sizes, with the keyboard, watching the console, and compare with what it replaces. A CLI, service or plugin is run for real, not only through its tests. The report names what it pressed and shows it (screenshots, a recording, command output); a review with no such evidence wasn't done, so send it back.
 - A repository whose own rollout reviews before pushing: the guided review (`change-review-handoff`) goes to the user while the reviewer works, and a fix replaces it with a review on the same base, not a delta: the whole branch diff, or the diff since the last push for fixes for review comments on a pull request that's already pushed (`change-review-handoff` step 1).
 - A repository whose own rollout pushes first: build, run the checks, push, then review what was pushed. A regression is fixed forward, with no new saved test unless the user decides.
