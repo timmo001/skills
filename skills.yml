@@ -36,6 +36,13 @@ skills:
     tools:
       - repo: backnotprop/plannotator
         reviewed: "v0.29.51"
+  blood:
+    import:
+      upstreamSha: 643828d4b5d927e52cd0b0b3e3aefd2228ce15ef
+      origin: "https://github.com/anomalyco/blood/tree/dev/skills/blood"
+      license: "MIT"
+      localEdits: []
+      distribution: external
   bro:
     import:
       upstreamSha: cbd1929589267453029859a43d2ecf411c865b54

@@ -43,6 +43,21 @@
       }
     },
     {
+      "name": "timmo-blood",
+      "description": "External import from anomalyco/blood",
+      "license": "MIT",
+      "metadata": {
+        "skill": "blood"
+      },
+      "skills": "./",
+      "source": {
+        "source": "git-subdir",
+        "url": "anomalyco/blood",
+        "path": "skills/blood",
+        "sha": "643828d4b5d927e52cd0b0b3e3aefd2228ce15ef"
+      }
+    },
+    {
       "name": "timmo-cloudflare",
       "description": "External import from cloudflare/skills",
       "license": "Apache-2.0",
