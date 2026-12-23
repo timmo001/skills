@@ -83,6 +83,10 @@ run = "bun src/generateSkillsSchema.ts --check"
 description = "Run every check in parallel"
 depends = ["lint", "lint:yaml", "typecheck", "test", "format:check", "schema:check", "validate:skills"]
 
+[tasks.check]
+description = "Run every check, the docs site's included, as Upkeep does before it pushes a dependency update"
+depends = ["validate", "docs:check"]
+
 [tasks."docs:install"]
 description = "Install docs dependencies"
 dir = "docs"
