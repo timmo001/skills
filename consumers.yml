@@ -171,8 +171,6 @@ repositories:
       - code-review
       - docs-kit
       - effect
-      - effect-gh
-      - effect-service-design
       - skill-prefixes
       - task-runners
       - testing
