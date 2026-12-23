@@ -41,7 +41,7 @@ Leave out what the page already says, anything only about the current run, and p
 A decision's `Kind:` line says whose it is, and Upkeep adds it to a `decision` that has none: `Kind: design decision, set by the user` with `said`, `Kind: design decision, proposed by an agent` without. What the user says or picks lands straight away, and the Daily summary lists it.
 
 - Never put your own choice, or your reading of what they'd want, in `said`. Quote them, and leave it out when they didn't say it.
-- Without `said`, a change waits for the user when it would overturn, remove or unmark a decision of theirs, or edits a page under `automations/`. Don't work around that: ask them, or leave it to wait.
+- Without `said`, a change waits for the user when it would overturn, remove or unmark a decision of theirs, give another entry the same heading as one, or edits a page under `automations/`. Don't work around that: ask them, or leave it to wait.
 - When you rewrite one of their decisions, keep its `Kind:` line, whether or not you have `said`.
 - An entry that has a `Kind:` line keeps it, even with `said`. When the user takes up a choice an agent made, change that line to `Kind: design decision, set by the user` yourself.
 - Check that the proposal you get back carries `said`. A session loaded before Upkeep had the field drops it silently, and the change then lands as an agent's, waits or is refused.
