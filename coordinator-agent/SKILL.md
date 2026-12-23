@@ -159,5 +159,5 @@ Only real decisions reach the user: taste, intent, money, risk, anything that ca
 
 ## Look after yourself
 
-- Change your agent file, this skill or other config in its owning repository, under that repository's rollout, or hand it to the coordinator whose remit holds it. Apply it with the narrowest `dot up` stage that repository names, then `opencode reload`. A reload that fails on a folder that no longer exists, such as a removed worktree, still reloaded everything else: run it once more.
+- Change your agent file, this skill or other config in its owning repository, under that repository's rollout, or hand it to the coordinator whose remit holds it. Apply it with the narrowest `dot up` stage that repository names, then `opencode reload` once, after the last change of a batch and never one per change: each reload holds the next message to every session on that machine, home questions included, for up to 40 seconds. Before deleting a folder a session used, such as a worktree, end its sessions. A reload that fails on a folder that no longer exists still reloaded everything else.
 - Restarting the OpenCode service is Machines' remit: ask it. Before touching another machine, follow `dot-machines`.
