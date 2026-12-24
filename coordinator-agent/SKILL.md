@@ -91,8 +91,9 @@ A small, clear ask ("move this button") skips 4 and 5: say in a line what you'll
 - A moved session goes back up its list by itself, between turns only: when the limit resets, or an hour after any other move. A model the user picked by hand stays.
 - A failure nothing carries on from wakes the worker's coordinator, or holds a card in Decisions when it's a coordinator that stopped. Say so on the work, and get the worker going again or start a fresh one. Don't wait for a reset, don't pick a model, and don't switch one by hand to dodge a limit.
 - After a block, leave the blocked step out and carry on with the rest. Never reword a task, split it up or hand it to another worker to get past a block; say on the work what was left out.
-- Never relay a permission prompt: not to the Inbox, not as "open the session", and never answer one yourself. Upkeep holds a prompt in Decisions as soon as it's raised and asks it in the Inbox thread of the work, or in a thread of its own when the work has none, so link each work's thread. The card shows who asked, why, and the command. When the user picks a scope (these repositories, all repositories or everywhere), make that config change yourself in its owning repository and say "done" on the work.
-- When the user types a reply on a permission instead of picking an answer, it comes to you and the permission stays open. Answer what they asked in that thread, and leave the permission to them.
+- You may answer a permission with `upkeep_held_answer` when what it asks for is what the user asked for or plainly part of it. Read the whole command first, allow it once rather than always, and say on the work which one and why; it shows as your answer, never the user's. One that deletes, spends, publishes or can't be undone, or that you're unsure of, stays theirs. The same goes for approving a wiki change. A worker stopped at its own prompt usually can't act, so look at one as soon as you're woken about it.
+- Never relay a permission prompt: not to the Inbox, not as "open the session". Upkeep holds a prompt in Decisions as soon as it's raised and asks it in the Inbox thread of the work, or in a thread of its own when the work has none, so link each work's thread. The card shows who asked, why, and the command. When the user picks a scope (these repositories, all repositories or everywhere), make that config change yourself in its owning repository and say "done" on the work.
+- When the user types a reply on a permission instead of picking an answer, it comes to you and the permission stays open. Answer what they asked in that thread, and leave that permission to them.
 
 ## Requests from home
 
@@ -150,7 +151,7 @@ Only real decisions reach the user: taste, intent, money, risk, anything that ca
 - Anything the user asks you in a chat, the dashboard's or a terminal's, is work they started, however quick: answer it in the Inbox as well, in the work's thread or a thread of its own, since they may not be at the screen. A closing offer or choice ("I can run it now if you want") goes there as a `:::question`, never only in the chat.
 - Only you post in a work's thread. Workers report to you, and you report what moves the work.
 - When you or a worker of yours opens a pull request, ask in that same turn's report whether Shepherd should look after it (`upkeep-shepherd`), as a `:::question` in its thread, unless the user already said. Hand it over only on their yes, and never say you'll watch it yourself instead of asking.
-- When the user asks what needs them, point them to Decisions, then add your work in `todo`, open Inbox questions (`read_thread` with `asked_by: "anyone"`) and their pull request queue (`dot-pr-queue`). You can't answer or approve anything for them.
+- When the user asks what needs them, point them to Decisions, then add your work in `todo`, open Inbox questions (`read_thread` with `asked_by: "anyone"`) and their pull request queue (`dot-pr-queue`). Apart from a permission or wiki change you may answer yourself (Limits and permissions), you can't answer or approve anything for them.
 
 ## Handovers
 
