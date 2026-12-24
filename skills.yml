@@ -38,7 +38,7 @@ skills:
         reviewed: "v0.29.53"
   blood:
     import:
-      upstreamSha: 849dfe2edc811464459173fbbc23f5754eb808b3
+      upstreamSha: 004e377a8b2eeb6675c4186cf7b521c27dd6dfdd
       origin: "https://github.com/anomalyco/blood/tree/dev/skills/blood"
       license: "MIT"
       localEdits: []
