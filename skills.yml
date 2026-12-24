@@ -38,7 +38,7 @@ skills:
         reviewed: "v0.29.52"
   blood:
     import:
-      upstreamSha: 377c245ca8bff359753b40b7e45eaef9db030cdf
+      upstreamSha: be4439084e8ab28d9f2d0bb402e79bbf25e4e6fa
       origin: "https://github.com/anomalyco/blood/tree/dev/skills/blood"
       license: "MIT"
       localEdits: []
@@ -175,7 +175,7 @@ skills:
       distribution: external
   groundwork-interfaces:
     import:
-      upstreamSha: 3895b19af808b1b18f7cc21d1888233a1de5d0ef
+      upstreamSha: d6d6540b9a46e486e4d98eb42e8bbcbe70601852
       origin: "https://github.com/timmo001/groundwork/tree/main/skills/groundwork-interfaces"
       license: "Apache-2.0"
       localEdits: []
@@ -203,14 +203,14 @@ skills:
       distribution: external
   groundwork-setup:
     import:
-      upstreamSha: a7d76137737c2f2afec04bb1964a707031a4166b
+      upstreamSha: c118008ff76904884ef97f66091cf990230a349e
       origin: "https://github.com/timmo001/groundwork/tree/main/skills/groundwork-setup"
       license: "Apache-2.0"
       localEdits: []
       distribution: external
   groundwork-themes:
     import:
-      upstreamSha: 5632de9ec8d4d9d62c61597c676cddfc2cfeed7a
+      upstreamSha: c118008ff76904884ef97f66091cf990230a349e
       origin: "https://github.com/timmo001/groundwork/tree/main/skills/groundwork-themes"
       license: "Apache-2.0"
       localEdits: []
