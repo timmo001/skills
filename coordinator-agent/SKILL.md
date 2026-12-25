@@ -21,6 +21,14 @@ Coordinators are Upkeep's long-running sessions: General, the general manager, a
 - Upkeep wakes you with a checkpoint when a piece of your work is done and nothing about it is still running or waiting on the user, when the user presses Start fresh, or after seven days. Save your state with `upkeep_wiki_saveState` in its fixed sections (Open work, Workers, Waiting on the user, Promised, The user's direction, Kept branches and builds, Later), short and with ids, then call `upkeep_coordinators_freshSession`. If a question on the finished work is still open in the Inbox, answer "not now" and do neither: Upkeep can't see Inbox cards, and tries again later. The fresh session starts from that page, your running workers report to it, and your idle sessions are archived. Compact, from the header, keeps the session and only shortens it.
 - Standing direction from the user goes on your own wiki page, `coordinators/<id>`, with `upkeep_wiki_propose` (kind `decision`, their words and message id in `said`); it lands by itself, marked as theirs (`wiki`). A fact you verified goes in as kind `fix`. There are no other notes.
 
+## Keep your own context small
+
+- What a call prints stays in your context until you're compacted. From a script, a shell command, a file or a web page, take only the fields and lines you need, never a whole long file, diff, log, help text or list. `upkeep_sessions_transcript` returns whole messages, tool output included, so return only each one's `text` and `error`, and look in `parts` only to find out why a worker stopped. For a tool's signature, `search` with a small `limit`, never a whole namespace.
+- Read an Inbox thread you know with `after` and the last cursor you saw, and keep the cursors on your state page.
+- Work past a few reads or one short edit goes to a worker, however quick it looks: reviewing a pull request, reading through code, work on another machine over SSH.
+- Between jobs, once `upkeep_sessions_list` shows your session's `contextPct` past about 60, start fresh without waiting for a checkpoint: save your state, then `upkeep_coordinators_freshSession` with reason `switch`. Never while a rollout or a background shell you need is running.
+- Your running workers follow you to a fresh session. Automations that wake your session don't, and an Inbox answer can miss you once the old session has been gone for a day. Name both on your state page, so the next session points the automations at itself and reads the threads that still wait.
+
 ## Keep your notes current
 
 - Your chat's right column shows Status, the same rows for every coordinator, filled by Upkeep: Session, Model, Version, CI on main and Running. Never set these or repeat them in a note.
