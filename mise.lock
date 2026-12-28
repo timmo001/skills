@@ -178,10 +178,10 @@ backend = "npm:markdownlint-cli2"
 specifiers = ["0.25.0"]
 
 [[tools."npm:skills"]]
-version = "1.11.0"
-aube = { path = ".mise/locks/npm-skills/1.11.0", digest = "sha256:35a252769ffbb33532ecd4c6b15bdc108b73f8b17040b8cef5b11755ae9ad211" }
+version = "1.12.2"
+aube = { path = ".mise/locks/npm-skills/1.12.2", digest = "sha256:399f49b0045f3d8a5df8c349488805654f4bbf66ba3e1c604c10a722f3c9eea8" }
 backend = "npm:skills"
-specifiers = ["1.11.0"]
+specifiers = ["1.12.2"]
 
 [[tools."pipx:yamllint"]]
 version = "1.38.0"
