@@ -96,7 +96,7 @@ Effect generates Bash, Fish, and Zsh completions directly from the command speci
 ./dist/skill-maintenance --completions zsh
 ```
 
-Renovate manages the pinned mise tools and GitHub Actions. Upkeep manages reviewed upstream skill revisions separately.
+Upkeep updates the pinned mise tools and GitHub Actions, following `renovate.json`, and manages reviewed upstream skill revisions separately.
 
 ## Maintenance
 
