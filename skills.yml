@@ -168,7 +168,7 @@ skills:
       distribution: external
   groundwork-conventions:
     import:
-      upstreamSha: 5632de9ec8d4d9d62c61597c676cddfc2cfeed7a
+      upstreamSha: b4288a8ab7d20427194c22d1bb7dcb6aaa75a3df
       origin: "https://github.com/timmo001/groundwork/tree/main/skills/groundwork-conventions"
       license: "Apache-2.0"
       localEdits: []
@@ -203,7 +203,7 @@ skills:
       distribution: external
   groundwork-setup:
     import:
-      upstreamSha: c118008ff76904884ef97f66091cf990230a349e
+      upstreamSha: b4288a8ab7d20427194c22d1bb7dcb6aaa75a3df
       origin: "https://github.com/timmo001/groundwork/tree/main/skills/groundwork-setup"
       license: "Apache-2.0"
       localEdits: []
