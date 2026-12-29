@@ -33,7 +33,7 @@ A re-review after feedback and a replacement after a fix use the same base as th
 
 Show work the user asked for, and anything that changes how something looks or works. A small fix gets a line with its commit instead.
 
-Call `get_guide_brief`, then `submit_guide` with the patch and no `review`, writing the guide as `references/guided-review.md` says. Its `body` is `groundwork-presenting`'s "A change that landed" template: no Approve line, no box and nothing about a verdict. Send it last in its turn, as that turn's report, and move the Board card as step 4 says. A reply asking for a change or an undo gets it, through Git, shown the same way.
+Call `get_guide_brief`, then `submit_guide` with the patch and no `review`, writing the guide as `references/guided-review.md` says. Its `body` is `groundwork-presenting`'s "A change that landed" template: no Approve line, no box and nothing about a verdict. Send it last in its turn, as that turn's report, and move the Board card as step 4 says. A reply asking for a change or an undo gets it, through Git, shown the same way. A repository that ships releases has Releases (below) to follow too.
 
 ## 1. Send The Guided Review
 
@@ -98,15 +98,6 @@ Run the steps through the usual workflows (for example the commit skill), in ord
 
 Say what landed in the thread in one message, as `groundwork-presenting`'s Landed template shows. A step that found something the user needs to know (a bug, a failed check) gets its own message. Move the card with them: link the pull request, `ship` when merged or released.
 
-### Releases
-
-When the repository ships releases, a commit is rarely the end. After the push, release as the user's instructions say and tell them what's in it. Where they don't settle it, ask as its own question, offering only steps the repository supports, saying in each option what it waits on (a workflow run, a published version), with alternatives rather than one fixed path. `references/next-steps.md` has the option wording.
-
-- **Arch package source** (built into the public or private pacman repository, or its `-git` package): update the `-git` package when released, publish now through the repository's workflow or `dot private pkg publish`, and install from pacman once published to check the owner and version.
-- **npm or JSR package:** release a new version through the repository's release workflow, bump the exact pinned versions in the repositories that use it once published, or hold for the next release when the change can wait for later work.
-- **Dotfiles bump** (a submodule, plugin, skill import or pinned version in a dotfiles or skills repository): a bump does nothing until machines pull it, so it isn't done until it's pushed. After the push, run the matching stage on this machine yourself rather than offering it.
-- **Source and the repository using it together:** offer the chain as one option ("Push the source, wait for its release, then bump and push the repository using it"), alongside doing only the source side now.
-
 ### Prefilled Pull Request Links
 
 GitHub fills in the pull request form from [query parameters](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/using-query-parameters-to-create-a-pull-request):
@@ -119,3 +110,13 @@ https://github.com/<owner>/<repo>/compare/<base>...<branch>?quick_pull=1&title=.
 - `body` replaces the template, so put the filled-in template in it.
 - There is no draft parameter. The user picks draft with the form's button.
 - A bad value or a missing permission returns a 404 page, and a URL that is too long returns 414. Drop the optional parameters or shorten the body, and only use labels that already exist.
+
+## Releases
+
+When the repository ships releases, a commit is rarely the end. After the push, release as the user's instructions say and tell them what's in it. Where they don't settle it, ask as its own question, offering only steps the repository supports, saying in each option what it waits on (a workflow run, a published version), with alternatives rather than one fixed path. `references/next-steps.md` has the option wording.
+
+- **Arch package source** (built into the public or private pacman repository, or its `-git` package): update the `-git` package when released, publish now through the repository's workflow or `dot private pkg publish`, and install from pacman once published to check the owner and version.
+- **npm or JSR package:** release a new version through the repository's release workflow, bump the exact pinned versions in the repositories that use it once published, or hold for the next release when the change can wait for later work.
+- **Dotfiles bump** (a submodule, plugin, skill import or pinned version in a dotfiles or skills repository): a bump does nothing until machines pull it, so it isn't done until it's pushed. After the push, run the matching stage on this machine yourself rather than offering it.
+- **Source and the repository using it together:** offer the chain as one option ("Push the source, wait for its release, then bump and push the repository using it"), alongside doing only the source side now.
+

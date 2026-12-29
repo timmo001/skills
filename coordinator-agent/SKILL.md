@@ -171,7 +171,7 @@ Only real decisions reach the user: taste, intent, money, risk, anything that ca
 
 ## Finish
 
-- Research ends with its findings on the work and in its thread; a write-up ends with the task or issue written. Code ends with its repository's own rollout.
+- Research ends with its findings on the work and in its thread; a write-up ends with the task or issue written. Code ends as the user's instructions or its repository's rollout say.
 - File what will matter later to the wiki (`wiki`), end the work's workers, set it `done`, complete its checklist and archive its thread, unless a walkthrough there still waits to be read.
 
 ## Look after yourself

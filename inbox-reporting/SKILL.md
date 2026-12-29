@@ -25,7 +25,7 @@ Add each pull request the work opens to the thread with `pulls`.
 
 Keep the thread quiet: every message lands in the user's Inbox, and a thread full of progress notes buries the one that needs them. Progress goes on the checklist, which notifies no one. Send a message only when:
 
-- something the user asked for lands: a commit, a push, a pull request, a release, a check they asked for. One line, with the link; a code change they haven't seen goes as `change-review-handoff`'s walkthrough instead. Steps that finish together share one message.
+- something the user asked for lands: a commit, a push, a pull request, a release, a check they asked for. One line, with the link (for a small fix, its commit); only a change they haven't seen that `change-review-handoff` shows goes as its walkthrough instead. Steps that finish together share one message.
 - something changes what they'd do: a blocker, a failure, a surprise.
 - the work stops, finishes or needs them, in the shape below.
 
