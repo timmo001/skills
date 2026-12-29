@@ -129,10 +129,9 @@ Write in the first person, as yourself, like a reply to a colleague.
 
 ### As you or as the bot
 
-A comment goes up as the user unless they ask for their bot (`github-bot-posts`). Upkeep's Shepherd answers no one as the user. On a pull request it looks after:
+A comment goes up as the user unless they ask for their bot (`github-bot-posts`). A fix that does what was asked needs no reply; its thread is just resolved.
 
-- **To a person:** a draft in the user's voice, which waits for them to approve the words. A fix that does what was asked needs no reply; its thread is just resolved.
-- **As the bot:** evidence, such as the tests that were run and what they showed, with the bot's one-line footnote. Facts only, no opinions or decisions: those are the user's.
+Upkeep's Shepherd never replies to people: it tells the user what a person raised, and any answer is theirs to write. All it posts is a reply to a bot that needs to know something.
 
 Longer examples:
 

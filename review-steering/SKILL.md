@@ -12,7 +12,7 @@ The design is already given, in the issues, the goal text and the repository's d
 
 ## Don't ask
 
-- Don't open code reviews, diff reviews or gated sign-offs, and skip the usual end-of-change review handoff (such as `change-review-handoff`). Only open a code review if the goal text asks for one.
+- Don't open code reviews, diff reviews or gated sign-offs, and skip the end-of-change review that waits for a verdict (`change-review-handoff`'s guided review, not its walkthrough of what landed). Only open a code review if the goal text asks for one.
 - Don't ask design or direction questions. Where the given design leaves something open, make the call that fits it best, carry on, and name the call in the status update so the user can steer if they disagree.
 - Reach for the user only for what no decision of yours can settle: access, a human-only step, or something the given design rules out or contradicts.
 
