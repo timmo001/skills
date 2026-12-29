@@ -432,7 +432,7 @@ skills:
         - "require explicit permission before external actions"
   triage-resolve:
     import:
-      upstreamSha: 43e4d55dc8e1d1c843e03d3a9b3735693e162247
+      upstreamSha: d25be3ded69ecd37cbf205ae0fcc2bae2845155b
       origin: "https://github.com/timmo001/triage/tree/main/skills/triage-resolve"
       license: "Apache-2.0"
       localEdits: []
