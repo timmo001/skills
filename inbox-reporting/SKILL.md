@@ -1,13 +1,13 @@
 ---
 name: inbox-reporting
 license: Apache-2.0
-description: Keep the user in the loop through the Plannotator Inbox while work with several steps runs, with progress on the thread's checklist, short messages in Groundwork's message standard only when something lands or needs them, sign-off through the Inbox's own reviews and questions as Inbox questions, so they can follow and steer without the terminal. Use whenever the `plannotator_inbox` tool is available and the work spans more than one reply or several steps, whether or not the user mentions the Inbox, and as an OpenCode `/goal` objective alongside a loop skill and a review mode, such as `/goal @issue-loop @inbox-reporting @review-steering`.
+description: Keep the user in the loop through the Plannotator Inbox while work with several steps runs, with progress on the thread's checklist, short messages in Groundwork's message standard only when something lands or needs them, code changes shown once pushed or reviewed first as the user's instructions say, other sign-off through the Inbox's own reviews and questions as Inbox questions, so they can follow and steer without the terminal. Use whenever the `plannotator_inbox` tool is available and the work spans more than one reply or several steps, whether or not the user mentions the Inbox, and as an OpenCode `/goal` objective alongside a loop skill and a review mode, such as `/goal @issue-loop @inbox-reporting @review-steering`.
 compatibility: Requires the Plannotator Inbox and its guided reviews, the groundwork-presenting skill for message shapes, and the asking-questions skill. Works in any session with those tools, and with OpenCode 2 `/goal`.
 ---
 
 # Inbox Reporting
 
-The user follows and steers from the Inbox and chat while the work runs; the terminal is not where they look, and they won't remind you to use the Inbox. Everything they need to follow, review or answer goes to the Inbox. Under `/goal`, the review mode loaded alongside (`review-stages` or `review-steering`) decides how changes get reviewed; otherwise a finished change goes through `change-review-handoff`.
+The user follows and steers from the Inbox and chat while the work runs; the terminal is not where they look, and they won't remind you to use the Inbox. Everything they need to follow, review or answer goes to the Inbox. Under `/goal`, the review mode loaded alongside (`review-stages` or `review-steering`) decides how changes get reviewed; otherwise a finished change goes through `change-review-handoff`, which shows it once pushed or puts it up for review first, as the user's instructions say.
 
 If the Inbox's own instructions say it is for code review only (started with `plannotator inbox --review`, with Full Inbox off), use it only for reviews and replies in a review's thread, and send updates and questions in the chat instead.
 
@@ -25,15 +25,15 @@ Add each pull request the work opens to the thread with `pulls`.
 
 Keep the thread quiet: every message lands in the user's Inbox, and a thread full of progress notes buries the one that needs them. Progress goes on the checklist, which notifies no one. Send a message only when:
 
-- something the user asked for lands: a commit, a push, a pull request, a release, a check they asked for. One line, with the link. Steps that finish together share one message.
+- something the user asked for lands: a commit, a push, a pull request, a release, a check they asked for. One line, with the link; a code change they haven't seen goes as `change-review-handoff`'s walkthrough instead. Steps that finish together share one message.
 - something changes what they'd do: a blocker, a failure, a surprise.
 - the work stops, finishes or needs them, in the shape below.
 
 ## How a message reads
 
-Every message follows Groundwork's message standard, in the `groundwork-presenting` skill: the outcome first in plain words, one coloured box only when something landed or something is wrong, a table where it shows the picture faster, folds for the recap and evidence, and the whole thing as an attached page (`groundwork-pages`), never pasted in. Its references have a template for each kind of message: opener, landed, blocker, picked up, report, a change for review and wrap-up. The user often reads on a phone and stops reading when a message is long, so keep to the template. A research report also has a public copy (the `research` skill's Publish step): put its link in the message beside the attached page.
+Every message follows Groundwork's message standard, in the `groundwork-presenting` skill: the outcome first in plain words, one coloured box only when something landed or something is wrong, a table where it shows the picture faster, folds for the recap and evidence, and the whole thing as an attached page (`groundwork-pages`), never pasted in. Its references have a template for each kind of message: opener, landed, blocker, picked up, report, a change that landed, a change for review and wrap-up. The user often reads on a phone and stops reading when a message is long, so keep to the template. A research report also has a public copy (the `research` skill's Publish step): put its link in the message beside the attached page.
 
-The decision, when there is one, comes last as its own message straight after: why one way over the other, then the `:::question`, as `asking-questions` describes. A guided review comes after both, as the last message of the turn that hands it over. Later messages don't mean sending it again: `change-review-handoff`'s Keep the review in sight says when a copy is worth it.
+The decision, when there is one, comes last as its own message straight after: why one way over the other, then the `:::question`, as `asking-questions` describes. A guided review or walkthrough comes after both, as the last message of the turn that hands it over. Later messages don't mean sending a review again: `change-review-handoff`'s Keep the review in sight says when a copy is worth it.
 
 ## Sign-off and questions
 
@@ -41,7 +41,7 @@ A loaded review mode can narrow this: under `review-steering` nothing is put up 
 
 | What the user signs off | How |
 | --- | --- |
-| A code change | A guided review per repository, as `change-review-handoff` says, ending in what Approve does |
+| A code change, unless their instructions have it shown after the push | A guided review per repository, as `change-review-handoff` says, ending in what Approve does |
 | A plan | The plan card with the full plan attached, as `plan` says |
 | A document | The file attached with `approval` |
 | A change to a live system | A guided review of the change's patch, as `remote-change-diff` says |
@@ -58,4 +58,4 @@ When a steer, answer or review decision arrives in chat, an Inbox reply or revie
 
 ## Ending
 
-Don't come back in chat with something that waits on a reply; that goes to the Inbox. When the work stops or finishes, send the wrap-up from `groundwork-presenting`: what changed, what to look at and what's left, with the full detail attached. If work is left, close with the multi-select next-steps question `asking-questions` describes, as its own message, not a "next I'll..." line. When a guided review is open, the review's body is the wrap-up, and the next-steps question waits until it's decided. Resolve the thread only once nothing in it waits on the user.
+Don't come back in chat with something that waits on a reply; that goes to the Inbox. When the work stops or finishes, send the wrap-up from `groundwork-presenting`: what changed, what to look at and what's left, with the full detail attached. If work is left, close with the multi-select next-steps question `asking-questions` describes, as its own message, not a "next I'll..." line. A guided review or walkthrough's body is the wrap-up; with a review open, the next-steps question waits until it's decided. Resolve the thread only once nothing in it waits on the user, and leave a walkthrough's thread unresolved so it can be read.

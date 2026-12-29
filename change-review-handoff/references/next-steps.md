@@ -31,9 +31,9 @@ Anything other than commit and push?
 
 A ticked "Don't review" ends the review agent; the commit and push go ahead as the other box says.
 
-## Questions after Approve
+## Questions after the push
 
-A release, a pull request the user didn't ask for, or a change to a repository that uses this one comes after Approve has run, as its own `:::question-multi`. Write the options for the change rather than repeating one list. An option can be one step or several, with what it does or waits on after a spaced hyphen:
+A release, a pull request the user didn't ask for, or a change to a repository that uses this one comes after the push (with a review, once Approve has run). Ask only about what the user's instructions don't settle, as its own `:::question-multi`. Write the options for the change rather than repeating one list. An option can be one step or several, with what it does or waits on after a spaced hyphen:
 
 ```markdown
 :::question-multi

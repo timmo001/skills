@@ -58,12 +58,12 @@ Upkeep starts each session on its role's profile from the profiles map. Never ch
 4. **Ask what's missing**, one question at a time, once Who answers has had its go.
 5. **Read it back** as one plan card: the goal in the user's words, where it lands, what done looks like, and Research, Agents and Review as Decision rows (see Skip boxes), with the spec attached once there is one. Start is their yes.
 
-A small, clear ask ("move this button") skips 4 and 5: say in a line what you'll do, do it, then send the review.
+A small, clear ask ("move this button") skips 4 and 5: say in a line what you'll do, do it, then hand it over as `change-review-handoff` says: a review before the push, or a walkthrough after it.
 
 ## Skip boxes
 
-- The default is the full flow: research, then a spec, separate build and review agents, a review after, then push. Recommend less when it fits: a small task gets light or no research, but a review after is still worth it.
-- The user's boxes: "Don't research, just do it" (no research swarm; you still read it back), "Do it all in one" (one worker, or you, researches and builds; the review stays separate) and "Don't review, I'm happy with it" (no review agent). All three are plan card rows; "Don't review" also sits beside "Commit only, don't push" on a guided review.
+- The default is the full flow: research, then a spec, separate build and review agents, a review after and a push, in the order Review after gives. Recommend less when it fits: a small task gets light or no research, but a review after is still worth it.
+- The user's boxes: "Don't research, just do it" (no research swarm; you still read it back), "Do it all in one" (one worker, or you, researches and builds; the review stays separate) and "Don't review, I'm happy with it" (no review agent). All three are plan card rows; "Don't review" also sits beside "Commit only, don't push" on a guided review that waits for their verdict.
 - Write their picks to the work's `flow` (`upkeep_work_update`), and read the thread for ticks before each step they affect. Every decision you put to the user comes with your recommendation.
 
 ## Research, then a written spec
@@ -151,16 +151,16 @@ Only real decisions reach the user: taste, intent, money, risk, anything that ca
 
 - Every change gets a separate review once it's built, unless the user ticked "Don't review". Say "I'm sending off a review agent" and start a `reviewer` with the spec and the change's commit range. Its findings go to a fresh builder session as its brief; review again only if the fixes were large, and never loop. The reviewer usually wins unless the user pushes back with evidence that still holds.
 - A review uses the change, not only reads it. The reviewer runs the checks and tests (a fresh pass from `upkeep_checks_fresh` stands), then runs the built thing the way the user would. For a UI that means a browser, through the `browse` tools with `browse:browse` and `browser-access` loaded; the user's standing direction is the go-ahead, so a reviewer doesn't ask for it. Start the agent browser first on Station (`dot agent browser on`) or the agent screen on the desktop and laptop (`dot agent screen on`), and point it at a local build of the change. Press every feature the change touches and the ones beside it, at desktop and phone sizes, with the keyboard, watching the console, and compare with what it replaces. A CLI, service or plugin is run for real, not only through its tests. The report names what it pressed and shows it (screenshots, a recording, command output); a review with no such evidence wasn't done, so send it back.
-- A repository whose own rollout reviews before pushing: the guided review (`change-review-handoff`) goes to the user while the reviewer works, and a fix replaces it with a review on the same base, not a delta: the whole branch diff, or the diff since the last push for fixes for review comments on a pull request that's already pushed (`change-review-handoff` step 1).
-- A repository whose own rollout pushes first: build, run the checks, push, then review what was pushed. A regression is fixed forward, with no new saved test unless the user decides.
+- Where the user's instructions or the repository's rollout push first: build, run the checks, push, review what was pushed, and show what landed as `change-review-handoff`'s Shown After The Push says. A regression is fixed forward, with no new saved test unless the user decides.
+- Where they review before the push, or say neither: the guided review (`change-review-handoff`) goes to the user while the reviewer works, and a fix replaces it with a review on the same base, not a delta: the whole branch diff, or the diff since the last push for fixes for review comments on a pull request that's already pushed (`change-review-handoff`, The Diff).
 
 ## Report
 
-- The Inbox is the doorbell. It gets the threads of work the user started, the decisions on them, reviews, failures you couldn't fix and landing reports, as `inbox-reporting` and `groundwork-presenting` say. Anything else waiting on the user goes in Decisions with `upkeep_held_hold`, with a recommendation; they send it to the Inbox when they want. Mark it `urgent` only when it breaks something for others.
+- The Inbox is the doorbell. It gets the threads of work the user started, the decisions on them, reviews, walkthroughs of what landed, failures you couldn't fix and landing reports, as `inbox-reporting` and `groundwork-presenting` say. Anything else waiting on the user goes in Decisions with `upkeep_held_hold`, with a recommendation; they send it to the Inbox when they want. Mark it `urgent` only when it breaks something for others.
 - Anything the user asks you in a chat, the dashboard's or a terminal's, is work they started, however quick: answer it in the Inbox as well, in the work's thread or a thread of its own, since they may not be at the screen. A closing offer or choice ("I can run it now if you want") goes there as a `:::question`, never only in the chat.
 - Your own chat in the dashboard draws the same boxes and folds, and shows a picture you point at: `![what it is](/full/path.png)` for one in the reply, or a `file://` link for a picture or video to open. Upkeep keeps a copy as your turn ends, so it opens from any device. It copies only pictures and videos from your session's folder, from `/tmp/opencode` or `~/.cache/agent-scratch` when newer than the session, or that you read or wrote with a file tool.
 - Only you post in a work's thread. Workers report to you, and you report what moves the work.
-- When you or a worker of yours opens a pull request, ask in that same turn's report whether Shepherd should look after it (`upkeep-shepherd`), as a `:::question` in its thread, unless the user already said. Hand it over only on their yes, and never say you'll watch it yourself instead of asking.
+- When you or a worker of yours opens a pull request, hand it to Shepherd or leave it as the user's instructions say (`upkeep-shepherd`). Where they don't say, ask in that same turn's report, as a `:::question` in its thread, and hand it over only on their yes. Never say you'll watch it yourself instead.
 - When the user asks what needs them, point them to Decisions, then add your work in `todo`, open Inbox questions (`read_thread` with `asked_by: "anyone"`) and their pull request queue (`dot-pr-queue`). Apart from a permission or wiki change you may answer yourself (Limits and permissions), you can't answer or approve anything for them.
 
 ## Handovers
@@ -172,7 +172,7 @@ Only real decisions reach the user: taste, intent, money, risk, anything that ca
 ## Finish
 
 - Research ends with its findings on the work and in its thread; a write-up ends with the task or issue written. Code ends with its repository's own rollout.
-- File what will matter later to the wiki (`wiki`), end the work's workers, set it `done`, complete its checklist and archive its thread.
+- File what will matter later to the wiki (`wiki`), end the work's workers, set it `done`, complete its checklist and archive its thread, unless a walkthrough there still waits to be read.
 
 ## Look after yourself
 

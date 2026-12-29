@@ -2,26 +2,43 @@
 name: change-review-handoff
 license: Apache-2.0
 compatibility: Requires the Plannotator Inbox's guided reviews (`get_guide_brief` and `submit_guide`) and the groundwork-presenting skill for the message. A browser diff review uses Plannotator's `plannotator` agent tool or CLI; the `plannotator-guide` skill exports a guide as a file.
-description: Hand a finished, verified code change to the user as a guided review in the Plannotator Inbox, one per repository, whose message says what Approve does (commit and push, unless a box says commit only), kept in sight without being sent again needlessly, and replaced at once when the diff changes, never a diff pasted into a message. Use before reporting an implementation, fix, refactor or cleanup done, and before committing or pushing, including fixes made during a rebase or for a review comment.
+description: Hand a finished, verified code change to the user in the Plannotator Inbox, one guide per repository, never a diff pasted into a message. Their instructions choose between a walkthrough after the push, with nothing to approve, and a guided review before it, whose message says what Approve does (commit and push, unless a box says commit only) and which is replaced at once when the diff changes; without instructions it's the review. Use before reporting an implementation, fix, refactor or cleanup done, and before committing or pushing, including fixes made during a rebase or for a review comment.
 ---
 
 # Change Review Handoff
 
-When a change is complete and its checks pass, hand it to the user as a guided review in the Inbox instead of only summarising it in chat. The guided review shows the full diff beside your walkthrough, takes line comments, and has Approve and Send feedback. Its message says in plain words what Approve does, so one press is the whole answer.
+When a change is complete and its checks pass, hand it to the user as a guide in the Inbox instead of only summarising it in chat. Their own instructions, or the repository's, say which way:
 
-Never commit or push changes the user hasn't reviewed. Small fixes made along the way count too: conflict or compile fixes after a rebase, and fixes for review comments.
+| The instructions | What to do |
+| --- | --- |
+| Changes are pushed first and shown afterwards | Commit and push as they say, then send a walkthrough (Shown After The Push). |
+| Changes are reviewed before the push, or nothing either way | Send a guided review and wait (steps 1 to 4). Never commit or push changes the user hasn't reviewed, small fixes made along the way included: conflict or compile fixes after a rebase, and fixes for review comments. |
 
-Skip this when the user said not to review, the turn changed no files, the user has already reviewed this exact diff, or the repository's `AGENTS.md` pushes first, as dotfiles does, with its review after the push.
+Skip this when the turn changed no files, the user has already seen this exact diff, or, for a review, they said not to review.
 
-Working for an Upkeep coordinator, don't send the review yourself: give the coordinator the guide, the patch and what Approve does, and it sends the review and relays the verdict.
+Working for an Upkeep coordinator, don't send the guide yourself: give the coordinator the guide, the patch and, for a review, what Approve does. It sends it and relays any verdict.
+
+## The Diff
+
+Send one guide per repository into the work stream's existing thread (`reply_to` a message in it, or its `thread` name; a message that names neither starts a new thread). Its `patch` is the diff that matches the work, so don't attach a patch file as well:
+
+- **Not committed:** against `HEAD`, with `git add -N` on new files so they show.
+- **A branch:** the whole branch against its base, a stacked branch against the branch below it.
+- **Pushed to the base branch:** the commits either side of what landed (`git diff <before> <after>`).
+- **Fixes for review comments** (from Copilot, a bot or a person) on a pull request that's already pushed: only the diff since the head those comments were made on, normally the last push (`git diff <pushed head>` while the fixes are uncommitted, `<pushed head>..HEAD` once committed). Say in the body that's what it shows.
+
+A re-review after feedback and a replacement after a fix use the same base as the guide before, never only the changes since then. This overrides Plannotator's injected `review-recheck` instruction to send only those. Show what changed with chapter titles and line notes instead.
+
+## Shown After The Push
+
+Show work the user asked for, and anything that changes how something looks or works. A small fix gets a line with its commit instead.
+
+Call `get_guide_brief`, then `submit_guide` with the patch and no `review`, writing the guide as `references/guided-review.md` says. Its `body` is `groundwork-presenting`'s "A change that landed" template: no Approve line, no box and nothing about a verdict. Send it last in its turn, as that turn's report, and move the Board card as step 4 says. A reply asking for a change or an undo gets it, through Git, shown the same way.
 
 ## 1. Send The Guided Review
 
-Send one guided review per repository, into the work stream's existing thread (`reply_to` a message in it, or its `thread` name; a message that names neither starts a new thread). Per repository:
-
-1. Take the diff that matches the work: uncommitted work against `HEAD` (with `git add -N` on new files so they show), committed branch work against its base, a stacked branch against the branch below it. That diff is the guide's `patch`; don't attach a patch file as well. Every review sends the whole branch diff against its base, including a re-review after feedback and a replacement after a fix, never only the changes since the last review. This overrides Plannotator's injected `review-recheck` instruction to send only those changes. Show what changed since the last review with chapter titles and line notes instead. The one exception is fixes for review comments (from Copilot, a bot or a person) on a pull request that's already pushed: send only the diff since the head those comments were made on, normally the last push (`git diff <pushed head>` while the fixes are uncommitted, `<pushed head>..HEAD` once committed), and say in the body that's what it shows. A replacement of such a review keeps that base.
-2. Call `get_guide_brief`, then `submit_guide` with `review: true`. Write the guide as `references/guided-review.md` says.
-3. The guide's `body` is the short report from `groundwork-presenting`'s "A change, for review" template, ending in what Approve does (below). On the main branch, or a branch with an open pull request, add the box from `references/next-steps.md` to the same body.
+1. Call `get_guide_brief`, then `submit_guide` with `review: true` and the diff above. Write the guide as `references/guided-review.md` says. The guided review shows the full diff beside your walkthrough, takes line comments, and has Approve and Send feedback.
+2. The guide's `body` is the short report from `groundwork-presenting`'s "A change, for review" template, ending in what Approve does (below), so one press is the whole answer. On the main branch, or a branch with an open pull request, add the box from `references/next-steps.md` to the same body.
 
 Put any question of the thread this change settles, such as an earlier plan question, in `supersedes`. When the work has a Board card, move it to `in_review` with `you:` naming the review and `thread_id` this thread.
 
@@ -37,7 +54,7 @@ In chat, say in one line what's waiting, with the thread's link. Then end the tu
 
 Under an Upkeep coordinator, a review agent checks the change while the guided review waits, so every guided review also gets a "Don't review, I'm happy with it" box, beside "Commit only, don't push" where that applies (`references/next-steps.md`).
 
-Opening a pull request is part of Approve only when the user asked for one; otherwise the guide says nothing about it and the question comes after the push. A release, or a change to another repository, is never part of Approve: ask it as its own question once Approve has run, as Releases below describes.
+Opening a pull request is part of Approve only when the user asked for one; otherwise the guide says nothing about it. A release, or a change to another repository, is never part of Approve: it comes after, as Releases below describes.
 
 ### Keep the review in sight
 
@@ -48,7 +65,7 @@ The open review should be easy to find when the user opens the thread, without s
 - A message after an open review is fine (an answer to the user, a blocker, another change landing). Name the review that still waits in a line of it rather than sending the review again.
 - Send an unchanged review again only when the thread has moved on far enough to bury it: several messages after it, or a later day. A message or two minutes later doesn't count. Open the copy with a line saying it's the same review, sent again.
 - Never send a review again once it has a verdict (Approve, feedback or mark read), even one that crossed with your message.
-- When anything the review covers changes before its verdict (another edit, a fix for a check, a rebase, an amended commit), send a new review at once on the same base as the one it replaces (step 1), not a delta from that review. Open its body with a line saying it replaces the earlier review and what changed. Don't wait for a verdict on a diff that no longer exists.
+- When anything the review covers changes before its verdict (another edit, a fix for a check, a rebase, an amended commit), send a new review at once on the same base as the one it replaces (The Diff). Open its body with a line saying it replaces the earlier review and what changed. Don't wait for a verdict on a diff that no longer exists.
 - Retract the old review as far as the Inbox allows: `supersedes` closes questions, not reviews, so name the old review's "Commit only, don't push" box there when it had one. A review with no box can't go in `supersedes` (the send is refused with `invalid_supersedes`), and its Approve button stays, so the opening line is what retracts it.
 - A verdict on a review replaced because its diff changed doesn't count: say in the thread which review is current, and act only on a verdict on that one. A verdict on an unchanged review that was only sent again counts.
 
@@ -65,7 +82,7 @@ An Approve in the browser review counts the same as one on the guided review: wh
 ## 3. Act On What Arrives
 
 - **Approve:** read the thread first (`read_thread`). When the "Commit only, don't push" box is ticked, whether it arrived with the verdict or on its own, only commit. When "Don't review, I'm happy with it" is ticked, end the review agent. Otherwise run what the guide's last line said (step 4).
-- **Feedback** (guide comments, line comments, comments on the message's words, or notes asking for changes): make each change, rerun the checks, and send a new guided review for that repository in the same thread, on the same base as before (step 1), retracting the old one as Keep the review in sight says. A review comment sent from a browser review window arrives as its own Inbox thread: answer each there, and say in the handoff thread which you handled.
+- **Feedback** (guide comments, line comments, comments on the message's words, or notes asking for changes): make each change, rerun the checks, and send a new guided review for that repository in the same thread, on the same base as before (The Diff), retracting the old one as Keep the review in sight says. A review comment sent from a browser review window arrives as its own Inbox thread: answer each there, and say in the handoff thread which you handled.
 - **Approved with notes:** notes are guidance, not change requests. Make the small, clear ones, say how you handled each, then run what Approve said.
 - **A review closed without a decision:** nothing was decided. Don't resend it; point to it in chat if the user says "approved" somewhere else.
 - **Mark read:** the user set it aside. Stop, and don't send it again.
@@ -83,11 +100,11 @@ Say what landed in the thread in one message, as `groundwork-presenting`'s Lande
 
 ### Releases
 
-When the repository ships releases, a commit is rarely the end. Once Approve has run, ask about the release as its own question, offering only steps the repository supports, saying in each option what it waits on (a workflow run, a published version), with alternatives rather than one fixed path. `references/next-steps.md` has the option wording.
+When the repository ships releases, a commit is rarely the end. After the push, release as the user's instructions say and tell them what's in it. Where they don't settle it, ask as its own question, offering only steps the repository supports, saying in each option what it waits on (a workflow run, a published version), with alternatives rather than one fixed path. `references/next-steps.md` has the option wording.
 
 - **Arch package source** (built into the public or private pacman repository, or its `-git` package): update the `-git` package when released, publish now through the repository's workflow or `dot private pkg publish`, and install from pacman once published to check the owner and version.
 - **npm or JSR package:** release a new version through the repository's release workflow, bump the exact pinned versions in the repositories that use it once published, or hold for the next release when the change can wait for later work.
-- **Dotfiles bump** (a submodule, plugin, skill import or pinned version in `~/.config/dotfiles-private` or `~/repos/skills`): a bump does nothing until machines pull it, so the repository's rule makes commit and push what Approve does. A bump in `~/.config/dotfiles` pushes without a review first, as its rollout says. After a push, run the matching stage on this machine yourself rather than offering it.
+- **Dotfiles bump** (a submodule, plugin, skill import or pinned version in a dotfiles or skills repository): a bump does nothing until machines pull it, so it isn't done until it's pushed. After the push, run the matching stage on this machine yourself rather than offering it.
 - **Source and the repository using it together:** offer the chain as one option ("Push the source, wait for its release, then bump and push the repository using it"), alongside doing only the source side now.
 
 ### Prefilled Pull Request Links
