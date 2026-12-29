@@ -119,4 +119,3 @@ When the repository ships releases, a commit is rarely the end. After the push, 
 - **npm or JSR package:** release a new version through the repository's release workflow, bump the exact pinned versions in the repositories that use it once published, or hold for the next release when the change can wait for later work.
 - **Dotfiles bump** (a submodule, plugin, skill import or pinned version in a dotfiles or skills repository): a bump does nothing until machines pull it, so it isn't done until it's pushed. After the push, run the matching stage on this machine yourself rather than offering it.
 - **Source and the repository using it together:** offer the chain as one option ("Push the source, wait for its release, then bump and push the repository using it"), alongside doing only the source side now.
-
