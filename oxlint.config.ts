@@ -6,6 +6,7 @@ export default defineConfig({
   ignorePatterns: ["docs/**"],
   options: {
     typeAware: true,
+    typeCheck: true,
     maxWarnings: 0,
   },
 });

@@ -23,6 +23,11 @@ _.path = ["{{config_root}}/node_modules/.bin"]
 description = "Install dependencies"
 run = "bun install --frozen-lockfile"
 
+[tasks."opencode-plugin:install"]
+description = "Install OpenCode plugin dependencies"
+dir = "opencode-plugin"
+run = "bun install --frozen-lockfile"
+
 [tasks.build]
 description = "Compile the skill-maintenance CLI"
 depends = ["install"]
@@ -32,7 +37,7 @@ outputs = ["dist/skill-maintenance"]
 
 [tasks.lint]
 description = "Lint TypeScript with Oxlint"
-depends = ["install"]
+depends = ["install", "opencode-plugin:install"]
 run = "oxlint"
 
 [tasks."lint:yaml"]
