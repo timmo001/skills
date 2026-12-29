@@ -60,7 +60,7 @@ skills:
         - "references/guide.md: framework-specific pattern replaced with local equivalent"
 ```
 
-Commit only when requested, following `dot-git-commit`. Keep upstream attribution in `skills.yml` and the skill's licence material.
+Commit and push as the user's instructions say, or only when asked if they say nothing, following `dot-git-commit`. Keep upstream attribution in `skills.yml` and the skill's licence material.
 
 ## User Context
 

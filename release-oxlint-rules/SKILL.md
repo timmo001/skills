@@ -29,13 +29,14 @@ license: Apache-2.0
    widens peer ranges; the local rule pins only the development dependencies.
    Resolve compatibility failures before releasing, without disabling rules or
    forcing transitive dependency upgrades.
-4. Update the version in `package.json` and `jsr.json` only when a version bump
-   is requested. Before committing, run `mise run check`, `mise run build`,
+4. Update the version in `package.json` and `jsr.json` only for a release or a
+   requested bump. Before committing, run `mise run check`, `mise run build`,
    `mise run test:package`, `npm pack --dry-run`, and
    `bunx jsr@0.14.3 publish --dry-run --allow-dirty`. The dirty-tree flag is
    required because the intended version bump is not committed yet.
-5. Treat a direct request to create or publish the release as authorisation for
-   its version commit, push, and GitHub release. Follow the active environment's
+5. A direct request to create or publish the release, or the user's own
+   instructions calling for one, covers its version commit, push, and GitHub
+   release. Follow the active environment's
    guarded commit and push workflow, committing only the release metadata with
    `Release Oxlint rules <version>`. A request to prepare or plan a release does
    not authorise publication.

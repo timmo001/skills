@@ -41,7 +41,7 @@ For each tracked import:
 2. Run `./dist/skill-maintenance import <name>` to let the Skills CLI materialise the complete candidate snapshot in temporary review space.
 3. Compare the candidate with the committed directory, accounting for the entry's `localEdits`.
 4. Report whether the import is unchanged, can receive an automated update pull request, needs manual review, or cannot be checked.
-5. Apply an update only when the user requested it. Preserve provenance, local adaptations, licence material, and files intentionally owned by this repository.
+5. Apply an update only when the user requested it or their instructions let updates go straight in. Preserve provenance, local adaptations, licence material, and files intentionally owned by this repository.
 6. Update the entry's `upstreamSha` after the comparison is complete, including when upstream changed but all differences were deliberately rejected, then run `--metadata-only`.
 7. Run `./dist/skill-maintenance validate` and `mise exec npm:skills -- skills add . --list`.
 8. Run `./dist/skill-maintenance check --skill <name> --diff-origin` for each reviewed adapted import.
@@ -62,12 +62,12 @@ skills:
 
 When a tool's GitHub latest release is not the line the skill follows, such as OpenCode v2 being tags only, add a `tags` pattern. The newest stable `x.y.z` among the matching tags is then the version to review against, instead of the latest release.
 
-Upkeep handles these on its own: its `skill-updates` job pushes changes that only move pins, and holds release reviews that change a skill on its Skills page for approval. Use the steps below to run a review by hand.
+Upkeep handles these on its own: its `skill-updates` job pushes changes that only move pins, and pushes release reviews that change a skill or holds them for approval on its Skills page, as the repository is set up there. Use the steps below to run a review by hand.
 
 1. Run `./dist/skill-maintenance skill-reviews --json`. Upkeep's Skills page shows the same list.
 2. For each `release-available` item, read the release notes from the reviewed tag up to the latest (the `gh` Code Mode tools' release view, or `gh release view <tag> --repo <repo>`, for each tag in between) and compare them with the skill.
-3. Propose the edits the new releases call for, or say that none are needed, and ask before making them.
-4. Once the user agrees, make the edits and run `./dist/skill-maintenance skill-reviews --reviewed <skill>`, which records the latest tags it just read. Commit the tag move with the edits.
+3. Say which edits the new releases call for, or that none are needed. Ask before making them, unless the user's instructions let skill updates like these go straight in.
+4. Make the edits and run `./dist/skill-maintenance skill-reviews --reviewed <skill>`, which records the latest tags it just read. Commit the tag move with the edits.
 
 Add a `tools` entry when a skill starts depending on a tool's behaviour, and run `skill-reviews --format` after editing `skills.yml` by hand. External imports cannot list tools: their content comes from upstream. Listing a repository under `tools` also makes imports from that repository follow its latest release tag instead of its branch.
 

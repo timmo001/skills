@@ -27,7 +27,7 @@
 - Build `dist/skill-maintenance`, then run `./dist/skill-maintenance import <name> --metadata-only` after editing `skills.yml` by hand: it rewrites the file in canonical form and writes the name and licence into `SKILL.md`. Compare upstream changes with `import <name>`.
 - A `skills.yml` entry's `tools` list records the tool releases a skill was last reviewed against. `skill-maintenance skill-reviews` reports skills whose tools have a newer release, `--reviewed <skill>` records the latest tags after a review, and `--format` rewrites a hand-edited file in canonical form. `check-skill-updates` owns the review workflow.
 - The generated Claude plugin marketplace points at the top-level skills and pins each external import to its reviewed SHA.
-- `consumers.yml` lists the repositories that receive project copies of skills from here. Only committed skills and licensed external imports that keep their upstream name can be listed. `skill-maintenance consumers add` adds skills to an entry, creating it if needed, and `consumers remove` takes them out; both push `consumers.yml` to skills `main` and sync that repository straight away, so they need explicit authorisation to push. `skill-maintenance consumers` pushes to those repositories, so run it with `--dry-run` unless the user asked for the push.
+- `consumers.yml` lists the repositories that receive project copies of skills from here. Only committed skills and licensed external imports that keep their upstream name can be listed. `skill-maintenance consumers add` adds skills to an entry, creating it if needed, and `consumers remove` takes them out; both push `consumers.yml` to skills `main` and sync that repository straight away. `skill-maintenance consumers` pushes to those repositories, so run it with `--dry-run` first.
 
 ## Verification
 
@@ -45,8 +45,8 @@ mise exec npm:skills -- skills add . --list
 
 ## Rollout
 
-- Changes are reviewed before they're pushed, unlike dotfiles, which pushes first. Hand the change over with `change-review-handoff` and an approval question, and approval of the skills change (on the review, or a reply in the Inbox or chat) is the go-ahead to commit through `dot git commit` and push to `main` without asking again. An approval for another repository doesn't count here. Notes on an approval are guidance: make the small, clear ones, rerun the checks and push without a second review. Only push skills that are ready to use.
-- `skill-maintenance consumers`, `consumers add` and `consumers remove` push to other repositories, so they still wait for the user to ask.
+- For committing, pushing, reviews and releases, follow the user's own instructions.
+- Run `mise run validate` and only push skills that are ready to use.
 
 ## After Committing
 
