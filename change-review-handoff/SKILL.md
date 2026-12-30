@@ -31,7 +31,7 @@ A re-review after feedback and a replacement after a fix use the same base as th
 
 ## Shown After The Push
 
-Show work the user asked for, and anything that changes how something looks or works. A small fix gets a line with its commit instead.
+Show work the user asked for, and anything that changes how something looks or works. A small fix gets a line with its commit instead: in the work's own report when it's part of that work, otherwise in Upkeep's Daily summary, with `upkeep_summary_add` where the session has it.
 
 Call `get_guide_brief`, then `submit_guide` with the patch and no `review`, writing the guide as `references/guided-review.md` says. Its `body` is `groundwork-presenting`'s "A change that landed" template: no Approve line, no box and nothing about a verdict. Send it last in its turn, as that turn's report, and move the Board card as step 4 says. A reply asking for a change or an undo gets it, through Git, shown the same way. A repository that ships releases has Releases (below) to follow too.
 
