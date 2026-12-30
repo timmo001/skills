@@ -56,6 +56,13 @@ Under an Upkeep coordinator, a review agent checks the change while the guided r
 
 Opening a pull request is part of Approve only when the user asked for one; otherwise the guide says nothing about it. A release, or a change to another repository, is never part of Approve: it comes after, as Releases below describes.
 
+When Approve opens a pull request, the same message holds everything that goes out, so nobody is asked again:
+
+- The repository, the base and head branches, the title, and the whole text word for word as it will be sent, the repository's template included, in a fold. Never a summary of it.
+- Each checkbox in that text only the user can answer (they tested it, they read the policy), as a choice of one `:::question-multi`, with "Leave them all empty" as another choice so there's always an answer. The rest are ticked or empty in the text as they'll be sent.
+- With such a question, say above it that the pull request opens once both the Approve and the boxes have been sent. They arrive separately.
+- Anything else Approve does, such as handing the pull request to Shepherd.
+
 ### Keep the review in sight
 
 The open review should be easy to find when the user opens the thread, without sending it over and over.
@@ -81,7 +88,7 @@ An Approve in the browser review counts the same as one on the guided review: wh
 
 ## 3. Act On What Arrives
 
-- **Approve:** read the thread first (`read_thread`). When the "Commit only, don't push" box is ticked, whether it arrived with the verdict or on its own, only commit. When "Don't review, I'm happy with it" is ticked, end the review agent. Otherwise run what the guide's last line said (step 4).
+- **Approve:** read the thread first (`read_thread`). When the "Commit only, don't push" box is ticked, whether it arrived with the verdict or on its own, only commit. When "Don't review, I'm happy with it" is ticked, end the review agent. Otherwise run what the guide's last line said (step 4). When the message also asked about checkboxes, wait for that answer before you push or open anything: Approve on its own, or boxes picked but not sent, isn't it yet.
 - **Feedback** (guide comments, line comments, comments on the message's words, or notes asking for changes): make each change, rerun the checks, and send a new guided review for that repository in the same thread, on the same base as before (The Diff), retracting the old one as Keep the review in sight says. A review comment sent from a browser review window arrives as its own Inbox thread: answer each there, and say in the handoff thread which you handled.
 - **Approved with notes:** notes are guidance, not change requests. Make the small, clear ones, say how you handled each, then run what Approve said.
 - **A review closed without a decision:** nothing was decided. Don't resend it; point to it in chat if the user says "approved" somewhere else.
@@ -93,7 +100,7 @@ Run the steps through the usual workflows (for example the commit skill), in ord
 
 - **Commit**, split into sensible commits as the repository's workflow says.
 - **Push**, unless the box was ticked.
-- **Pull request**, only when the user asked for one: create it (the `gh` Code Mode tools' PR create, or `gh pr create`), as a draft when they said so, or give them a prefilled link (below). Write the title and body as `writing-style` says, inside the repository's pull request template, ticking only the checkboxes the change meets. Add labels, assignees, a milestone or a project where the repository uses them. Give the user its URL.
+- **Pull request**, only when the user asked for one: create it (the `gh` Code Mode tools' PR create, or `gh pr create`), as a draft when they said so, or give them a prefilled link (below). Send the title and text they approved, changed only by ticking the boxes they picked; when anything else has to change, show it and ask again first. Text they haven't seen yet follows `writing-style`, inside the repository's pull request template, with only the checkboxes the change meets ticked. Add labels, assignees, a milestone or a project where the repository uses them. Give the user its URL.
 - **Whatever the repository's rule adds,** such as a `dot up` stage.
 
 Say what landed in the thread in one message, as `groundwork-presenting`'s Landed template shows. A step that found something the user needs to know (a bug, a failed check) gets its own message. Move the card with them: link the pull request, `ship` when merged or released.
