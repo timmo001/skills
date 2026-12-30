@@ -324,7 +324,7 @@
         "source": "git-subdir",
         "url": "timmo001/ha-bridge",
         "path": "skills/ha-bridge-cli",
-        "sha": "ff684bf2c5a54ef3d55fbb80b013e2ceedc551a8"
+        "sha": "2f46f7b526d6fb46acb10041ae9333d2cba9ec81"
       }
     },
     {
@@ -339,7 +339,7 @@
         "source": "git-subdir",
         "url": "timmo001/ha-bridge",
         "path": "skills/home-assistant",
-        "sha": "ff684bf2c5a54ef3d55fbb80b013e2ceedc551a8"
+        "sha": "2f46f7b526d6fb46acb10041ae9333d2cba9ec81"
       }
     },
     {
