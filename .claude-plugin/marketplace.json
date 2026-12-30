@@ -493,6 +493,21 @@
       }
     },
     {
+      "name": "timmo-upkeep",
+      "description": "External import from timmo001/upkeep",
+      "license": "Apache-2.0",
+      "metadata": {
+        "skill": "upkeep"
+      },
+      "skills": "./",
+      "source": {
+        "source": "git-subdir",
+        "url": "timmo001/upkeep",
+        "path": "skills/upkeep",
+        "sha": "dfac5449a8360d51682bd95c66ca3ce1147d6d3d"
+      }
+    },
+    {
       "name": "timmo-upkeep-shepherd",
       "description": "External import from timmo001/upkeep",
       "license": "Apache-2.0",
@@ -504,7 +519,7 @@
         "source": "git-subdir",
         "url": "timmo001/upkeep",
         "path": "skills/upkeep-shepherd",
-        "sha": "7ee8d7c30c706372ea878d280a637200d1ebc126"
+        "sha": "54e60bdefc3c55275f30112ef7be1ba4ccd97541"
       }
     },
     {
