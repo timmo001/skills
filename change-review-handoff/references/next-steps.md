@@ -14,8 +14,6 @@ Anything other than commit and push?
 :::
 ```
 
-When Approve arrives, read the thread: if the box is ticked, whether it came with the verdict or on its own, only commit.
-
 Under an Upkeep coordinator, the box also offers to skip the review agent, and a review on a branch with no pull request gets the box with only that choice:
 
 ```markdown
@@ -33,7 +31,7 @@ A ticked "Don't review" ends the review agent; the commit and push go ahead as t
 
 ## Questions after the push
 
-A release, a pull request the user didn't ask for, or a change to a repository that uses this one comes after the push (with a review, once Approve has run). Ask only about what the user's instructions don't settle, as its own `:::question-multi`. Write the options for the change rather than repeating one list. An option can be one step or several, with what it does or waits on after a spaced hyphen:
+A release, a pull request the user didn't ask for, or a change to a repository that uses this one comes after the push (with a review, once Approve has run). With Upkeep, leave the pull request out: its card is the question. Ask only about what the user's instructions don't settle, as its own `:::question-multi`. Write the options for the change rather than repeating one list. An option can be one step or several, with what it does or waits on after a spaced hyphen:
 
 ```markdown
 :::question-multi
