@@ -256,7 +256,7 @@ skills:
         tags: "^v"
   home-assistant:
     import:
-      upstreamSha: 4791414f84548787592ebbc43a922c5e756133ec
+      upstreamSha: ff684bf2c5a54ef3d55fbb80b013e2ceedc551a8
       origin: "https://github.com/timmo001/ha-bridge/tree/main/skills/home-assistant"
       license: "Apache-2.0"
       localEdits: []
