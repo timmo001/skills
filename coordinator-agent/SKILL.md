@@ -74,7 +74,9 @@ A small, clear ask ("move this button") skips 4 and 5: say in a line what you'll
 
 ## Start and follow workers
 
-- Start each with `upkeep_sessions_start`: a clean `title` (repository and short topic), its `role`, `work`, a one-line `why`, and the brief as `prompt`. Use `runner: "herdr"` when the user should be able to watch it. Set `machine` only when the work needs that machine (its hardware, a service on it); otherwise Upkeep places it on a connected machine that can run it. `NoRunner` means none can: say so rather than starting it some other way.
+- Start each with `upkeep_sessions_start`: a clean `title` (repository and short topic), its `role`, `work`, a one-line `why`, and the brief as `prompt`. Use `runner: "herdr"` when the user should be able to watch it. `NoRunner` means no machine can run it: say so rather than starting it some other way.
+- Leave `machine` out, so Upkeep places the worker on a connected machine with room. Naming one skips that: the worker goes there however busy it is, or waits there at its limit on agents, while another machine stands free. Name one only when the work needs its hardware, a service on it or unpushed work there. When the answer has a `hint` that another has room, do what it says unless that's so.
+- A file you wrote isn't a reason to name its machine. Put the whole brief in `prompt`, and have the report come back in the worker's message for you to save. A builder on another machine commits without pushing, and you fetch its branch over SSH (`dot-machines`).
 - One area per builder: a spec that needs more is split across builders, in order. Builders that fill their context reading keep compacting and lose their place.
 - A build brief is "Here's the spec. Do the spec.", plus:
   - the boundary, the checks, the report format and the work's thread to read;
