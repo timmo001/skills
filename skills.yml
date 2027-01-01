@@ -36,6 +36,10 @@ skills:
     tools:
       - repo: backnotprop/plannotator
         reviewed: "v0.29.53"
+  baku:
+    tools:
+      - repo: anomalyco/baku
+        reviewed: "v0.7.5"
   blood:
     import:
       upstreamSha: 004e377a8b2eeb6675c4186cf7b521c27dd6dfdd

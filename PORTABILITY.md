@@ -44,6 +44,7 @@ These are agent-agnostic in format, but their workflows or specific branches dep
 | Skill | Required environment |
 | --- | --- |
 | `agentic-workflows` | GitHub `gh aw` extension and Agentic Workflows. |
+| `baku` | Baku's `ba` CLI 0.7.5 on `PATH` (Linux x86_64, macOS arm64 or Windows x64), and a GPU for anything but CPU Cycles renders. |
 | `change-review-handoff` | The Plannotator Inbox's guided reviews and the `groundwork-presenting` import for the message; Plannotator's browser review, through its agent tool or CLI, when the Inbox is unavailable or the user asks. |
 | `ci-loop` | Git, authenticated GitHub CLI and GitHub Actions; a client that can run background shells and wake on their end, such as OpenCode 2 with `/goal`. |
 | `decision-models` | A decision model provider: local Ollaya (CLI, MCP server or HTTP API) or Ollama 0.35.0 or later (HTTP API, or the CLI from 0.40.4), or hosted Cloudflare Clef via the Cloudflare API MCP server or authenticated Workers AI API access, billed per input token beyond the free daily allocation. |

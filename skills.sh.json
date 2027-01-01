@@ -39,6 +39,7 @@
       "description": "Skills for named tools, services, and target repositories.",
       "skills": [
         "agentic-workflows",
+        "baku",
         "change-review-handoff",
         "ci-loop",
         "decision-models",
