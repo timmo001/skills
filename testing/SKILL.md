@@ -32,6 +32,7 @@ description: Choose tests for their concrete regression value, avoid low-value c
 - When you cannot run it yourself (hardware, a desktop session, credentials, or a running service you should not touch), tell the user exactly what to run or where to look and what they should see.
 - Run relevant existing checks and repository-required validation. Prefer the smallest reliable check or direct observation for the changed behaviour.
 - `task-runners` covers how to run checks.
+- Only to back a claim about speed or a memory leak, not for an ordinary change, load `strobe` rather than asserting timings in a test.
 - Keep tests split so a small change runs only the area it touches: a task per area (unit and property, model, browser suites, site checks) that takes the names to run, with an aggregate that runs them in parallel, never one task that runs everything in sequence. Smoke tests are a suite of their own or can run alone. Run the suites the change touches, not everything; big, slow suites run now and then from a scheduled job or automation, and a CI pass on the same commit counts as a run. Groundwork's [Testing](https://groundwork.timmo.dev/workflow/testing) page sets out the layout, naming and replay flags to copy.
 - A delegated check runner must not weaken assertions.
 - Maintain an existing test when an intentional behaviour change makes it stale; that does not authorise extra cases or broader coverage. Do not delete or weaken tests just to obtain a pass.

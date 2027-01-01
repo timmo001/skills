@@ -116,6 +116,7 @@ skills:
         - "route browser tools through browser-access"
         - "adapted the forced-failure safeguard to proportionate verification without test-first requirements"
         - "point fixed unit, crash, OOM and journal failures to triage-resolve"
+        - "point performance and memory problems to strobe"
         - "inspect the harness's saved output for huge repro output instead of redirecting to a file"
   docs-kit:
     import:
@@ -388,6 +389,13 @@ skills:
         - "added an Avoid section"
         - "capitalised section headings"
         - "agents/openai.yaml: omitted"
+  strobe:
+    import:
+      upstreamSha: 43cc90c21ab98c558c625b29f7c9ea3f2e4fe553
+      origin: "https://github.com/anomalyco/strobe/tree/main/skill"
+      license: "MIT"
+      localEdits: []
+      distribution: external
   system-bridge-services:
     import:
       upstreamSha: 64802ab69cdd0ac7e8b9f6ca17d2367e24e4bee4
@@ -403,6 +411,10 @@ skills:
       - repo: herdrdev/herdr-core
         reviewed: "v0.1.23"
         tags: "^v"
+  task-runners:
+    tools:
+      - repo: anomalyco/strobe
+        reviewed: "v0.44.1"
   tear:
     import:
       upstreamSha: 6ec057dfdfd1b04f095f522ce437dab66dc326fc

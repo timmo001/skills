@@ -433,6 +433,21 @@
       }
     },
     {
+      "name": "timmo-strobe",
+      "description": "External import from anomalyco/strobe",
+      "license": "MIT",
+      "metadata": {
+        "skill": "strobe"
+      },
+      "skills": "./",
+      "source": {
+        "source": "git-subdir",
+        "url": "anomalyco/strobe",
+        "path": "skill",
+        "sha": "43cc90c21ab98c558c625b29f7c9ea3f2e4fe553"
+      }
+    },
+    {
       "name": "timmo-system-bridge-services",
       "description": "External import from timmo001/system-bridge",
       "license": "Apache-2.0",

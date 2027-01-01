@@ -48,6 +48,7 @@ Use this skill for debugging work where ad-hoc inspection is likely to miss the 
     - Prefer debuggers, targeted logs, or focused measurements over broad logging.
     - Map each probe to one hypothesis prediction and change one variable at a time.
     - For performance regressions, establish a baseline measurement first. Prefer profilers, timing harnesses, query plans, and bisection over logs.
+    - For slowness, jank, stalls or memory leaks, load `strobe` for the baseline and for the paired before/after verdict. Leave its `--probes waits` off: it needs a privilege we don't grant, so don't set it up.
     - Tag temporary debug logs with a unique prefix so they are easy to remove.
 5. Fix with lightweight verification.
     - Prefer the smallest verification that proves the real failure path is fixed.
