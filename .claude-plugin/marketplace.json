@@ -58,6 +58,21 @@
       }
     },
     {
+      "name": "timmo-blood-sound",
+      "description": "External import from anomalyco/blood-sound",
+      "license": "MIT",
+      "metadata": {
+        "skill": "blood-sound"
+      },
+      "skills": "./",
+      "source": {
+        "source": "git-subdir",
+        "url": "anomalyco/blood-sound",
+        "path": "skills/blood-sound",
+        "sha": "5baacd6ea3c660ea42fb451b1aac41c386c4b39c"
+      }
+    },
+    {
       "name": "timmo-bloodshot",
       "description": "External import from anomalyco/bloodshot",
       "license": "MIT",

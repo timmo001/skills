@@ -49,6 +49,13 @@ skills:
       license: "MIT"
       localEdits: []
       distribution: external
+  blood-sound:
+    import:
+      upstreamSha: 5baacd6ea3c660ea42fb451b1aac41c386c4b39c
+      origin: "https://github.com/anomalyco/blood-sound/tree/main/skills/blood-sound"
+      license: "MIT"
+      localEdits: []
+      distribution: external
   bloodshot:
     import:
       upstreamSha: 51d990d40acee1a1f05b49c5e3b9806cad23548a
