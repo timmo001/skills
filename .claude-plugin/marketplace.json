@@ -343,6 +343,36 @@
       }
     },
     {
+      "name": "timmo-hex",
+      "description": "External import from anomalyco/hex",
+      "license": "MIT",
+      "metadata": {
+        "skill": "hex"
+      },
+      "skills": "./",
+      "source": {
+        "source": "git-subdir",
+        "url": "anomalyco/hex",
+        "path": "skills/hex",
+        "sha": "4b8291189188650973232b38e5a420b9853539f8"
+      }
+    },
+    {
+      "name": "timmo-hex-annotate",
+      "description": "External import from anomalyco/hex",
+      "license": "MIT",
+      "metadata": {
+        "skill": "hex-annotate"
+      },
+      "skills": "./",
+      "source": {
+        "source": "git-subdir",
+        "url": "anomalyco/hex",
+        "path": "skills/hex-annotate",
+        "sha": "4b8291189188650973232b38e5a420b9853539f8"
+      }
+    },
+    {
       "name": "timmo-home-assistant",
       "description": "External import from timmo001/ha-bridge",
       "license": "Apache-2.0",
