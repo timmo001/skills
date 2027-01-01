@@ -1,6 +1,8 @@
 ---
 name: baku
 description: Build, check, render and export 3D scenes with Baku's `ba` CLI, a headless Blender scripted in JavaScript. Use for .blend, GLB or STL files, 3D models, product or turntable renders and 3D animation. Not for before and after videos of a code change, or for terminal recordings (`terminal-control`).
+license: Apache-2.0
+compatibility: Requires Baku's `ba` CLI 0.7.5 on PATH (Linux x86_64, macOS arm64 or Windows x64). EEVEE and Workbench renders need a GPU; Cycles also runs on the CPU.
 ---
 
 # Baku
@@ -39,7 +41,7 @@ ba --session <name> script build.js    # or `script -` to read stdin
 
 The program is JavaScript, not Python: `D` is `bpy.data`, `C` is `bpy.context`, and `bpy.ops` works. Where they differ from bpy:
 
-- Keyword arguments are an object: `bpy.ops.mesh.primitive_cube_add({size: 2})`.
+- Keyword arguments go in an object, after any positional ones: `bpy.ops.mesh.primitive_cube_add({size: 2})`, `hero.keyframe_insert("location", {frame: 1})`.
 - Vectors have no `*` or `+`: use `.add()`, `.sub()`, `.mul()`.
 - `return` a value to get it back as JSON. A script that throws leaves the scene unchanged.
 
@@ -61,9 +63,11 @@ ba --session <name> render.frame --path still.png
 ba --session <name> render.sequence --out_dir frames --frame_start 1 --frame_end 48 --background true
 ba --session <name> job.wait --job_id <id>                       # wait here, don't poll files
 ba edit conform --project . --args '{"clips":[{"images":"frames/*.png"}],"canvas":[960,540]}'
-ba --session <name> asset.export --path model.stl --format STL    # or GLB
+ba --session <name> asset.export --path model.stl --format STL --objects '["Hero"]'   # or GLB
 ```
+
+Without `--objects`, an export takes the whole scene, floor included.
 
 `ba edit conform` makes and verifies the MP4 and prints its folder (`directory`, with `sdr.mp4` inside). `canvas` must match the frames' size. `ba edit help conform` shows holds and audio.
 
-Renders use the GPU; check `ba gpu status` first. Without a GPU, start the session with `BAKU_GPU=0` and set `C.scene.render.engine = 'CYCLES'`, which runs on the CPU. EEVEE and Workbench need a GPU.
+Renders use the GPU when `session.info` says it's enabled. Without one, start the session with `BAKU_GPU=0` and set `C.scene.render.engine = 'CYCLES'`, which runs on the CPU. EEVEE and Workbench need a GPU.
