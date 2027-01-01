@@ -40,10 +40,19 @@ skills:
     tools:
       - repo: anomalyco/baku
         reviewed: "v0.7.5"
+      - repo: anomalyco/bloodshot
+        reviewed: "v0.1.2"
   blood:
     import:
       upstreamSha: 004e377a8b2eeb6675c4186cf7b521c27dd6dfdd
       origin: "https://github.com/anomalyco/blood/tree/dev/skills/blood"
+      license: "MIT"
+      localEdits: []
+      distribution: external
+  bloodshot:
+    import:
+      upstreamSha: 51d990d40acee1a1f05b49c5e3b9806cad23548a
+      origin: "https://github.com/anomalyco/bloodshot/tree/dev/skills/bloodshot"
       license: "MIT"
       localEdits: []
       distribution: external

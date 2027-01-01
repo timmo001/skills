@@ -58,6 +58,21 @@
       }
     },
     {
+      "name": "timmo-bloodshot",
+      "description": "External import from anomalyco/bloodshot",
+      "license": "MIT",
+      "metadata": {
+        "skill": "bloodshot"
+      },
+      "skills": "./",
+      "source": {
+        "source": "git-subdir",
+        "url": "anomalyco/bloodshot",
+        "path": "skills/bloodshot",
+        "sha": "51d990d40acee1a1f05b49c5e3b9806cad23548a"
+      }
+    },
+    {
       "name": "timmo-cloudflare",
       "description": "External import from cloudflare/skills",
       "license": "Apache-2.0",
