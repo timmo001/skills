@@ -42,7 +42,7 @@ Coordinators are Upkeep's long-running sessions: General, the general manager, a
 | Role | Does |
 | --- | --- |
 | `coordinator` | Gathers, confirms, owns the area's queue, spawns leads or direct workers, reports; area coordinators sleep when idle with nothing active |
-| `lead` | Owns one multi-step piece of work end to end, spawning and following its own `researcher`, `investigator`, `builder`, `reviewer`, and `quick` workers and reporting outcomes back to its coordinator |
+| `lead` | Owns a tracked piece of work end to end (the default for work beyond trivial 1-shot `quick` edits), spawning and following its own `researcher`, `investigator`, `builder`, `reviewer`, and `quick` workers and reporting outcomes back to its coordinator |
 | `researcher` | Research, and questions the user shouldn't have to answer; keeps its own context, so follow-ups go to the same one |
 | `investigator` | Bugs, failures, root causes and security |
 | `builder` | Does the spec, nothing else |
@@ -53,8 +53,8 @@ Upkeep starts each session on its role's profile from the profiles map. Never ch
 
 ### When to spawn a Task Lead (`role: "lead"`)
 
-- Start a direct `builder`/`quick` worker when the work is single-repo, single-step (or 1 build + 1 review), needs no parallelism, and needs no ongoing user steering loop.
-- Start a `lead` (`role: "lead"`, 1 per `work`) when the work spans >=2 stages, >=2 repositories, >=2 parallel workers, has an ongoing user design/steering loop, or when your coordinator already has >=2 active works. Promote direct work to a `lead` if it needs a 2nd build/review cycle or a 3rd worker.
+- **Lead by default:** start a `lead` (`role: "lead"`, 1 per `work`) for every tracked piece of work that needs building and reviewing, research, steering, or more than one step. Each Lead owns its work's full lifecycle (including starting the separate `reviewer` agent and handling any fix round), keeping Area Coordinators thin and able to sleep while work runs.
+- Skip a `lead` only for single-prompt lookups/edits the coordinator does itself or a trivial 1-shot `quick` mechanical edit with no decisions (which the coordinator still reviews separately unless the user ticked "Don't review"). Promote direct work to a `lead` immediately if it grows past one quick fix.
 - A `lead` starts its own workers (`researcher`, `investigator`, `builder`, `reviewer`, `quick`) (Upkeep automatically binds them under the lead's `work` and `parent`), keeps branches isolated in worktrees via `upkeep_work_workOn`, and ends its workers when the work finishes. Workers never spawn agents and never call `opencode.session.prompt` to report back (end your turn so Upkeep wakes your supervisor automatically).
 
 ## Take work
