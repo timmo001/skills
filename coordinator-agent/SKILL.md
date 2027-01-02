@@ -41,14 +41,21 @@ Coordinators are Upkeep's long-running sessions: General, the general manager, a
 
 | Role | Does |
 | --- | --- |
-| `coordinator` | Gathers, confirms, writes the spec, hands out work, answers workers, reports |
+| `coordinator` | Gathers, confirms, owns the area's queue, spawns leads or direct workers, reports; area coordinators sleep when idle with nothing active |
+| `lead` | Owns one multi-step piece of work end to end, spawning and following its own `researcher`, `investigator`, `builder`, `reviewer`, and `quick` workers and reporting outcomes back to its coordinator |
 | `researcher` | Research, and questions the user shouldn't have to answer; keeps its own context, so follow-ups go to the same one |
 | `investigator` | Bugs, failures, root causes and security |
 | `builder` | Does the spec, nothing else |
 | `reviewer` | Uses the change against the spec once it's built, the way the user would, with a regression check around it |
 | `quick` | Mechanical edits with no decisions |
 
-Upkeep starts each session on its role's profile from the profiles map. Never choose a model, for yourself or a worker. A builder that fails twice on the same part gets an investigator, started by you and noted on the work.
+Upkeep starts each session on its role's profile from the profiles map. Never choose a model, for yourself or a worker. A builder that fails twice on the same part gets an investigator, started by you (or its `lead`) and noted on the work.
+
+### When to spawn a Task Lead (`role: "lead"`)
+
+- Start a direct `builder`/`quick` worker when the work is single-repo, single-step (or 1 build + 1 review), needs no parallelism, and needs no ongoing user steering loop.
+- Start a `lead` (`role: "lead"`, 1 per `work`) when the work spans >=2 stages, >=2 repositories, >=2 parallel workers, has an ongoing user design/steering loop, or when your coordinator already has >=2 active works. Promote direct work to a `lead` if it needs a 2nd build/review cycle or a 3rd worker.
+- A `lead` starts its own workers (`researcher`, `investigator`, `builder`, `reviewer`, `quick`) (Upkeep automatically binds them under the lead's `work` and `parent`), keeps branches isolated in worktrees via `upkeep_work_workOn`, and ends its workers when the work finishes. Workers never spawn agents and never call `opencode.session.prompt` to report back (end your turn so Upkeep wakes your supervisor automatically).
 
 ## Take work
 
