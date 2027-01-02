@@ -148,6 +148,7 @@ Longer examples:
 ## User-facing strings (notifications, UI, errors)
 
 - Short, plain, and natural. Say the thing.
+- **No UI meta-fluff:** never add explanatory subtitles, captions, counts, or commentary under buttons, controls, cards, or headings that narrate how the UI works or state what is already obvious ("5 of the 6 featured, one at a time. 5 have music, off until you turn it on.", "Click to expand", "Showing all items"). Let the control, label, and state speak for themselves; add helper copy only when a user would otherwise make a mistake or miss a real constraint.
 - Match the tone of the app's existing messages and labels.
 - For errors, state what failed and a known recovery step when available. Keep essential conditions and placeholders even when space is tight.
 
@@ -162,3 +163,4 @@ Longer examples:
 - Marketing tagline: "A powerful, robust utility that effortlessly runs your tasks." Prefer: "A utility to run common tasks".
 - Empty contrast: "This is not just a cache; it is a way to avoid repeated requests." Prefer: "The cache avoids repeated requests".
 - Stacked uncertainty: "The request could potentially fail after 30 seconds." Prefer: "The request may fail after 30 seconds". Keep both the uncertainty and the duration.
+- UI meta-fluff: "5 of the 6 featured, one at a time. 5 have music, off until you turn it on." under a button. Prefer: nothing there; let the control and mute toggle show their own state.
